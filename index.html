@@ -122,7 +122,7 @@ header .tools #teacherTalk.recording{background:#ffe4dc}
 <label><input type="checkbox" id="hideDemo">おためしを先生用へ</label></div></section>
 <section><h3>遊び方</h3><div class="row">1回の問題数<select id="rounds"><option>1</option><option>3</option><option>5</option><option>6</option><option>10</option></select></div><div class="group"><label><input type="checkbox" id="show">読みを表示</label><label><input type="checkbox" id="trial">おためし</label><label><input type="checkbox" id="auto">自動で次へ</label><label><input type="checkbox" id="example">お手本</label></div><div class="row">効果音<input type="range" id="volume" min="0" max="100"></div><div class="row">動き<select id="motion"><option value="1">ふつう</option><option value="0">ひかえめ</option></select></div>
 <p>2回続けて通らないと「つぎへ」が出ます。マイクは待機中ミュートになり、画面を離れると切断します。ほかの人の声や物音に反応することがあります。</p></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.16-r6</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.16-r7</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
 <script>
 const vowels='あいうえお',sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,dist=(a,b)=>Math.sqrt(mean(a.map((x,i)=>(x-b[i])**2))),avg=a=>a[0].map((_,i)=>mean(a.map(x=>x[i])))
 function convert(buf,rate){
@@ -240,10 +240,28 @@ function sampleSimilarity(analysis,sample){
  return compare(analysis.seq,sample)
 }
 
+// A consonant between identical vowels can change the spectrum without a silent gap.
+// Require two separate vowel windows rather than classifying the whole word as one vowel.
+function repeatedPair(analysis,refs,vowel){
+ let first=null
+ for(const group of analysis.groups){
+  for(let i=0;i+4<=group.length;i++){
+   const window=group.slice(i,i+4)
+   if(window[0].db<analysis.peak-20) continue
+   if(identify(avg(window.map(f=>f.spec)),refs)!==vowel) continue
+   if(!first) first=window[0]
+   else if(window[0].i-first.i>=8) return true
+  }
+ }
+ return false
+}
+
 function judgeSpeech(analysis,label,target,lv,phrase=false){
  const refs=cfg.refs[label] || []
  const score=lv>1 && refs.length ? Math.max(...refs.map(sample=>sampleSimilarity(analysis,sample))) : null
- const goal=cfg.split ? target : collapse(target)
+ const targets=vowelTargets(label,target)
+ const goals=cfg.split ? targets : targets.map(collapse)
+ const goal=goals[0]
  let reason='発声'
  let passed=lv===1
  if(lv===4 || (score!==null && score>=cfg.score)){
@@ -257,13 +275,23 @@ function judgeSpeech(analysis,label,target,lv,phrase=false){
    passed=heard.includes(goal[0])
   }else{
    reason='母音の並び'
-   passed=heard===goal
+   passed=goals.includes(heard)
    // A partial vowel subsequence alone is weak evidence for a different long phrase.
    const compatible=!phrase || score===null || score>=cfg.score*.75
    if(!passed && cfg.gentle && compatible){
     const seconds=analysis.groups.reduce((total,group)=>total+group.length*.01,0)
     const plausible=!phrase || (seconds>=goal.length*.085 && heard.length<=goal.length+3)
-    passed=plausible && ordered(analysis,cfg.refs,goal,cfg.split)
+    // For a shortened long-o reading, require an audible お, so a nasal sound
+    // between two あ vowels cannot substitute for the entire final syllable.
+    passed=plausible && goals.some(candidate=>{
+     if(targets.length>1 && candidate===goal && !heard.includes('お')) return false
+     if(candidate.length===2 && heard.length>2 &&
+        !heard.startsWith(candidate[0]) && !heard.endsWith(candidate[1])) return false
+     return ordered(analysis,cfg.refs,candidate,cfg.split)
+    })
+    if(!passed && !cfg.split && target.length===2 && target[0]===target[1]){
+     passed=repeatedPair(analysis,cfg.refs,target[0])
+    }
    }
   }
  }
@@ -292,6 +320,12 @@ const sets={
 const icons={},packs={},hues=['#ef453e','#3285ee','#36b760','#ffcf2c','#fff','#303342','#975bce','#ff912f']
 for(let [k,v] of Object.entries(sets))packs[k]=v.split(' ').map(x=>{let i=x.search(/[ぁ-ん]/),w=x.slice(i);icons[w]=x.slice(0,i);return w})
 const kana=['あかがさざただなはばぱまゃやらわぁ','いきぎしじちぢにひびぴみりぃ','うくぐすずつづぬふぶぷむゅゆるぅ','えけげせぜてでねへべぺめれぇ','おこごそぞとどのほぼぽもょよろをぉ']
+// Long o in these words is written with う. Keep the spelling as an alternate.
+const longOReadings={がっこう:'がっこ',ぎんこう:'ぎんこ',ひこうき:'ひこき',ぞう:'ぞ',びょういん:'びょいん',ありがとう:'ありがと'}
+function vowelTargets(label,target=pattern(label)){
+ const reading=longOReadings[label]
+ return reading ? [pattern(reading),target] : [target]
+}
 function pattern(w){let s='';for(let ch of w){if('ゃゅょ'.includes(ch))s=s.slice(0,-1);if(ch==='ー')s+=s.at(-1)||'';else s+=vowels[kana.findIndex(a=>a.includes(ch))]||''}return s}
 let pet,stageNo=0;let cfg,player='A',g=-1,turn=0,word='',picked='',deck=[],phase='ready',misses=0,mic=null,audioCtx=null,cancel=null,busy=false,choice='',pending=null,clip=null,prev='',collection=[],progress=0,move=0,beats=[],startTime=0,detail='',mode=0,part=0,area=0,sceneTimer,exampleSource,stored={},images={},filter=0
 const key=()=>'koe.club.1.'+player,rand=a=>a[Math.floor(Math.random()*a.length)],icon=w=>icons[w]||'⭐',paint=w=>hues[packs.色.indexOf(w)]||hues[turn%8],level=()=>cfg.overrides[word]||cfg.level
@@ -2162,7 +2196,7 @@ function training(){
  refPreview=null
  choice=$('sample').value;pending=clip=null;$('status').textContent=$('modelmsg').textContent=''
  $('override').value=cfg.overrides[choice]||0
- $('refinfo').textContent='目標の母音 '+pattern(choice)+' ／ 見本 '+(cfg.refs[choice]?.length||0)+' / 3　'+(cfg.models[choice]?'お手本あり':'')
+ $('refinfo').textContent='目標の母音 '+vowelTargets(choice).join(' または ')+' ／ 見本 '+(cfg.refs[choice]?.length||0)+' / 3　'+(cfg.models[choice]?'お手本あり':'')
  lock(false)
 }
 function tasks(){
