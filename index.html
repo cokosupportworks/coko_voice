@@ -105,6 +105,9 @@ header .tools #teacherTalk.recording{background:#ffe4dc}
 <div class="group" id="teacherActions"><button id="teacherHelp">あそびかた</button><button id="teacherDemo">おためし</button></div>
 <section><div class="row">個人設定<select id="profile"></select><button id="pass">先生が進める</button></div><p id="last"></p>
 <div id="reviewAttempt" hidden>
+ <p id="reviewResult"></p>
+ <p id="reviewVowels"></p>
+ <p id="reviewConsonants"></p>
  <div class="group"><button id="reviewPlay">直前の声を再生</button><button class="major" id="reviewSave"></button></div>
  <p id="reviewHint"></p>
 </div><p id="stats"></p><details><summary>ゲーム別の記録</summary><div id="history"></div></details></section>
@@ -126,7 +129,7 @@ header .tools #teacherTalk.recording{background:#ffe4dc}
 <label><input type="checkbox" id="hideDemo">おためしを先生用へ</label></div></section>
 <section><h3>遊び方</h3><div class="row">1回の問題数<select id="rounds"><option>1</option><option>3</option><option>5</option><option>6</option><option>10</option></select></div><div class="group"><label><input type="checkbox" id="show">読みを表示</label><label><input type="checkbox" id="trial">おためし</label><label><input type="checkbox" id="auto">自動で次へ</label><label><input type="checkbox" id="example">お手本</label></div><div class="row">効果音<input type="range" id="volume" min="0" max="100"></div><div class="row">動き<select id="motion"><option value="1">ふつう</option><option value="0">ひかえめ</option></select></div>
 <p>2回続けて通らないと「つぎへ」が出ます。マイクは待機中ミュートになり、画面を離れると切断します。ほかの人の声や物音に反応することがあります。</p></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.16-r9</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r10</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
 <script>
 const vowels='あいうえお',sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,dist=(a,b)=>Math.sqrt(mean(a.map((x,i)=>(x-b[i])**2))),avg=a=>a[0].map((_,i)=>mean(a.map(x=>x[i])))
 function convert(buf,rate){
@@ -323,12 +326,48 @@ function openVowelPair(analysis,refs,lastVowel){
  }
  return false
 }
+// Estimate consonant cues from the sound itself. These are acoustic hints,
+// not phoneme transcription, and are shown for teacher review.
+function consonantCues(analysis){
+ const voiced=analysis.groups.flat()
+ const first=voiced[0].i,last=voiced.at(-1).i
+ const frames=analysis.all.slice(first,last+1)
+ const meanBand=(f,start,end)=>mean(f.power.slice(start,end))
+ const ratio=f=>10*Math.log10((meanBand(f,0,4)+1e-15)/(meanBand(f,4,14)+1e-15))
+ const cues=[]
+ let nasal=0,friction=0
+ for(let i=6;i<frames.length-6;i++){
+  const f=frames[i]
+  const left=frames.slice(Math.max(0,i-11),i-3)
+  const right=frames.slice(i+4,i+12)
+  if(!left.some(v=>v.voice) || !right.some(v=>v.voice)){
+   nasal=friction=0
+   continue
+  }
+  const flank=Math.max(mean(left.map(ratio)),mean(right.map(ratio)))
+  nasal=f.voice && f.db>analysis.peak-24 && ratio(f)>flank+4 ? nasal+1 : 0
+  friction=f.db>analysis.peak-25 && meanBand(f,15,24)>meanBand(f,0,15)*3 ? friction+1 : 0
+  if(nasal===3 && !cues.includes('鼻音（ま・な行など）')) cues.push('鼻音（ま・な行など）')
+  if(friction===3 && !cues.includes('摩擦音（さ・しなど）')) cues.push('摩擦音（さ・しなど）')
+ }
+ const gap=analysis.groups.some((group,i)=>i>0 && group[0].i-analysis.groups[i-1].at(-1).i>=7)
+ if(gap) cues.push('声の切れ目（子音・促音など）')
+ return cues
+}
+function vowelDebug(analysis){
+ return {
+  vowels:read(analysis,cfg.refs),
+  consonants:consonantCues(analysis)
+ }
+}
 function judgeSpeech(analysis,label,target,lv,phrase=false){
  const refs=cfg.refs[label] || []
  const score=lv>1 && refs.length ? Math.max(...refs.map(sample=>sampleSimilarity(analysis,sample))) : null
  const targets=vowelTargets(label,target)
  const goals=cfg.split ? targets : targets.map(collapse)
  const goal=goals[0]
+ // A sustained あ also matched two あ windows in はま and やま.
+ const needsConsonant=lv===3 && !phrase && label.endsWith('ま') && target==='ああ'
  let vowelDetail=''
  let reason='発声'
  let passed=lv===1
@@ -372,6 +411,10 @@ function judgeSpeech(analysis,label,target,lv,phrase=false){
   }
  }
  const detail=score===null ? '' : ' ／ 見本 '+score+'点（基準 '+cfg.score+'点）'
+ if(needsConsonant && reason==='母音の並び' && passed && !consonantCues(analysis).length){
+  passed=false
+  reason='母音間の子音の手がかり不足'
+ }
  const result=passed ? '成功' : '再挑戦'
  return {passed,summary:label+' ／ レベル '+lv+' ／ '+reason+' ／ '+result+detail+(passed?'':vowelDetail)}
 }
@@ -1736,7 +1779,6 @@ function round(){
  prepare()
 }
 function prepare(){
- lastAttempt=null
  if(g===4)chooseSpirits()
  $('replay').hidden=true;juiceSkip=false;phase='ready';misses=0;progress=plant;move=0;beats=[];step=0;word=picked;stopExample()
  if(g===6){if(mode===1&&part)word='ください';if(mode===2&&part)word=turn%2?'ふたつ':'ひとつ';if(mode===3)word=['はい','いいえ','ありがとう'][turn%3]}
@@ -1766,7 +1808,6 @@ function showNext(){
 }
 function stat(){return cfg.stats[g]??={attempt:0,win:0,skip:0}}
 function win(kind='voice'){
- lastAttempt=null
  if(phase!=='ready')return
  if(g===2){curryCue=-1;curryFinal=kind==='demo'||turn+1===cfg.rounds}
  if(g===3)stopRail()
@@ -2037,9 +2078,13 @@ async function listen(type){
  const result=judgeSpeech(analysis,word,target,lv)
  passed=result.passed
  prev=result.summary+diagnostics
+ lastAttempt={
+  label:word,owner:cfg,passed,target:vowelTargets(word,target),
+  recording:encodeRecording(pcm),
+  features:vowels.includes(word)?analysis.feature:analysis.seq,
+  ...vowelDebug(analysis)
+ }
  if(!passed){
-  lastAttempt={label:word,owner:cfg,recording:encodeRecording(pcm),
-   features:vowels.includes(word)?analysis.feature:analysis.seq}
   fail(info,'もういちど いってみよう！')
  }
  }
@@ -2320,22 +2365,30 @@ function tasks(){
  training()
 }
 function reviewAvailable(){
- return lastAttempt && lastAttempt.owner===cfg && lastAttempt.label===word && g>=0 && phase==='ready'
+ return lastAttempt && lastAttempt.owner===cfg && g>=0
+}
+function canSaveReviewedAttempt(){
+ return reviewAvailable() && !lastAttempt.passed && lastAttempt.label===word &&
+  phase==='ready' && !(cfg.refs[word]?.length>=3)
 }
 function refreshReview(){
  $('reviewAttempt').hidden=!reviewAvailable()
  if(!reviewAvailable()) return
- const full=cfg.refs[word]?.length>=3
- $('reviewSave').hidden=full
- $('reviewSave').textContent='「'+word+'」の見本に保存して進む'
- $('reviewHint').textContent=full ? '見本は3件登録済みです。入れ替えるには「個別のレベル・見本登録」で直前の見本を削除してください。' :
-  '正しく言えていたら、この声を児童 '+player+' の判定用に端末に保存できます。'
+ const {label,passed,target,vowels,consonants}=lastAttempt
+ $('reviewResult').textContent=label+' ／ '+(passed?'合格':'再挑戦')
+ $('reviewVowels').textContent='母音の目標 '+target.join(' または ')+' ／ 推定 '+(vowels||'手がかりなし')
+ $('reviewConsonants').textContent='推定子音の手がかり '+(consonants.join('、')||'検出できず')
+ $('reviewSave').hidden=!canSaveReviewedAttempt()
+ $('reviewSave').textContent='「'+label+'」の見本に保存して進む'
+ $('reviewHint').textContent=passed ? '' : cfg.refs[label]?.length>=3 ?
+  '見本は3件登録済みです。入れ替えるには「個別のレベル・見本登録」で直前の見本を削除してください。' :
+  canSaveReviewedAttempt() ? '正しく言えていたら、この声を児童 '+player+' の判定用に端末に保存できます。' : ''
 }
 $('reviewPlay').onclick=()=>{
  if(reviewAvailable()) playRecording(lastAttempt.recording)
 }
 $('reviewSave').onclick=()=>{
- if(!reviewAvailable() || cfg.refs[word]?.length>=3) return
+ if(!canSaveReviewedAttempt()) return
  stopExample()
  addReference(lastAttempt.features,lastAttempt.recording,word)
  $('pass').click()
