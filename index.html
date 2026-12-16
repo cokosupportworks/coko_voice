@@ -96,9 +96,9 @@ header .tools #teacherTalk.recording{background:#ffe4dc}
  <div class="row"><button class="major" id="receptionToggle">受付をはじめる</button></div>
  <details id="receptionConfig"><summary>先生用の受付設定</summary>
   <label>表示するフレーズ <select id="receptionChoice"></select></label>
-  <label>フレーズ別の判定 <select id="receptionMethod"><option value="0">基本と同じ</option><option value="1">1　発声</option><option value="2">2　最初の母音を含む</option><option value="3">3　母音の並び・見本</option><option value="4">4　見本と照合</option></select></label>
+  <label>フレーズ別の判定 <select id="receptionMethod"><option value="0">基本と同じ</option><option value="1">1　発声</option><option value="2">2　先頭の母音が一致</option><option value="3">3　母音の並び・見本</option><option value="4">4　見本と照合</option></select></label>
   <button id="receptionTraining">判定設定・見本の登録と再生</button>
-  <p>受付中は、選んだフレーズを繰り返し使います。レベル2・3では見本との一致でも応答します。開始時の2秒間は周囲の音だけを聞かせてください。マイクを話す人の近くに置いてください。</p>
+  <p>受付中は、選んだフレーズを繰り返し使います。レベル2は先頭の母音を確認します。レベル3は見本との一致でも応答します。開始時の2秒間は周囲の音だけを聞かせてください。マイクを話す人の近くに置いてください。</p>
   <p>登録画面で「録音する」を押してフレーズを話し、録音が終わったら「見本に追加」を押します。受付には選択中の児童設定の見本・一致基準・マイク感度を使います。</p>
   <p>iPadのSafariでこの画面を表示したまま使います。画面がロックされるか別の画面に移ると受付は停止します。</p>
  </details>
@@ -136,14 +136,14 @@ header .tools #teacherTalk.recording{background:#ffe4dc}
 <p id="stats"></p><details><summary>ゲーム別の記録</summary><div id="history"></div></details></section>
 <section><h3>学習課題</h3><div class="row">単語ゲームの出題<select id="category"></select></div><div class="group" id="pool"></div><p>出題したい言葉にチェック。ゲームに合わせると、遊んでいるゲームの課題を編集できます。</p>
 <details><summary>写真やイラストで単語を追加</summary><p>ひらがなで入力し、写真を選びます。写真は端末のブラウザに縮小保存します。</p><input id="kana" type="text" placeholder="例　くつ" maxlength="10"><input type="file" accept="image/*" id="photo" style="width:100%"><div class="row"><button id="add">追加する</button><span id="notice"></span></div><div id="userwords"></div></details></section>
-<section><h3>音声判定</h3><p>マイクを開くと最初の2秒間に周囲の音を測ります。測り直すには「マイク終了」を押してから再開してください。</p><div class="row">基本レベル<select id="level"><option value="1">1　発声のみ</option><option value="2">2　最初の母音を含む</option><option value="3">3　母音の並び・見本</option><option value="4">4　単語の見本と照合</option></select></div>
+<section><h3>音声判定</h3><p>マイクを開くと最初の2秒間に周囲の音を測ります。測り直すには「マイク終了」を押してから再開してください。</p><div class="row">基本レベル<select id="level"><option value="1">1　発声のみ</option><option value="2">2　先頭の母音が一致</option><option value="3">3　母音の並び・見本</option><option value="4">4　単語の見本と照合</option></select></div>
 <div class="row">レベル3<select id="gentle"><option value="1">やさしい</option><option value="0">母音は完全一致</option></select></div>
 <label><input id="split" type="checkbox"> 同じ母音も区切って発声する</label>
 <div class="row">見本の一致基準<input type="range" id="score" min="30" max="95"><output id="sv"></output></div>
 <div class="row">マイク感度<input type="range" id="sensitivity" min="30" max="70"><output id="dv"></output></div>
 <div class="row">受付時間<select id="seconds"><option value="5">5秒</option><option value="8">8秒</option><option value="12">12秒</option><option value="0">時間制限なし</option></select></div>
 <div class="row">声を伸ばす目安<select id="hold"><option value="0.4">0.4秒</option><option value="0.8">0.8秒</option><option value="1.5">1.5秒</option></select></div>
-<p>レベル2・3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
+<p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
 <section><h3>ゲームの操作ボタン</h3>
 <p>ヘッダーのマイクを押すと受付開始、もう一度押すと中止します。</p>
@@ -152,7 +152,7 @@ header .tools #teacherTalk.recording{background:#ffe4dc}
 <label><input type="checkbox" id="hideDemo">おためしを先生用へ</label></div></section>
 <section><h3>遊び方</h3><div class="row">1回の問題数<select id="rounds"><option>1</option><option>3</option><option>5</option><option>6</option><option>10</option></select></div><div class="group"><label><input type="checkbox" id="show">読みを表示</label><label><input type="checkbox" id="trial">おためし</label><label><input type="checkbox" id="auto">自動で次へ</label><label><input type="checkbox" id="example">お手本</label></div><div class="row">効果音<input type="range" id="volume" min="0" max="100"></div><div class="row">動き<select id="motion"><option value="1">ふつう</option><option value="0">ひかえめ</option></select></div>
 <p>2回続けて通らないと「つぎへ」が出ます。マイクは待機中ミュートになり、画面を離れると切断します。ほかの人の声や物音に反応することがあります。</p></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r12</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r13</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
 <script>
 const vowels='あいうえお',sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,dist=(a,b)=>Math.sqrt(mean(a.map((x,i)=>(x-b[i])**2))),avg=a=>a[0].map((_,i)=>mean(a.map(x=>x[i])))
 function convert(buf,rate){
@@ -197,7 +197,7 @@ function analyze(pcm,threshold,noise){
  groups.at(-1).push(x)}
  groups=groups.filter(g=>g.length>=5)
  if(!groups.length)return null
- return {seq,groups,peak,all,feature:avg(voiced.filter(x=>x.db>=Math.max(...voiced.map(y=>y.db))-10).map(x=>x.spec))}
+ return {pcm,seq,groups,peak,all,feature:avg(voiced.filter(x=>x.db>=Math.max(...voiced.map(y=>y.db))-10).map(x=>x.spec))}
 }
 function costsFor(spec,refs){
  let costs=[...vowels].map((v,i)=>{
@@ -214,18 +214,114 @@ function identify(spec,refs){
  const costs=costsFor(spec,refs)
  return vowels[costs.indexOf(Math.min(...costs))]
 }
-function read(a,refs){
- let out=''
- for(let g of a.groups){
- let runs=[]
- for(let i=0;i<g.length;i++){
- let v=identify(avg(g.slice(Math.max(0,i-3),i+4).map(x=>x.spec)),refs)
- if(runs.at(-1)?.v!==v)runs.push({v,n:0})
- runs.at(-1).n++}
- let stable=runs.filter(r=>r.n>=Math.min(5,Math.ceil(g.length*.45)))
- if(!stable.length)stable=[runs.sort((a,b)=>b.n-a.n)[0]]
- out+=collapse(stable.map(r=>r.v).join(''))}
- return out
+// Estimate the first resonances of the vocal tract using a smoothed LPC spectrum.
+const vowelLpcOrder=10
+const vowelLpcBins=Array.from({length:131},(_,index)=>{
+ const hz=120+index*20
+ return [hz,Array.from({length:vowelLpcOrder+1},(_,j)=>Math.cos(Math.PI*hz*j/4000)),
+  Array.from({length:vowelLpcOrder+1},(_,j)=>Math.sin(Math.PI*hz*j/4000))]
+})
+const vowelWindow=Array.from({length:320},(_,i)=>.54-.46*Math.cos(2*Math.PI*i/319))
+function vowelResonances(pcm,offset){
+ const samples=new Float64Array(320)
+ let previous=0
+ for(let i=0;i<samples.length;i++){
+  const j=offset+i*2
+  const value=((pcm[j]||0)+2*(pcm[j+1]||0)+(pcm[j+2]||0))/4
+  samples[i]=(value-.95*(i?previous:value))*vowelWindow[i]
+  previous=value
+ }
+ const correlations=Array.from({length:vowelLpcOrder+1},(_,lag)=>{
+  let sum=0
+  for(let i=lag;i<samples.length;i++)sum+=samples[i]*samples[i-lag]
+  return sum
+ })
+ let coefficients=[1],error=correlations[0]*1.0005
+ for(let order=1;order<=vowelLpcOrder;order++){
+  const reflection=-coefficients.reduce((total,v,i)=>total+v*correlations[order-i],0)/error
+  if(!Number.isFinite(reflection)||Math.abs(reflection)>=1)return []
+  coefficients=[1,...coefficients.slice(1).map((v,i)=>v+reflection*coefficients[order-i-1]),reflection]
+  error*=1-reflection*reflection
+ }
+ const envelope=vowelLpcBins.map(([hz,cos,sin])=>{
+  let re=0,im=0
+  for(let i=0;i<coefficients.length;i++){
+   re+=coefficients[i]*cos[i]
+   im+=coefficients[i]*sin[i]
+  }
+  return re*re+im*im
+ })
+ return vowelLpcBins.flatMap(([hz],i)=>
+  i>0 && i+1<envelope.length && envelope[i]<envelope[i-1] && envelope[i]<=envelope[i+1] ? [hz] : [])
+}
+
+function estimateVowels(analysis,refs){
+ if(analysis.vowelEstimate?.refs===refs)return analysis.vowelEstimate
+ let text='',first=''
+ const nuclei=[],voicedFrames=[]
+ for(const group of analysis.groups){
+  const frames=group.map((f,i)=>{
+   const estimated=identify(avg(group.slice(Math.max(0,i-3),i+4).map(x=>x.spec)),refs)
+   const [low,high]=vowelResonances(analysis.pcm,f.i*160)
+   const open=low>=660 && low<=1250 && !(estimated!=='あ' && refs[estimated]?.length)
+   return {...f,low,high,open,estimated}
+  })
+  voicedFrames.push(...frames)
+  let runs=[]
+  for(const f of frames){
+   const value=f.open?'あ':f.estimated
+   if(runs.at(-1)?.value!==value)runs.push({value,frames:[]})
+   runs.at(-1).frames.push(f)
+  }
+  let stable=runs.filter(run=>run.frames.length>=Math.min(5,Math.ceil(group.length*.45)))
+  if(!stable.length)stable=[runs.slice().sort((a,b)=>b.frames.length-a.frames.length)[0]]
+
+  // A continuous front-to-open glide at the onset (as in や) precedes the
+  // first vowel. A separate preceding vowel or a pause is not a glide.
+  if(stable.length>=2 && stable[0].value==='い' && stable[1].value==='あ'){
+   const glide=stable[0].frames
+   const open=stable[1].frames[0]
+   const start=glide[0]
+   const mids=frames.filter(f=>f.i>=start.i && f.i<open.i && f.low>=380 && f.low<660 && f.high && f.high<2050)
+   const continuous=open.i-start.i<=16 && open.i-glide.at(-1).i<=5 &&
+    open.i-start.i===frames.indexOf(open)-frames.indexOf(start) &&
+    glide.some(f=>f.high>=1850 && f.high<=2450 && f.low<=340) &&
+    mids.length>=2 && (open.high||0)<1900
+   if(continuous)stable=stable.slice(1)
+  }
+  if(!first && stable[0].value==='い' && frames.slice(0,3).every(f=>f.estimated==='え' &&
+    f.low>=460 && f.low<=650 && f.high>=2150)){
+   first='え'
+   text+='え'
+  }else first ||= stable[0].value
+  text+=collapse(stable.map(run=>run.value).join(''))
+
+  // Two open vowel nuclei with a low resonance between them count separately.
+  let openRun=[]
+  for(const f of frames){
+   if(f.open && (!openRun.length || f.i-openRun.at(-1).i<=2))openRun.push(f)
+   else{
+    if(openRun.length>=4)nuclei.push(openRun)
+    openRun=f.open?[f]:[]
+   }
+  }
+  if(openRun.length>=4)nuclei.push(openRun)
+ }
+ let openPair=false
+ if(first==='あ' && nuclei.length===2){
+  const left=nuclei[0].at(-1),right=nuclei[1][0]
+  const bridge=voicedFrames.filter(f=>f.i>left.i && f.i<right.i)
+  const lowBridge=bridge.filter(f=>f.low>=160 && f.low<=400).length>=3
+  if(right.i-left.i>=5 && right.i-left.i<=20 && lowBridge && consonantCues(analysis).includes('鼻音（ま・な行など）')){
+   const end=analysis.groups.at(-1).at(-1)
+   openPair=end.i-nuclei[1].at(-1).i<=7
+  }
+ }
+ if(openPair)text='ああ'
+ return analysis.vowelEstimate={refs,text,first,openPair}
+}
+function read(analysis,refs){
+ return estimateVowels(analysis,refs).text
 }
 function collapse(s){return s.replace(/(.)\1+/g,'$1')}
 // Match ordered, non-overlapping vowel windows. A repeated vowel needs a new voice group.
@@ -295,19 +391,6 @@ function repeatedPair(analysis,refs,vowel){
  return false
 }
 
-// A short vowel may be lost when the longer stable runs are transcribed.
-function vowelPresent(analysis,refs,vowel){
- const index=vowels.indexOf(vowel)
- if(index<0) return false
- for(const group of analysis.groups){
-  for(let i=0;i+5<=group.length;i++){
-   const costs=costsFor(avg(group.slice(i,i+5).map(f=>f.spec)),refs)
-   const cost=costs[index]
-   if(cost<=Math.min(...costs)+.5 && costs.filter(v=>v<cost).length<=1) return true
-  }
- }
- return false
-}
 // In し the fricative can be more distinct than the short vowel.
 // Look for a sustained high-frequency burst bounded by the two expected vowels.
 function shortShi(analysis,refs,goal){
@@ -378,14 +461,16 @@ function consonantCues(analysis){
  return cues
 }
 function vowelDebug(analysis){
+ const estimate=estimateVowels(analysis,cfg.refs)
  return {
-  vowels:read(analysis,cfg.refs),
+  vowels:estimate.text,
+  firstVowel:estimate.first,
   consonants:consonantCues(analysis)
  }
 }
 function judgeSpeech(analysis,label,target,lv,phrase=false){
  const refs=cfg.refs[label] || []
- const score=lv>1 && refs.length ? Math.max(...refs.map(sample=>sampleSimilarity(analysis,sample))) : null
+ const score=lv>=3 && refs.length ? Math.max(...refs.map(sample=>sampleSimilarity(analysis,sample))) : null
  const targets=vowelTargets(label,target)
  const goals=cfg.split ? targets : targets.map(collapse)
  const goal=goals[0]
@@ -398,7 +483,8 @@ function judgeSpeech(analysis,label,target,lv,phrase=false){
   reason='見本照合'
   passed=score!==null && score>=cfg.score
  }else if(lv>1){
-  const vowelsHeard=read(analysis,cfg.refs)
+  const estimate=estimateVowels(analysis,cfg.refs)
+  const vowelsHeard=estimate.text
   const heard=cfg.split ? vowelsHeard : collapse(vowelsHeard)
   const checkPair=()=>!phrase && !cfg.split && (heard.length<=2 || heard.includes('あ')) &&
    ((target==='ああ' && !heard.endsWith('お')) || goal==='あお') &&
@@ -406,7 +492,8 @@ function judgeSpeech(analysis,label,target,lv,phrase=false){
   if(!phrase && !cfg.refs[label]?.length && !cfg.split) vowelDetail=' ／ 目標 '+targets.join('・')+' ／ 推定母音 '+vowelsHeard
   if(lv===2){
    reason='最初の母音'
-   passed=heard.includes(goal[0]) || vowelPresent(analysis,cfg.refs,goal[0]) || checkPair()
+   passed=estimate.first===goal[0]
+   vowelDetail=' ／ 目標の先頭 '+goal[0]+' ／ 推定した先頭 '+(estimate.first||'検出できず')
   }else{
    reason='母音の並び'
    passed=goals.includes(heard)
@@ -439,7 +526,7 @@ function judgeSpeech(analysis,label,target,lv,phrase=false){
   reason='母音間の子音の手がかり不足'
  }
  const result=passed ? '成功' : '再挑戦'
- return {passed,summary:label+' ／ レベル '+lv+' ／ '+reason+' ／ '+result+detail+(passed?'':vowelDetail)}
+ return {passed,summary:label+' ／ レベル '+lv+' ／ '+reason+' ／ '+result+detail+(passed && lv!==2?'':vowelDetail)}
 }
 const $=id=>document.getElementById(id),games=[
 ['ジュースやさん','くだものを しぼろう','果物'],['さかなつり','つって すいぞくかんへ','海の生き物'],['カレーを つくろう','おなべに いれよう','材料'],['でんしゃの たび','いきさきを いおう','行き先'],['おばけたいじ','いろを いって けそう','色'],['たまごを かえそう','なにが うまれるかな','動物'],['おかいもの','かごに いれよう','買い物'],['こえで ぬりえ','いろを ぬろう','色'],['うちゅうりょこう','ねんりょうを ためよう','乗り物'],['どうぶつに ごはん','たべものを あげよう','食べ物'],['たからばこ','なかみは なあに','身の回り'],['まちを つくろう','たてものを ならべよう','街'],['かいてんずし','おすしを たのもう','寿司'],['ぬいぐるみキャッチャー','えらんで つかもう','動物'],['はなびたいかい','いろを うちあげよう','色'],
@@ -2454,7 +2541,7 @@ function reviewZip(entries,name){
 }
 
 function comparisonFile(label,pair){
- const report=['ココトレ・ボイス　音声比較　r12','お題　'+label,'音声形式　16 kHz・16 bit・モノラル']
+ const report=['ココトレ・ボイス　音声比較　r13','お題　'+label,'音声形式　16 kHz・16 bit・モノラル']
  const entries=[]
  for(const [key,title] of [['success','直近の成功'],['failure','直近の失敗']]){
   const attempt=pair[key]
@@ -2467,7 +2554,7 @@ function comparisonFile(label,pair){
   entries.push([filename,attempt.wav])
   report.push('録音　'+filename,'判定時刻　'+attempt.time,
    '目標母音　'+attempt.target.join(' または '),
-   '推定母音　'+(attempt.vowels||'検出できず'),
+   '推定母音　'+(attempt.vowels||'検出できず'),'推定した先頭の母音　'+(attempt.firstVowel||'検出できず'),
    '子音の手がかり　'+(attempt.consonants.join('、')||'検出できず'),
    '判定　'+attempt.summary,'判定時の設定　'+attempt.settings)
  }
@@ -2563,7 +2650,7 @@ function renderComparison(){
   details.hidden=!attempt
   if(attempt){
    details.querySelector('.reviewTarget').textContent='目標母音 '+attempt.target.join(' または ')+' ／ レベル '+attempt.level
-   details.querySelector('.reviewVowels').textContent='推定母音 '+(attempt.vowels||'検出できず')
+   details.querySelector('.reviewVowels').textContent='推定母音 '+(attempt.vowels||'検出できず')+(attempt.firstVowel?' ／ 先頭 '+attempt.firstVowel:'')
    details.querySelector('.reviewConsonants').textContent='子音の手がかり '+(attempt.consonants.join('、')||'検出できず')
    const play=details.querySelector('button')
    play.textContent=kind==='success'?'成功の声を再生':'失敗の声を再生'
