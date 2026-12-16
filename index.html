@@ -21,8 +21,37 @@ header .tools svg{width:20px;height:20px;color:#087c76;stroke:currentColor;fill:
 @media(max-width:570px){header .tools button{padding:6px 9px;font-size:13px}header .tools svg{display:none}#brand{flex-basis:219px}header{gap:7px;padding:6px 10px}}
 @media(max-width:470px){header:has(#off:not([hidden])){flex-wrap:wrap;justify-content:center;gap:2px}header:has(#off:not([hidden])) .tools{margin:auto;justify-content:center;width:100%}header:has(#off:not([hidden])) .tools button{min-height:36px;flex:1}}
 @media(max-width:354px){header .tools button{padding:6px}}
+
+#receptionEntry{display:flex;width:100%;gap:8px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px;padding:16px 20px;background:#e7f4f1;border:1px solid #c6e1dc;border-radius:16px;text-align:left}
+#receptionEntry strong{font-size:21px}#receptionEntry span{color:#32585c}
+body.reception-open header .tools{display:none}
+#reception{max-width:960px;margin:auto}
+#reception .row button,#receptionToggle{min-height:44px}
+.reception-display{text-align:center;display:grid;place-items:center;align-content:center;min-height:clamp(300px,54svh,490px);padding:22px 16px;background:#fff;border:2px solid #c6e1dc;border-radius:24px}
+.reception-display[data-state="listening"]{border-color:#428d80}
+.reception-display[data-state="accepted"]{background:#e9f6ee;border-color:#398464}
+#receptionPhrase,#receptionAnswer{font-size:clamp(28px,6.2vw,68px);line-height:1.35;overflow-wrap:anywhere}
+#receptionState{font-weight:normal;color:#32585c}
+#receptionMark{display:block;width:clamp(82px,15vmin,135px);aspect-ratio:1;margin:0 auto 18px;border:clamp(10px,1.6vmin,16px) solid #16714f;border-radius:50%}
+#receptionConfig label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+#receptionConfig select{max-width:100%}
+#receptionConfig p{font-weight:400;font-size:14px}
+body.hideTalk #talk,body.hideHelp #help,body.hideDemo #demo{display:none}
+#refPlays{margin-top:10px}
+#teacherActions button{background:#176c69;color:white}
+header .tools #teacherTalk{min-height:46px;min-width:50px;padding:8px 12px;gap:0}
+#teacherTalk svg{display:block;width:24px;height:24px}
+#teacherTalk .stopIcon,#teacherTalk.recording .microphone,#teacherTalk.advance svg{display:none}
+#teacherTalk.recording .stopIcon{display:block}
+header .tools #teacherTalk.recording{background:#ffe4dc}
+#teacherTalk.recording svg{color:#ac3926}
+@media(max-width:1050px){header:has(#teacherTalk:not([hidden])) #credit{display:none}}
+@media(max-width:540px){
+ header:has(#teacherTalk:not([hidden])){flex-wrap:wrap;justify-content:center;gap:3px}
+ header:has(#teacherTalk:not([hidden])) .tools{margin:auto;justify-content:center;flex-wrap:wrap}
+}
 </style>
-<header><button id="brand" aria-label="ココトレ・ボイス　ホームへ" title="ホームへ"><svg xmlns="http://www.w3.org/2000/svg" width="603" height="100" viewBox="0 0 603 100" role="img" aria-label="ココトレ・ボイス"><title>ココトレ・ボイス</title><meta name="theme-color" content="#ffffff"><meta name="description" content="ココサポートワークスの自立活動教材。声で遊ぶ25のゲームで、発声・発音・発語を練習できます。"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<header><button id="brand" aria-label="ココトレ・ボイス　ホームへ" title="ホームへ"><svg xmlns="http://www.w3.org/2000/svg" width="603" height="100" viewBox="0 0 603 100" role="img" aria-label="ココトレ・ボイス"><title>ココトレ・ボイス</title><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M44 12 C22 12 8 27 8 48 C8 62 15 73 27 80 L26 92 L45 81" stroke="#008980" stroke-width="11"/>
 <path d="M58 82 C78 81 92 67 92 47 C92 34 86 24 75 17 L76 6 L57 16" stroke="#193C60" stroke-width="11"/>
 <path d="M26 43V53 M38 33V63" stroke="#008980" stroke-width="8.5"/>
@@ -42,19 +71,42 @@ header .tools svg{width:20px;height:20px;color:#087c76;stroke:currentColor;fill:
 <path d="M543 27H584Q574 59 539 75 M571 54L592 75"/>
 </g>
 <path d="M441 15L444 21 M454 12L457 18" stroke="#00857D" stroke-width="7.8"/>
-</g></svg></button><div id="credit">発声・発音・発語のトレーニング<small>ココサポートワークス</small></div><div class="tools"><button id="off" hidden>マイク終了</button><button id="book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q16 3 12 6V21"/></svg>ずかん</button><button id="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>先生用</button></div></header><div id="alert" role="alert"></div>
-<main><div id="home"><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">ぜんぶ</button><button>ことば</button><button>こえで うごかす</button></div></div><div id="cards"></div></div>
+</g></svg></button><div id="credit">発声・発音・発語のトレーニング<small>ココサポートワークス</small></div><div class="tools"><button id="off" hidden>マイク終了</button><button id="book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q16 3 12 6V21"/></svg>ずかん</button><button id="teacherTalk" hidden aria-label="こえをだす">
+<svg aria-hidden="true" viewBox="0 0 24 24">
+ <g class="microphone"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></g>
+ <rect class="stopIcon" x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>
+</svg><span></span></button><button id="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>先生用</button></div></header><div id="alert" role="alert"></div>
+<main><div id="home"><button id="receptionEntry"><strong>うけつけくん</strong><span>教室の入口で あいさつ・お願い ›</span></button><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">ぜんぶ</button><button>ことば</button><button>こえで うごかす</button></div></div><div id="cards"></div></div>
 <div id="game" hidden><div class="row"><button id="back">‹ もどる</button><h2 id="title"></h2><button id="mode"></button></div>
 <div id="stage"><canvas id="scene" width="1640" height="680"></canvas><div id="pace"></div></div><div id="choices"></div>
 <div id="word"></div><div id="msg" role="status"></div>
 <button id="talk" class="major">🎙 こえを だす</button><div id="power"><div id="bar"></div></div>
-<div class="group" id="extras"><button id="replay" hidden>▶ もういちど みる</button><button id="help">あそびかた</button><button id="hear">▶ おてほん</button><button id="demo">おためし</button><button id="skip" hidden>つぎへ →</button><button id="variant"></button></div></div></main>
+<div class="group" id="extras"><button id="replay" hidden>▶ もういちど みる</button><button id="help">あそびかた</button><button id="hear">▶ おてほん</button><button id="demo">おためし</button><button id="skip" hidden>つぎへ →</button><button id="variant"></button></div></div>
+<section id="reception" hidden aria-labelledby="receptionTitle">
+ <div class="row"><h1 id="receptionTitle">うけつけくん</h1><button id="receptionBack">ホームへ</button></div>
+ <div class="reception-display" id="receptionDisplay">
+  <p id="receptionPhrase"></p>
+  <p id="receptionState" role="status"></p>
+  <div id="receptionFeedback" role="status" aria-atomic="true"><span id="receptionMark" aria-hidden="true" hidden></span><p id="receptionAnswer"></p></div>
+ </div>
+ <div class="row"><button class="major" id="receptionToggle">受付をはじめる</button></div>
+ <details id="receptionConfig"><summary>先生用の受付設定</summary>
+  <label>表示するフレーズ <select id="receptionChoice"></select></label>
+  <label>フレーズ別の判定 <select id="receptionMethod"><option value="0">基本と同じ</option><option value="1">1　発声</option><option value="2">2　最初の母音を含む</option><option value="3">3　母音の並び</option><option value="4">4　見本と照合</option></select></label>
+  <button id="receptionTraining">判定設定・見本の登録と再生</button>
+  <p>受付中は、選んだフレーズを繰り返し使います。母音の並びは発音の目安です。開始時の2秒間は周囲の音だけを聞かせてください。マイクを話す人の近くに置いてください。</p>
+  <p>登録画面で「録音する」を押してフレーズを話し、録音が終わったら「見本に追加」を押します。受付には選択中の児童設定の見本・一致基準・マイク感度を使います。</p>
+  <p>iPadのSafariでこの画面を表示したまま使います。画面がロックされるか別の画面に移ると受付は停止します。</p>
+ </details>
+</section>
+</main>
 <dialog id="album"><div class="row top"><h2>わたしの ずかん</h2><button onclick="$('album').close()">とじる</button></div><div id="pet" hidden><div id="petIcon"></div><p id="petLabel"></p><input type="text" id="petName" placeholder="なまえ" maxlength="10"><button id="namePet">なづける</button><button id="feed">🍎 ごはん</button></div><div id="collection"></div></dialog>
-<dialog id="how"><div class="row"><h2 id="howTitle"></h2><button onclick="$('how').close()">とじる</button></div><section><h3 id="howText"></h3><p>「こえを だす」を おして、マイクの ボタンが あかく なったら はなそう。「おためし」は こえを ださずに あそべます。ずかんには のこりません。</p></section><p>先生へ　説明は標準の出題用です。課題を変えた場合は、選んだカードの言葉で進みます。単語は「先生用」の個別設定でお手本を録音できます。母音の標準のお手本には、周波数を組み合わせた合成音を使います。</p></dialog><dialog id="panel"><div class="row top"><h2>先生用 <small id="person"></small></h2><button id="close" class="major">とじる</button></div>
+<dialog id="how"><div class="row"><h2 id="howTitle"></h2><button onclick="$('how').close()">とじる</button></div><section><h3 id="howText"></h3><p>「どうぞ！」が でたら はなそう。「おためし」は こえを ださずに あそべます。ずかんには のこりません。</p></section><p>先生へ　説明は標準の出題用です。課題を変えた場合は、選んだカードの言葉で進みます。単語は「先生用」の個別設定でお手本を録音できます。母音の標準のお手本には、周波数を組み合わせた合成音を使います。</p></dialog><dialog id="panel"><div class="row top"><h2>先生用 <small id="person"></small></h2><button id="close" class="major">とじる</button></div>
+<div class="group" id="teacherActions"><button id="teacherHelp">あそびかた</button><button id="teacherDemo">おためし</button></div>
 <section><div class="row">個人設定<select id="profile"></select><button id="pass">先生が進める</button></div><p id="last"></p><p id="stats"></p><details><summary>ゲーム別の記録</summary><div id="history"></div></details></section>
 <section><h3>学習課題</h3><div class="row">単語ゲームの出題<select id="category"></select></div><div class="group" id="pool"></div><p>出題したい言葉にチェック。ゲームに合わせると、遊んでいるゲームの課題を編集できます。</p>
 <details><summary>写真やイラストで単語を追加</summary><p>ひらがなで入力し、写真を選びます。写真は端末のブラウザに縮小保存します。</p><input id="kana" type="text" placeholder="例　くつ" maxlength="10"><input type="file" accept="image/*" id="photo" style="width:100%"><div class="row"><button id="add">追加する</button><span id="notice"></span></div><div id="userwords"></div></details></section>
-<section><h3>音声判定</h3><div class="row">基本レベル<select id="level"><option value="1">1　発声のみ</option><option value="2">2　最初の母音を含む</option><option value="3">3　母音の並び</option><option value="4">4　単語の見本と照合</option></select></div>
+<section><h3>音声判定</h3><p>マイクを開くと最初の2秒間に周囲の音を測ります。測り直すには「マイク終了」を押してから再開してください。</p><div class="row">基本レベル<select id="level"><option value="1">1　発声のみ</option><option value="2">2　最初の母音を含む</option><option value="3">3　母音の並び</option><option value="4">4　単語の見本と照合</option></select></div>
 <div class="row">レベル3<select id="gentle"><option value="1">やさしい</option><option value="0">完全一致</option></select></div>
 <label><input id="split" type="checkbox"> 同じ母音も区切って発声する</label>
 <div class="row">見本の一致基準<input type="range" id="score" min="30" max="95"><output id="sv"></output></div>
@@ -62,10 +114,15 @@ header .tools svg{width:20px;height:20px;color:#087c76;stroke:currentColor;fill:
 <div class="row">受付時間<select id="seconds"><option value="5">5秒</option><option value="8">8秒</option><option value="12">12秒</option><option value="0">時間制限なし</option></select></div>
 <div class="row">声を伸ばす目安<select id="hold"><option value="0.4">0.4秒</option><option value="0.8">0.8秒</option><option value="1.5">1.5秒</option></select></div>
 <p>レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
-<details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><p id="status"></p><p>判定用には音響特徴だけを各3回まで保存します。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>先生の声を録音して登録できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="keep">保存</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
+<details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>先生の声を録音して登録できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
+<section><h3>ゲームの操作ボタン</h3>
+<p>ヘッダーのマイクを押すと受付開始、もう一度押すと中止します。</p>
+<div class="group"><label><input type="checkbox" id="hideTalk">「こえをだす」をヘッダーのマイクに移す</label>
+<label><input type="checkbox" id="hideHelp">あそびかたを先生用へ</label>
+<label><input type="checkbox" id="hideDemo">おためしを先生用へ</label></div></section>
 <section><h3>遊び方</h3><div class="row">1回の問題数<select id="rounds"><option>1</option><option>3</option><option>5</option><option>6</option><option>10</option></select></div><div class="group"><label><input type="checkbox" id="show">読みを表示</label><label><input type="checkbox" id="trial">おためし</label><label><input type="checkbox" id="auto">自動で次へ</label><label><input type="checkbox" id="example">お手本</label></div><div class="row">効果音<input type="range" id="volume" min="0" max="100"></div><div class="row">動き<select id="motion"><option value="1">ふつう</option><option value="0">ひかえめ</option></select></div>
 <p>2回続けて通らないと「つぎへ」が出ます。マイクは待機中ミュートになり、画面を離れると切断します。ほかの人の声や物音に反応することがあります。</p></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.16</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.16-r5</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。音声や画像を外部に送信しません。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section></dialog>
 <script>
 const vowels='あいうえお',sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length,dist=(a,b)=>Math.sqrt(mean(a.map((x,i)=>(x-b[i])**2))),avg=a=>a[0].map((_,i)=>mean(a.map(x=>x[i])))
 function convert(buf,rate){
@@ -1481,6 +1538,7 @@ let prevMix='',reward='',timer=0,answer='',selected='',profileAtOpen,settingsSta
 const variants={0:['ひとつ','ミックス','ミルク','こおり'],1:['うみ','かわ','いけ','しんかい'],5:['すぐ かえる','ひびから かえる'],6:['なまえ','ください','かず','おへんじ']}
 const rewards=['🐣','🦖','🐢','🦄','🤖','🐥','🐉','🦕']
 function home(){
+ closeReception()
  hushSpell();stopRail();stopCurry();hushFish();silenceJuice()
  clearTimeout(timer);cancelAnimationFrame(sceneTimer);stopExample();g=-1;phase='ready';$('home').hidden=false;$('game').hidden=true
  let div=$('cards');div.replaceChildren()
@@ -1627,6 +1685,76 @@ $('replay').onclick=()=>{
  $('replay').hidden=true;$('talk').hidden=true;phase='win';startTime=performance.now();hushSpell();stopRail();curryCue=fishCue=lastCue=-1
  timer=setTimeout(()=>{phase=after;$('replay').hidden=false;$('talk').hidden=false},lengthOfWin()+180)
 }
+// Use the same short analysis windows for games, reference recording and reception.
+const roomProfiles = new WeakMap()
+function roomProfile(stream){
+ if(!roomProfiles.has(stream)){
+  roomProfiles.set(stream,{elapsed:0,frames:[],floor:-120,ready:false})
+ }
+ return roomProfiles.get(stream)
+}
+function checkRoom(room,x,rate){
+ const block = convert(x,rate)
+ const window = new Float32Array(480)
+ window.set(block.subarray(0,480))
+ const feature = frame(window)
+ const {db,period,spec} = feature
+ if(!room.ready){
+  room.elapsed += x.length/rate
+  if(room.elapsed>.15) room.frames.push(feature)
+  if(room.elapsed>=2){
+   const levels = room.frames.map(f=>f.db).sort((a,b)=>a-b)
+   room.floor = levels[Math.floor(levels.length*.75)]
+   room.ready = true
+  }
+  return null
+ }
+ const threshold = Math.max(-cfg.sensitivity,room.floor+5)
+ // Similar spectra need a clearer increase above their measured level.
+ const background = db<=threshold || room.frames.some(f=>db<=f.db+5 && dist(spec,f.spec)<4)
+ return {db,voice:!background && period>.43,background,threshold}
+}
+function roomMessage(room){
+ return '周囲の音を測定中　話さずにお待ちください（'+Math.max(1,Math.ceil(2-room.elapsed))+'秒）'
+}
+
+let refPreview = null
+function encodeRecording(pcm){
+ let raw = ''
+ const gain = .88/Math.max(.01,pcm.reduce((a,v)=>Math.max(a,Math.abs(v)),0))
+ for(const v of pcm) raw += String.fromCharCode(128+Math.round(v*gain*127))
+ return btoa(raw)
+}
+function playRecording(data){
+ stopExample()
+ if(!data) return
+ const context = audio(), raw = atob(data)
+ const buffer = context.createBuffer(1,raw.length,16000)
+ const samples = buffer.getChannelData(0)
+ for(let i=0;i<raw.length;i++) samples[i]=(raw.charCodeAt(i)-128)/128
+ exampleSource=context.createBufferSource()
+ exampleSource.buffer=buffer
+ exampleSource.connect(context.destination)
+ exampleSource.start()
+}
+function updatePlayback(){
+ $('previewRef').disabled = !refPreview
+ $('previewModel').disabled = !clip
+ $('playModel').disabled = !cfg.models[choice]
+ $('refPlays').replaceChildren()
+ cfg.refs[choice]?.forEach((_,i)=>{
+  const data = cfg.refAudio?.[choice]?.[i]
+  const button = document.createElement('button')
+  button.textContent = '見本'+(i+1)+(data?'を再生':'（音声なし）')
+  button.disabled = !data
+  button.onclick = ()=>playRecording(data)
+  $('refPlays').append(button)
+ })
+}
+$('previewRef').onclick = ()=>playRecording(refPreview)
+$('previewModel').onclick = ()=>playRecording(clip)
+$('playModel').onclick = ()=>playRecording(cfg.models[choice])
+$('stopPlayback').onclick = stopExample
 function release(){
  cancel?.();stopExample();mic?.getTracks().forEach(t=>t.stop());mic=null;audioCtx?.close().catch(()=>{});audioCtx=null;$('off').hidden=true
 }
@@ -1635,7 +1763,7 @@ document.onvisibilitychange=()=>{if(document.hidden)release()}
 window.addEventListener('pagehide',release)
 function lock(v){
  for(let b of document.querySelectorAll('button,select,input'))b.disabled=v
- if(!v){$('save').disabled=!pending;$('keep').disabled=!clip;$('remove').disabled=!cfg.refs[choice]?.length;$('pass').disabled=g<0||phase!=='ready'}
+ if(!v){updatePlayback();$('save').disabled=!pending;$('keep').disabled=!clip;$('remove').disabled=!cfg.refs[choice]?.length;$('pass').disabled=g<0||phase!=='ready'}
 }
 function fail(info,text){
  if(++misses>=2){$('skip').hidden=false;$('demo').hidden=true}
@@ -1650,7 +1778,7 @@ async function listen(type){
  if(play&&!active&&lv===4&&!cfg.refs[word]?.length){fail(info,'先生用で「'+word+'」の見本を登録してください');return}
  if(!window.isSecureContext){info.textContent='マイクを使うには https:// で始まる公開ページを開いてください。';return}
  if(!navigator.mediaDevices?.getUserMedia){info.textContent='マイクが使えません。iPadではSafariで公開ページを直接開いてください。';return}
- stopExample();busy=true;pending=clip=null;lock(true);btn.disabled=false;btn.textContent='やめる';info.textContent='マイクを じゅんび中…'
+ stopExample();busy=true;refPreview=pending=clip=null;lock(true);btn.disabled=false;btn.textContent='やめる';info.textContent='マイクを じゅんび中…'
  let stopped=false,stream,proc,source,timeout,finish,abort
  let stop=new Promise(r=>abort=r);cancel=()=>{stopped=true;abort();finish?.()}
  let passed=false
@@ -1660,20 +1788,23 @@ async function listen(type){
  stream=mic?.getAudioTracks()[0]?.readyState==='live'?mic:await Promise.race([navigator.mediaDevices.getUserMedia({audio:{channelCount:1,autoGainControl:false,echoCancellation:false,noiseSuppression:false}}).then(s=>{if(stopped)s.getTracks().forEach(t=>t.stop());return s}),stop])
  if(stopped){stream?.getTracks().forEach(t=>t.stop());return}
  mic=stream;let track=mic.getAudioTracks()[0];track.enabled=true;track.onended=()=>{if(mic===stream)release()};$('off').hidden=false
+ const room=roomProfile(stream)
  source=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(2048,1,1)
  let chunks=[],time=0,rate=ctx.sampleRate,voiced=0,last=-10,span=0,highest=0,energy=0,started=false,land=false,red=-1,good=false,run=0,lastBeat=-1,duration=play?cfg.seconds:8,clock=0
  beats=[];progress=g===17?plant:0
  btn.classList.add('live')
  await new Promise(done=>{
  let ended=false;const resolve=()=>{ended=true;done()}
- finish=resolve;if(duration)timeout=setTimeout(resolve,duration*1000+450)
- info.textContent='どうぞ！'
+ finish=resolve;if(duration)timeout=setTimeout(resolve,duration*1000+(room.ready?450:2600))
+ info.textContent=room.ready?'どうぞ！':roomMessage(room)
  proc.onaudioprocess=e=>{
  if(ended)return
- let x=e.inputBuffer.getChannelData(0).slice(),dt=x.length/rate;time+=dt;clock+=dt
+ let x=e.inputBuffer.getChannelData(0).slice(),dt=x.length/rate;const check=checkRoom(room,x,rate)
+ if(!check){info.textContent=room.ready?'どうぞ！':roomMessage(room);return}
+ time+=dt;clock+=dt
+ if(play && check.background)x.fill(0)
  chunks.push(x);if(clock>13)chunks.shift()
- let db=10*Math.log10(x.reduce((s,v)=>s+v*v,0)/x.length+1e-12),loud=db>-cfg.sensitivity,signal=loud
- if(active&&loud){let block=convert(x,rate);signal=block.length>=480?frame(block.subarray(0,480)).period>.4:loud}
+ const db=check.background?-120:check.db,signal=check.voice
  if(signal){
  if(time-last>.13){run=0;started=false}
  run+=dt;voiced+=dt;last=time;highest=Math.max(highest,db+cfg.sensitivity)
@@ -1701,12 +1832,17 @@ async function listen(type){
  })
  track.enabled=false;source.disconnect();proc.disconnect();proc.onaudioprocess=null;if(stopped)return
  let buf=new Float32Array(chunks.reduce((a,b)=>a+b.length,0)),i=0;for(let c of chunks){buf.set(c,i);i+=c.length}
- let pcm=convert(buf,rate),analysis=analyze(pcm,-cfg.sensitivity)
+ let pcm=convert(buf,rate)
+ const analysis=analyze(pcm,Math.max(-cfg.sensitivity,room.floor+5))
  if(play&&analysis)stat().attempt++
- if(!analysis&&!(active&&good&&voiced>.12)){if(play){prev=games[g][0]+' ／ 声を確認できませんでした';fail(info,'きこえなかったよ。もういちど！')}else info.textContent='声を確認できませんでした';return}
+ if((!analysis||voiced<.075)&&!(active&&good&&voiced>.12)){if(play){prev=games[g][0]+' ／ 声を確認できませんでした';fail(info,'きこえなかったよ。もういちど！')}else info.textContent='声を確認できませんでした';return}
  if(!play){
- if(sample){pending=vowels.includes(choice)?analysis.feature:analysis.seq;info.textContent='「'+choice+'」の候補　推定 '+read(analysis,cfg.refs)+' ／ よければ追加してください。'}
- else{let raw='',gain=.88/Math.max(.01,pcm.reduce((a,v)=>Math.max(a,Math.abs(v)),0));for(let v of pcm)raw+=String.fromCharCode(128+Math.round(v*gain*127));clip=btoa(raw);info.textContent='「'+choice+'」を録音しました。保存ボタンで登録します。'}
+ if(sample){
+  refPreview=encodeRecording(pcm)
+  pending=vowels.includes(choice)?analysis.feature:analysis.seq
+  info.textContent='「'+choice+'」の録音を再生して、確認後に見本に追加してください。'
+ }
+ else{clip=encodeRecording(pcm);info.textContent='「'+choice+'」を録音しました。保存ボタンで登録します。'}
  return}
  if(active){
  if(g===17)plant=progress
@@ -1746,13 +1882,238 @@ function exampleVowels(){
  }}
  exampleSource=c.createBufferSource();exampleSource.buffer=buf;exampleSource.connect(c.destination);exampleSource.start()
 }
-const fields=['level','gentle','split','score','sensitivity','seconds','hold','rounds','show','trial','auto','example','volume','motion','category']
+const receptionPhrases = [
+ {words:'はいってもいいですか', display:'はいっても いいですか', reply:'はい、どうぞ'},
+ {words:'しつれいします', display:'しつれいします', reply:'はい、どうぞ'},
+ {words:'かしてください', display:'かしてください', reply:'はい、どうぞ'},
+ {words:'ありがとうございます', display:'ありがとうございます', reply:'どういたしまして'},
+ {words:'すみません', display:'すみません', reply:'はい、なんですか'},
+ {words:'おはようございます', display:'おはようございます', spoken:'おはよーございます', reply:'おはようございます'},
+ {words:'こんにちは', display:'こんにちは', spoken:'こんにちわ', reply:'こんにちは'},
+ {words:'さようなら', display:'さようなら', spoken:'さよーなら', reply:'さようなら'}
+]
+const receptionKey = 'koe.reception.1'
+const receptionChoice = $('receptionChoice'), receptionMethod = $('receptionMethod')
+receptionPhrases.forEach(({display}, index) => receptionChoice.add(new Option(display,index)))
+try {
+ const saved = JSON.parse(localStorage.getItem(receptionKey))
+ if(receptionPhrases[saved?.phrase]) receptionChoice.value = saved.phrase
+
+} catch {}
+let receptionSession = null
+
+function renderReception(state, message = ''){
+ const phrase = receptionPhrases[receptionChoice.value]
+ const accepted = state === 'accepted', active = receptionSession !== null
+ $('receptionDisplay').dataset.state = state
+ $('receptionPhrase').hidden = accepted
+ $('receptionPhrase').textContent = phrase.display
+ $('receptionState').textContent = message
+ $('receptionMark').hidden = !accepted
+ $('receptionAnswer').textContent = accepted ? phrase.reply : ''
+ $('receptionToggle').textContent = active ? '受付をとめる' : '受付をはじめる'
+ receptionChoice.disabled = receptionMethod.disabled = $('receptionTraining').disabled = active
+}
+function stopReception(message = '受付は停止しています'){
+ const session = receptionSession
+ receptionSession = null
+ if(session){
+  clearTimeout(session.replyTimer)
+  if(session.processor){
+   session.processor.onaudioprocess = null
+   session.processor.disconnect()
+  }
+  session.source?.disconnect()
+  session.stream?.getTracks().forEach(track => track.stop())
+  session.context?.close().catch(()=>{})
+  session.wakeLock?.release().catch(()=>{})
+ }
+ renderReception('stopped',message)
+}
+function closeReception(){
+ if($('reception').hidden) return
+ stopReception()
+ $('reception').hidden = true
+ document.body.classList.remove('reception-open')
+}
+function syncReceptionLevel(){
+ const phrase = receptionPhrases[receptionChoice.value]
+ receptionMethod.value = cfg.overrides[phrase.words] || 0
+ receptionMethod.options[0].textContent = '基本と同じ（レベル'+cfg.level+'）'
+ renderReception('stopped','レベル'+(Number(receptionMethod.value)||cfg.level)+'　「受付をはじめる」を押してください')
+}
+receptionChoice.onchange = ()=>{
+ try {localStorage.setItem(receptionKey,JSON.stringify({phrase:+receptionChoice.value}))} catch {}
+ syncReceptionLevel()
+}
+receptionMethod.onchange = ()=>{
+ cfg.overrides[receptionPhrases[receptionChoice.value].words] = Number(receptionMethod.value)
+ persist()
+ syncReceptionLevel()
+}
+$('receptionEntry').onclick = ()=>{
+ release()
+ $('home').hidden = true
+ $('reception').hidden = false
+ document.body.classList.add('reception-open')
+ syncReceptionLevel()
+ window.scrollTo(0,0)
+}
+$('receptionTraining').onclick = ()=>{
+ $('settings').onclick()
+ $('training').open = true
+ $('sample').value = receptionPhrases[receptionChoice.value].words
+ training()
+ $('training').scrollIntoView({block:'nearest'})
+}
+$('receptionBack').onclick = home
+$('receptionToggle').onclick = ()=>receptionSession ? stopReception() : startReception()
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden && receptionSession) stopReception('受付を再開するにはボタンを押してください')
+})
+window.addEventListener('pagehide',()=>{
+ if(receptionSession) stopReception()
+})
+
+function receptionMatches(pcm, session){
+ const analysis = analyze(pcm, session.threshold)
+ if(!analysis) return false
+ if(session.method === 'voice') return true
+ if(session.method === 'sample'){
+  return session.samples.some(sample => compare(analysis.seq,sample) >= session.score)
+ }
+ const target = session.target
+ const vowelsHeard = read(analysis,session.refs)
+ const heard = cfg.split ? vowelsHeard : collapse(vowelsHeard)
+ if(session.method==='first') return heard.includes(target[0])
+ if(heard === target) return true
+ if(!cfg.gentle) return false
+ // Allow brief extra sounds while still requiring the target vowels in order.
+ const voicedSeconds = analysis.groups.reduce((seconds, group) => seconds + group.length * .01, 0)
+ return voicedSeconds >= target.length * .085 && heard.length <= target.length + 3 &&
+  ordered(analysis,session.refs,target,cfg.split)
+}
+
+function receivePhraseAudio(session, samples, rate){
+ if(receptionSession !== session || session.replyTimer) return
+ const duration = samples.length / rate
+ const check = checkRoom(session.room,samples,rate)
+ if(!check){
+  if(session.room.ready) renderReception('listening','こえを まっています')
+  else $('receptionState').textContent = roomMessage(session.room)
+  return
+ }
+ const loud = check.voice
+ if(loud) session.silence = 0
+ else session.silence += duration
+ // After a long noise or an answer, wait for a quiet gap before starting a new phrase.
+ if(session.waitForQuiet){
+  if(session.silence >= .35) session.waitForQuiet = false
+  return
+ }
+ if(!session.chunks.length && !loud) return
+ if(loud) session.voiced += duration
+ session.chunks.push(check.background ? new Float32Array(samples.length) : samples.slice())
+ session.duration += duration
+ const enoughVoice = session.method === 'voice' && session.voiced >= .13
+ if(!enoughVoice && session.duration < 10 && session.silence < .85) return
+
+ const chunks = session.chunks
+ const tooLong = session.duration >= 10 && session.silence < .85
+ session.chunks = []
+ session.duration = 0
+ const voiced = session.voiced
+ session.voiced = 0
+ if(tooLong){
+  session.waitForQuiet = true
+  return
+ }
+ if(voiced < .075) return
+ const pcm = new Float32Array(chunks.reduce((length, chunk)=>length+chunk.length,0))
+ let offset = 0
+ for(const chunk of chunks){
+  pcm.set(chunk,offset)
+  offset += chunk.length
+ }
+ if(!receptionMatches(convert(pcm,rate),session)) return
+ renderReception('accepted')
+ session.replyTimer = setTimeout(()=>{
+  session.replyTimer = null
+  session.silence = 0
+  session.waitForQuiet = true
+  renderReception('listening','こえを まっています')
+ },3200)
+}
+
+async function startReception(){
+ const phrase = receptionPhrases[receptionChoice.value]
+ const level = cfg.overrides[phrase.words] || cfg.level
+ const method = ['voice','first','vowels','sample'][level-1]
+ const samples = cfg.refs[phrase.words]
+ if(method === 'sample' && !samples?.length){
+  renderReception('stopped','先生用で、このフレーズの見本を登録してください')
+  $('receptionConfig').open = true
+  return
+ }
+ if(!navigator.mediaDevices?.getUserMedia){
+  renderReception('stopped','マイクを使うには、Safariで公開ページを開いてください')
+  return
+ }
+ const session = {
+  method,samples,refs:cfg.refs,score:cfg.score,threshold:-cfg.sensitivity,
+  target:cfg.split ? pattern(phrase.spoken || phrase.words) : collapse(pattern(phrase.spoken || phrase.words)),
+  voiced:0,
+  chunks:[],duration:0,silence:0,waitForQuiet:false
+ }
+ receptionSession = session
+ $('receptionConfig').open = false
+ renderReception('starting','マイクを じゅんびしています')
+ try {
+  const context = session.context = new AudioContext()
+  const resumed = context.resume()
+  const requested = navigator.mediaDevices.getUserMedia({
+   audio:{channelCount:1,autoGainControl:false,echoCancellation:false,noiseSuppression:false}
+  }).then(stream=>{
+   if(receptionSession !== session) stream.getTracks().forEach(track=>track.stop())
+   else session.stream = stream
+   return stream
+  })
+  const [,stream] = await Promise.all([resumed,requested])
+  if(receptionSession !== session) return
+  session.room = roomProfile(stream)
+  const source = session.source = context.createMediaStreamSource(stream)
+  const processor = session.processor = context.createScriptProcessor(2048,1,1)
+  processor.onaudioprocess = event => receivePhraseAudio(session,event.inputBuffer.getChannelData(0),context.sampleRate)
+  for(const track of stream.getAudioTracks()){
+   track.onended = ()=>{if(receptionSession === session) stopReception('マイクが停止しました。受付を再開してください')}
+  }
+  context.onstatechange = ()=>{
+   if(receptionSession === session && context.state !== 'running'){
+    stopReception('マイクが停止しました。受付を再開してください')
+   }
+  }
+  source.connect(processor)
+  processor.connect(context.destination)
+  renderReception('measuring',roomMessage(session.room))
+  navigator.wakeLock?.request('screen').then(lock=>{
+   if(receptionSession === session) session.wakeLock = lock
+   else lock.release().catch(()=>{})
+  }).catch(()=>{})
+ } catch(error){
+  if(receptionSession !== session) return
+  const message = error.name === 'NotAllowedError' ? 'Safariでマイクを許可して、受付をはじめてください' : 'マイクを使用できません。端末を確認して、受付をはじめてください'
+  stopReception(message)
+ }
+}
+const fields=['hideTalk','hideHelp','hideDemo','level','gentle','split','score','sensitivity','seconds','hold','rounds','show','trial','auto','example','volume','motion','category']
 for(let p of 'ABCDEF')$('profile').add(new Option('児童 '+p,p))
 for(let k of ['ゲームに合わせる',...Object.keys(sets),'自分の写真'])$('category').add(new Option(k,k))
 function training(){
+ stopExample()
+ refPreview=null
  choice=$('sample').value;pending=clip=null;$('status').textContent=$('modelmsg').textContent=''
  $('override').value=cfg.overrides[choice]||0
- $('refinfo').textContent='母音 '+pattern(choice)+' ／ 見本 '+(cfg.refs[choice]?.length||0)+' / 3　'+(cfg.models[choice]?'お手本あり':'')
+ $('refinfo').textContent='目標の母音 '+pattern(choice)+' ／ 見本 '+(cfg.refs[choice]?.length||0)+' / 3　'+(cfg.models[choice]?'お手本あり':'')
  lock(false)
 }
 function tasks(){
@@ -1764,8 +2125,9 @@ function tasks(){
  if(!packs[k].length)$('pool').textContent='先に写真を追加してください。現在は果物が出ます。'
  $('userwords').replaceChildren()
  for(let w of packs['自分の写真']){let b=document.createElement('button');b.textContent=w+' を削除';b.onclick=()=>{if(confirm(w+' の写真を削除しますか？')){delete cfg.photos[w];delete images[w];packs['自分の写真']=Object.keys(images);cfg.excluded['自分の写真']=[];persist();tasks()}};$('userwords').append(b)}
- $('sample').replaceChildren();for(let v of new Set([...vowels,...pool(),...Object.keys(icons),...Object.keys(images),'あお','うえ','あいお','こおり']))$('sample').add(new Option(v,v))
- if(g>=0&&(!voiceGame()))$('sample').value=word
+ $('sample').replaceChildren();for(let v of new Set([...vowels,...pool(),...Object.keys(icons),...Object.keys(images),...receptionPhrases.map(phrase=>phrase.words),'あお','うえ','あいお','こおり']))$('sample').add(new Option(v,v))
+ if(!$('reception').hidden)$('sample').value=receptionPhrases[receptionChoice.value].words
+ else if(g>=0&&(!voiceGame()))$('sample').value=word
  if(!$('sample').value)$('sample').selectedIndex=0
  training()
 }
@@ -1777,14 +2139,17 @@ function sync(){
  $('history').innerHTML=Object.entries(cfg.stats).map(([i,v])=>'<p>'+games[i][0]+'　発声 '+v.attempt+' ／ クリア '+v.win+' ／ スキップ '+v.skip+'</p>').join('')+'<p>おためしは集計しません。クリアには先生が進めた問題を含みます。複数の言葉を言う課題は最後まで進むと1問です。</p>'
  tasks()
 }
-for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;$('sv').textContent=cfg.score;$('dv').textContent=cfg.sensitivity;if(k==='category')tasks();persist()}
+for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;$('sv').textContent=cfg.score;$('dv').textContent=cfg.sensitivity;if(k==='category')tasks();applyControls();persist()}
 $('profile').onchange=()=>{player=$('profile').value;load();sync()}
 $('override').onchange=()=>{cfg.overrides[choice]=+$('override').value;persist()}
 $('sample').onchange=training
 $('record').onclick=()=>listen('ref');$('model').onclick=()=>listen('model')
-$('save').onclick=()=>{if(!pending)return;(cfg.refs[choice]??=[]).push(pending);persist();training();$('status').textContent='見本を追加しました'}
+$('save').onclick=()=>{if(!pending)return;const refs=cfg.refs[choice]??=[]
+ const recordings=(cfg.refAudio??={})[choice]??=[]
+ recordings[refs.length]=refPreview
+ refs.push(pending);persist();training();$('status').textContent='見本を追加しました'}
 $('keep').onclick=()=>{if(!clip)return;cfg.models[choice]=clip;persist();training();$('modelmsg').textContent='お手本を登録しました'}
-$('remove').onclick=()=>{cfg.refs[choice]?.pop();persist();training()}
+$('remove').onclick=()=>{cfg.refs[choice]?.pop();cfg.refAudio?.[choice]?.splice(cfg.refs[choice]?.length||0);persist();training()}
 $('erase').onclick=()=>{delete cfg.models[choice];persist();training()}
 $('add').onclick=async()=>{
  let w=$('kana').value.trim(),file=$('photo').files[0]
@@ -1795,14 +2160,54 @@ $('add').onclick=async()=>{
  cfg.photos[w]=c.toDataURL('image/jpeg',.78);images[w]=new Image();images[w].src=cfg.photos[w];packs['自分の写真']=Object.keys(images);cfg.category='自分の写真';cfg.excluded[cfg.category]=[];persist();sync();$('notice').textContent='追加しました';$('kana').value=$('photo').value=''
  }catch{$('notice').textContent='画像を開けませんでした'}finally{URL.revokeObjectURL(url)}
 }
+// Mirror the game button so recording, replay and manual advance use the same action.
+function syncTeacherTalk(){
+ const button=$('teacherTalk')
+ const talk=$('talk')
+ button.hidden=g<0 || !cfg.hideTalk || talk.hidden
+ const advance=phase==='wait'||phase==='done'
+ const label=advance ? talk.textContent : busy ? '録音を止める' : 'こえをだす'
+ button.disabled=talk.disabled
+ button.title=label
+ button.setAttribute('aria-label',label)
+ button.classList.toggle('recording',busy)
+ button.classList.toggle('advance',advance)
+ button.querySelector('span').textContent=advance ? label : ''
+}
+$('teacherTalk').onclick=()=>$('talk').click()
+const talkObserver=new MutationObserver(syncTeacherTalk)
+talkObserver.observe($('talk'),{childList:true,attributeFilter:['hidden','disabled']})
+talkObserver.observe($('game'),{attributeFilter:['hidden']})
+
+function applyControls(){
+ for(const key of ['hideTalk','hideHelp','hideDemo']) document.body.classList.toggle(key,!!cfg[key])
+ syncTeacherTalk()
+ $('teacherHelp').hidden=g<0||!cfg.hideHelp
+ $('teacherDemo').hidden=g<0||!cfg.hideDemo||$('demo').hidden||!cfg.trial
+}
+let teacherAction=null
+for(const name of ['Help','Demo']){
+ $('teacher'+name).onclick=()=>{
+  teacherAction=name.toLowerCase()
+  $('panel').close()
+ }
+}
 function settingsHash(){return JSON.stringify([player,cfg.category,cfg.excluded,cfg.rounds,Object.keys(cfg.photos)])}
 $('settings').onclick=$('mode').onclick=()=>{
+ if(busy){cancel?.();return}
  if(phase==='win')return
- stopExample();settingsStart=settingsHash();$('notice').textContent='';sync();$('panel').showModal()
+ stopExample();settingsStart=settingsHash();$('notice').textContent='';sync();applyControls();$('panel').showModal();$('panel').scrollTop=0
 }
 $('close').onclick=()=>$('panel').close()
 $('panel').oncancel=e=>{if(busy){e.preventDefault();cancel?.()}}
-$('panel').onclose=()=>{if(g<0)home();else if(phase!=='win'){if(settingsStart!==settingsHash())enter(g);else if(phase==='ready')prepare();else if(phase==='wait'&&cfg.auto)showNext()}}
+$('panel').onclose=()=>{
+ stopExample()
+ const action=teacherAction
+ teacherAction=null
+ applyControls()
+ if(!$('reception').hidden){release();syncReceptionLevel();return}if(g<0)home();else if(phase!=='win'){if(settingsStart!==settingsHash())enter(g);else if(phase==='ready'&&!action)prepare();else if(phase==='wait'&&cfg.auto)showNext()}
+ if(action&&g>=0&&!$(action).hidden)$(action).click()
+}
 $('clear').onclick=()=>{if(confirm('児童 '+player+' の記録・写真・音声・設定をすべて削除しますか？')){delete stored[player];try{localStorage.removeItem(key())}catch{}load();settingsStart='';sync()}}
-load();home()
+load();applyControls();home()
 </script></html>
