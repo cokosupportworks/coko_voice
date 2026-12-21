@@ -193,7 +193,21 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
  #game.crane>.row{flex-wrap:wrap}
 }
 #game.hush #pace,#game.hush #title,#game:not(.hush) #skipStory,#game.hush #console>div:first-child:has(#word:empty):has(#msg:empty){display:none}
-#game.hush #skipStory{background:#176c69;color:white;font-weight:bold}</style>
+#game.hush #skipStory{background:#176c69;color:white;font-weight:bold}#game.noMessage #console>div:first-child{display:none}
+#micPanel{width:min(92vw,570px);padding:20px;color:#223a54}
+#micPanel h2{margin:0;font-size:23px}
+#micPanel section{padding:16px;margin:14px 0}
+#micPanel p{font-size:14px;margin:8px 0}
+#micPanel .row{gap:8px;flex-wrap:wrap;margin:10px 0}
+#micPanel input{min-width:90px;flex:1;max-width:220px}
+#micPanel output{font-variant-numeric:tabular-nums}
+#micPanel meter{display:block;width:100%;height:28px;accent-color:#087c76}
+#micStatus{color:#106963;min-height:1.6em}
+#micPanel select{max-width:100%}
+@media(max-width:1100px){header #credit{display:none}}
+@media(max-width:850px){#micSetup span{display:none}header .tools #micSetup svg{display:block}header .tools #micSetup{min-width:42px}}
+@media(max-width:570px){header .tools{flex-wrap:wrap;justify-content:center;flex-shrink:1}header #brand{flex-basis:145px}}
+</style>
 <header><button id="brand" aria-label="ココトレ・ボイス　ホームへ" title="ホームへ"><svg xmlns="http://www.w3.org/2000/svg" width="603" height="100" viewBox="0 0 603 100" role="img" aria-label="ココトレ・ボイス"><title>ココトレ・ボイス</title><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M44 12 C22 12 8 27 8 48 C8 62 15 73 27 80 L26 92 L45 81" stroke="#008980" stroke-width="11"/>
 <path d="M58 82 C78 81 92 67 92 47 C92 34 86 24 75 17 L76 6 L57 16" stroke="#193C60" stroke-width="11"/>
@@ -214,7 +228,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <path d="M543 27H584Q574 59 539 75 M571 54L592 75"/>
 </g>
 <path d="M441 15L444 21 M454 12L457 18" stroke="#00857D" stroke-width="7.8"/>
-</g></svg></button><div id="credit">発声・発音・発語のトレーニング<small>ココサポートワークス</small></div><div class="tools"><button id="off" hidden>マイク終了</button><button id="book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q16 3 12 6V21"/></svg>ずかん</button><button id="teacherTalk" hidden aria-label="こえをだす">
+</g></svg></button><div id="credit">発声・発音・発語のトレーニング<small>ココサポートワークス</small></div><div class="tools"><button id="off" hidden>マイク終了</button><button id="micSetup" aria-label="マイク設定" title="マイク設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/></svg><span>マイク設定</span></button><button id="book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q16 3 12 6V21"/></svg>ずかん</button><button id="teacherTalk" hidden aria-label="こえをだす">
 <svg aria-hidden="true" viewBox="0 0 24 24">
  <g class="microphone"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></g>
  <rect class="stopIcon" x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>
@@ -245,9 +259,27 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <section><h3>このコースの 自己ベスト</h3><div id="gpRecords"></div></section></dialog>
 <dialog id="album" ><div class="row top"><h2>わたしの ずかん</h2><button onclick="$('album').close()">とじる</button></div><div id="pet" hidden><div id="petIcon"></div><p id="petLabel"></p><input type="text" id="petName" placeholder="なまえ" maxlength="10"><button id="namePet">なづける</button><button id="feed">🍎 ごはん</button></div><div id="collection"></div></dialog>
 <dialog id="how"><div class="row"><h2 id="howTitle"></h2><button onclick="$('how').close()">とじる</button></div><section><h3 id="howText"></h3><p>「どうぞ！」が でたら はなそう。「おためし」は こえを ださずに あそべます。ずかんには のこりません。</p></section><p>先生へ　説明は標準の出題用です。課題を変えた場合は、選んだカードの言葉で進みます。単語は「先生用」の個別設定でお手本を録音できます。母音の標準のお手本には、周波数を組み合わせた合成音を使います。</p></dialog>
+<dialog id="micPanel" aria-labelledby="micTitle">
+<div class="row"><h2 id="micTitle">マイク設定</h2><button id="micClose" class="major" autofocus>とじる</button></div>
+<section>
+<div class="row"><label for="micLevel">入力音量</label><output id="micDb">― dB</output></div>
+<meter id="micLevel" min="-90" max="0" value="-90"></meter>
+<div id="micStatus"></div><p id="micFloor"></p>
+<button id="micMeasure">周囲の音を測り直す</button>
+</section>
+<section>
+<label class="row">マイク感度<input id="quickSensitivity" type="range" min="30" max="70"><output id="quickValue"></output></label>
+<label class="row">周囲の音を除く強さ<select id="quickGuard"></select></label>
+<label class="row">近くの声を優先<select id="quickNear"></select></label>
+<p>いつもの位置で小さく「あー」と言ってください。声を拾いにくいときは感度を上げるか、近くの声の優先を弱めます。遠くの声を拾うときは優先を強めます。</p>
+<p>声の立ち上がりと振動の規則性から推定します。距離の実測はできません。「しーーっ」の息の音は別判定です。</p>
+<p id="micExtra"></p>
+</section>
+<p>この画面では音声を保存しません。設定は先生用と共通です。</p>
+</dialog>
 <dialog id="panel" aria-label="先生用">
 <div class="top">
-<div class="row"><h2>先生用 <small id="person" hidden></small></h2><select id="profile" aria-label="個人設定"></select><button id="close" class="major">とじる</button></div>
+<div class="row"><h2>先生用 <small id="person" hidden></small></h2><select id="profile" aria-label="個人設定"></select><button id="close" autofocus class="major">とじる</button></div>
 <div role="tablist" aria-label="設定の種類">
 <button id="generalTab" role="tab" aria-controls="generalPane" aria-selected="true">全体設定</button>
 <button id="gameTab" role="tab" aria-controls="gamePane" aria-selected="false" tabindex="-1">ゲーム別設定</button>
@@ -292,17 +324,18 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <label><input type="checkbox" id="hideDemo">おためしを先生用へ</label></div></section>
 <section><h3>遊び方</h3><div class="group"><label><input type="checkbox" id="show">読みを表示</label><label><input type="checkbox" id="trial">おためし</label><label><input type="checkbox" id="auto">自動で次へ</label><label><input type="checkbox" id="example">お手本</label></div><div class="row">効果音<input type="range" id="volume" min="0" max="100"></div><div class="row">動き<select id="motion"><option value="1">ふつう</option><option value="0">ひかえめ</option></select></div>
 <p>2回続けて通らないと「つぎへ」が出ます。マイクは待機中ミュートになり、画面を離れると切断します。ほかの人の声や物音に反応することがあります。</p></section>
-<section><h3>音声判定</h3><p>マイクを開くと最初の2秒間に周囲の音を測ります。測り直すには「マイク終了」を押してから再開してください。</p><div class="row">基本レベル<select id="level"><option value="1">1　発声のみ</option><option value="2">2　先頭の母音が一致</option><option value="3">3　母音の並び・見本</option><option value="4">4　単語の見本と照合</option></select></div>
+<section><h3>音声判定</h3><p>マイクを開くと最初の2秒間に周囲の音を測ります。測り直すにはヘッダーの「マイク設定」を開いてください。</p><div class="row">基本レベル<select id="level"><option value="1">1　発声のみ</option><option value="2">2　先頭の母音が一致</option><option value="3">3　母音の並び・見本</option><option value="4">4　単語の見本と照合</option></select></div>
 <div class="row">レベル3<select id="gentle"><option value="1">やさしい</option><option value="0">母音は完全一致</option></select></div>
 <label><input id="split" type="checkbox"> 同じ母音も区切って発声する</label>
 <div class="row">見本の一致基準<input type="range" id="score" min="30" max="95"><output id="sv"></output></div>
+<label class="row">近くの声を優先<select id="nearMode"><option value="1">標準</option><option value="2">強め</option><option value="3">弱め</option><option value="0">オフ</option></select></label>
 <div class="row">マイク感度<input type="range" id="sensitivity" min="30" max="70"><output id="dv"></output></div>
 <div class="row">受付時間<select id="seconds"><option value="5">5秒</option><option value="8">8秒</option><option value="12">12秒</option><option value="0">時間制限なし</option></select></div>
-<div class="row">こえで うごかす・周囲の音を除く強さ<select id="guard"><option value="7">弱め</option><option value="10">標準</option><option value="15">強め</option></select></div>
+<div class="row">周囲の音を除く強さ<select id="guard"><option value="7">弱め</option><option value="10">標準</option><option value="15">強め</option></select></div>
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは除く強さを上げてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r61</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r63</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -319,6 +352,8 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <label class="row">最初の組が門に着くまで<select id="hushWait"><option value="6">ゆっくり</option><option value="4">標準</option><option value="3">速め</option></select></label>
 <p>ステージ数が通行人の組数です。通行人が門に着く前に「しーっ」と息を伸ばします。声の大きさよりも、持続する摩擦音を見ます。似た雑音と区別できない場合は全体設定で代理判定をオンにし、発声に合わせてヘッダーの「しー」を押してください。</p><p>3組が話したまま通ると犬が起きます。「おためし」は成功と失敗を交互に上映します。</p></section>
 <section id="clawSettings" hidden><h3>あいのクレーンゲーム</h3>
+<label class="row">反応する声の最小音量<select id="clawFloor"><option value="-120">追加制限なし</option><option value="-60">小さめ（−60 dB）</option><option value="-52">標準（−52 dB）</option><option value="-45">大きめ（−45 dB）</option><option value="-38">さらに大きめ（−38 dB）</option></select></label>
+<p>端末に届いた音量で判定します。下の「マイクで聞き分けを試す」で、周囲の声より大きく、本人の声より小さい値に合わせてください。距離や話者は判別できません。</p>
 <label class="row">伸ばしたときの移動<select id="clawSpeed"><option value="0.86">ゆっくり</option><option value="0.59">標準</option><option value="0.38">速め</option></select></label>
 <p>「あ」で左右、「い」で奥と手前。「ゴー」の母音「お」で下ろします。端で折り返します。1音ずつ短く区切ってください。下降は少し長めに。全体の判定レベルにかかわらず母音を比較します。</p>
 <p id="clawRefs"></p><div class="group" id="clawSamples"></div>
@@ -416,7 +451,7 @@ function convert(buf,rate){
  for(let i=0;i<out.length;i++){let a=Math.floor(i*step),b=Math.max(a+1,Math.floor((i+1)*step));for(let j=a;j<b;j++)out[i]+=buf[j]/(b-a)}
  return out
 }
-function frame(x,noise,widePitch=false){
+function frame(x,noise,widePitch=false,pitchOnly=false){
  let r=new Float64Array(512),im=r.slice(),energy=0,period=0
  for(let i=0;i<480;i++){energy+=x[i]*x[i];r[i]=(x[i]-.96*(x[i-1]||0))*(.5-.5*Math.cos(2*Math.PI*i/479))}
  for(let lag=24;lag<=220;lag+=2){
@@ -432,6 +467,7 @@ function frame(x,noise,widePitch=false){
    if(match>.68)period=Math.max(period,match)
   }
  }
+ if(pitchOnly)return {db:10*Math.log10(energy/480+1e-14),period}
  for(let i=1,j=0;i<512;i++){let bit=256;while(j&bit){j^=bit;bit>>=1}j^=bit;if(i<j)[r[i],r[j]]=[r[j],r[i]]}
  for(let n=2;n<=512;n*=2)for(let k=0;k<n/2;k++){
  let c=Math.cos(-2*Math.PI*k/n),s=Math.sin(-2*Math.PI*k/n)
@@ -524,14 +560,20 @@ function vowelResonances(pcm,offset){
 // Some rounded お vowels have two prominent low resonances. Check a
 // sustained pattern, so a brief low-frequency transition or nasal does not
 // override い/う. Use raw band energies rather than the centered spectrum.
+function roundedO(spec,f1,f2){
+ const band=(a,b)=>Math.max(...spec.slice(a,b))
+ const body=band(6,10)
+ return f1>=350&&f1<=590&&f2>=650&&f2<=1100&&f2-f1>=190&&
+  body>=band(1,6)-7&&band(10,14)<body-4&&band(11,13)<body-10&&band(14,20)<body+6
+}
 function sustainedRoundedVowel(frames,refs){
  let run=0,longest=0,roundedEnergy=0,totalEnergy=0
  let last=-Infinity
  for(const f of frames){
   const energy=10**(f.db/10)
   totalEnergy+=energy
-  const rounded=f.low>=250 && f.low<=480 && f.high>=520 && f.high<=900 &&
-   sum(f.power.slice(9,19))<.08*sum(f.power.slice(1,9)) &&
+  const rounded=(roundedO(f.spec,f.low,f.high) || f.low>=250 && f.low<=480 && f.high>=520 && f.high<=900 &&
+   sum(f.power.slice(9,19))<.08*sum(f.power.slice(1,9))) &&
    (!refs[f.estimated]?.length || f.estimated==='お')
   if(rounded){
    run=f.i-last<=2 ? run+1 : 1
@@ -549,8 +591,10 @@ function estimateVowels(analysis,refs){
  const nuclei=[],voicedFrames=[]
  for(const group of analysis.groups){
   const frames=group.map((f,i)=>{
-   const estimated=identify(avg(group.slice(Math.max(0,i-3),i+4).map(x=>x.spec)),refs)
+   const smooth=avg(group.slice(Math.max(0,i-3),i+4).map(x=>x.spec))
+   let estimated=identify(smooth,refs)
    const [low,high]=vowelResonances(analysis.pcm,f.i*160)
+   if(!refs[estimated]?.length && roundedO(smooth,low,high))estimated="お"
    const open=low>=660 && low<=1250 && !(estimated!=='あ' && refs[estimated]?.length)
    return {...f,low,high,open,estimated}
   })
@@ -850,7 +894,7 @@ function pattern(w){let s='';for(let ch of w){if('ゃゅょ'.includes(ch))s=s.sl
 let pet,stageNo=0;let cfg,player='A',g=-1,turn=0,word='',picked='',deck=[],phase='ready',misses=0,mic=null,audioCtx=null,cancel=null,busy=false,choice='',pending=null,clip=null,prev='',collection=[],progress=0,move=0,beats=[],startTime=0,detail='',mode=0,part=0,area=0,sceneTimer,exampleSource,stored={},images={},filter=0
 const key=()=>'koe.club.1.'+player,rand=a=>a[Math.floor(Math.random()*a.length)],icon=w=>icons[w]||'⭐',paint=w=>hues[packs.色.indexOf(w)]||hues[turn%8],level=()=>cfg.overrides[word]||cfg.level
 function load(){
- cfg={hushLength:0.17,hushWait:4,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,sensitivity:52,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
+ cfg={nearMode:1,clawFloor:-120,hushLength:0.17,hushWait:4,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,sensitivity:52,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
  try{Object.assign(cfg,stored[player]||JSON.parse(localStorage.getItem(key())))}catch{}
  updateFigureTitles(cfg.album)
  for(const item of cfg.album)if(item.id===31)item.title=games[31][0]
@@ -4272,6 +4316,7 @@ function enter(i){
  stopArcade()
  if(i!==g)proxyAutomatic=false
  cabinet=-1
+ $('game').classList.toggle('noMessage',[22,23,30,31].includes(i))
  $('game').classList.toggle('hush',i===31)
  $('game').classList.toggle('crane',i===30)
  $('game').classList.toggle('arcade',i>=15)
@@ -4500,7 +4545,7 @@ function roomProfile(stream){
  }
  return roomProfiles.get(stream)
 }
-// In quiet rooms keep up to 26 dB of headroom for a distant speaker.
+// In quiet rooms keep up to 26 dB of headroom for a quiet speaker.
 // In noisy rooms keep the threshold above the measured background.
 function roomThreshold(room){
  const quietBoost=Math.min(26,Math.max(0,-room.floor-54))
@@ -4508,6 +4553,31 @@ function roomThreshold(room){
 }
 function analyzeRoom(pcm,room,widePitch=false){
  return analyze(pcm,roomThreshold(room),room.noise,widePitch)
+}
+// Conservative onset gate. This measures sustained periodicity, not metres.
+// Evaluate overlapping frames independently of the browser's callback alignment.
+function nearVoice(room,block,threshold,widePitch){
+ const mode=cfg.nearMode??1
+ const state=room.direct??={tail:new Float32Array(),recent:[],levels:[],hold:0}
+ const buf=new Float32Array(state.tail.length+block.length)
+ buf.set(state.tail);buf.set(block,state.tail.length)
+ let i=0,best=0,rise=0
+ for(;i+480<=buf.length;i+=160){
+  const f=frame(buf.subarray(i,i+480),null,widePitch,true)
+  state.levels.push(f.db)
+  if(state.levels.length>18)state.levels.shift()
+  state.recent.push(f.db>threshold?f.period:0)
+  if(state.recent.length>5)state.recent.shift()
+  if(state.recent.length===5 && mean(state.recent)>best){
+   best=mean(state.recent)
+   // Give clear attacks a smaller periodicity requirement, even at low gain.
+   if(state.levels.length===18)rise=mean(state.levels.slice(-5))-Math.max(room.floor,mean(state.levels.slice(0,8)))
+  }
+ }
+ state.tail=buf.slice(i)
+ state.hold=Math.max(0,state.hold-block.length/16000)
+ if(best>=[0,.85,.9,.73][mode]-(rise>16?.14:0))state.hold=.19
+ return {clarity:best,rise,near:!mode||state.hold>0}
 }
 function checkRoom(room,x,rate,widePitch=false){
  const block = convert(x,rate)
@@ -4535,7 +4605,9 @@ function checkRoom(room,x,rate,widePitch=false){
  const threshold = roomThreshold(room)
  // Similar spectra need a clearer increase above their measured level.
  const background = db<=threshold || room.frames.filter(f=>db<=f.db+5 && dist(spec,f.spec)<4).length>=3
- return {period,power,spec,db,voice:!background && period>.43,background,threshold}
+ const proximity=nearVoice(room,block,Math.max(threshold,room.floor+cfg.guard),widePitch)
+ const pitched=!background && db>=room.floor+cfg.guard && period>.43
+ return {period,power,spec,db,...proximity,pitched,voice:pitched && proximity.near,background,threshold}
 }
 function roomMessage(room){
  return '周囲の音を測定中　話さずにお待ちください（'+Math.max(1,Math.ceil(2-room.elapsed))+'秒）'
@@ -5801,18 +5873,21 @@ function voiceControl(check,room,dt,r,crane=false){
  // Some high front vowels have a weak second band far above the main peak.
  const spread=spectrum.some((v,i)=>i>=3&&i<20&&Math.abs(i-center)>=3&&
   (v>peak*.015||crane&&period>.75&&center<=4&&i>=14&&v>peak*.006))
- const candidate=check.voice&&level>=cfg.guard&&period>=.48&&spread&&center<20
+ // Retain an onset while the common gate is evaluating it. Only confirmed
+ // voice can start movement, move the volume meter or commit a command.
+ const pending=(check.pitched??check.voice)&&level>=cfg.guard&&period>=.48&&spread&&center<20
+ const candidate=pending&&check.voice
  // An impact can ring at several frequencies but decays sharply after the attack.
  if(!r.streak)r.attack=db
  if(db>r.attack)r.attack=db
- r.strong=candidate?(r.strong||0)+Number(period>=.61):0
- r.streak=candidate?r.streak+dt:0
+ r.strong=pending?(r.strong||0)+Number(period>=.61):0
+ r.streak=pending?Math.min(candidate?Infinity:.085,r.streak+dt):0
  r.off=candidate?0:r.off+dt
  const previous=r.voice
  if(r.off>.085)r.voice=false
  // Short, clearly pitched syllables are common when keeping time.
  const shortBeat=g===27&&r.streak>=.078&&r.strong>=2&&period>.68&&level>=cfg.guard+5&&db>=r.attack-10
- if((r.streak>=.11||shortBeat)&&r.strong>=2&&(r.streak>.21||db>=r.attack-19))r.voice=true
+ if(candidate&&(r.streak>=.11||shortBeat)&&r.strong>=2&&(r.streak>.21||db>=r.attack-19))r.voice=true
  r.gap=r.voice?0:r.gap+dt
  r.volume=candidate?(r.streak<=dt?level:r.volume*.65+level*.35):r.volume*.8
  return {credit:r.voice&&!previous?r.streak:dt,on:r.voice,start:r.voice&&!previous,level:r.volume,solid:r.voice&&candidate}
@@ -6453,7 +6528,7 @@ async function listen(type,retryHushRun=false){
  if(stream.getAudioTracks()[0]?.readyState!=='live'){info.textContent='マイクが停止しました。接続を確認して再開してください。';return}
  mic=stream;let track=mic.getAudioTracks()[0];track.enabled=true;track.onended=()=>{if(mic===stream)release()};$('off').hidden=false
  if(echo)echoTracks.add(track);else echoTracks.delete(track)
- const room=roomProfile(stream)
+ const room=roomProfile(stream);room.direct=null
  source=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(ctx.sampleRate>64000?4096:2048,play?2:1,1)
  if(play)mix=gameOutput(ctx)
  let chunks=[],time=0,rate=ctx.sampleRate,voiced=0,last=-10,firstVoice=null,inputPeak=-120,outcome=false,duration=active||testing?0:play?cfg.seconds:8,clock=0
@@ -6807,7 +6882,7 @@ async function startReception(){
   })
   const [,stream] = await Promise.all([resumed,requested])
   if(receptionSession !== session) return
-  session.room = roomProfile(stream)
+  session.room = roomProfile(stream);session.room.direct=null
   const source = session.source = context.createMediaStreamSource(stream)
   const processor = session.processor = context.createScriptProcessor(2048,1,1)
   processor.onaudioprocess = event => receivePhraseAudio(session,event.inputBuffer.getChannelData(0),context.sampleRate)
@@ -7230,8 +7305,12 @@ function craneClassify(frames,refs){
  // High-pitched voices may have no second LPC peak inside the analysis range.
  // Do not include the second resonance itself in the valley for lower voices.
  const valley=f1<=240&&f2>=1700&&f2<2050?band(7,11):band(8,12)
+ // Closely spaced low resonances with a deep valley above F2 can
+ // still have strong upper harmonics, especially in a short ゴー.
+ const rounded=roundedO(spec,f1,f2)
  let label=''
- if(f1>=550&&f1<=1280&&body>=bottom-3&&mid>body-11&&(!f2||f2>=1090)&&near(0,1.35))label='あ'
+ if(rounded&&(!nearest||nearest==='お'))return {...result('お','低い共鳴の組み合わせ'),rounded:true}
+ else if(f1>=550&&f1<=1280&&body>=bottom-3&&mid>body-11&&(!f2||f2>=1090)&&near(0,1.35))label='あ'
  else if(f1>130&&f1<=480&&(!f2||f2>=1700)&&top>valley+7&&bottom>body+8&&bottom>valley+10&&costs[1]+1<Math.min(costs[2],costs[3]))label='い'
  else if(f1>=260&&f1<=755&&(!f2||f2<1330||f2>2250)&&mid<Math.max(bottom,body)-5&&body>bottom-12&&top<body-4&&near(4,.75))label='お'
  if(label&&nearest&&label!==nearest)return result('','見本と推定が不一致')
@@ -7245,7 +7324,9 @@ function craneHear(gate,input,check,pcm,rate,room,dt){
  const buf=new Float32Array(gate.tail.length+samples.length)
  buf.set(gate.tail);buf.set(samples,gate.tail.length)
  gate.tail=buf.slice(-640)
- const quiet=!check.voice||check.db<check.threshold||check.period<.48
+ // Apply the game-specific level gate before accumulating vowel evidence.
+ const floor=cfg.clawFloor??-120
+ const quiet=!(check.pitched??check.voice)||check.db<Math.max(check.threshold,floor)||check.period<.48
  gate.silence=quiet?gate.silence+dt:0
  if(gate.silence>=.095){
   gate.frames.length=0;gate.active=gate.last='';gate.hold=0;gate.detail=null
@@ -7267,7 +7348,7 @@ function craneHear(gate,input,check,pcm,rate,room,dt){
  gate.last=k
  // One utterance controls one axis. Require release before a new command,
  // especially before a descent (a trailing rounded sound is not a second command).
- if(!input.solid||gate.hold<(k==='お'?.16:.105))return ''
+ if(!check.voice||!input.solid||gate.hold<(k==='お'?(vote.rounded?.125:.16):.105))return ''
  if(gate.active&&gate.active!==k)return ''
  gate.active=k
  return k
@@ -8100,7 +8181,7 @@ function craneTestDisplay(s,k,check){
  }
  if(!s.gate.active)s.reported=false
  if(!k)s.held++
- const label=k?'「'+k+'」':s.held<10&&s.last?'直前 「'+s.last+'」':check.voice?'確認中':'声を待っています'
+ const label=check.voice&&check.db<cfg.clawFloor?'最小音量未満':k?'「'+k+'」':s.held<10&&s.last?'直前 「'+s.last+'」':check.voice?'確認中':'声を待っています'
  $('clawRead').textContent=label+'　'+(d?d.reason:'')+'　'+Math.round(check.db)+' dB'
 }
 // Millimetre-like table coordinates. Simulate the flight before playback so
@@ -9056,7 +9137,106 @@ function hushArt(c,h,thumb){
  }
  c.restore()
 }
-const fields=['hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','guard','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','sensitivity','seconds','hold','show','trial','auto','example','volume','motion','category']
+// A monitor shares the game stream and calibration, never the game's input handler.
+;(()=>{
+ const panel=$('micPanel'),status=$('micStatus'),measure=$('micMeasure')
+ const controls={sensitivity:'quickSensitivity',guard:'quickGuard',nearMode:'quickNear'}
+ let session
+ for(const [key,id] of Object.entries(controls)){
+  const control=$(id)
+  if(control.tagName==='SELECT')control.innerHTML=$(key).innerHTML
+  control.oninput=()=>{
+   cfg[key]=Number(control.value)
+   $(key).value=control.value
+   $('dv').textContent=$('quickValue').textContent=cfg.sensitivity
+   if(session?.room)session.room.direct=null
+   persist()
+  }
+ }
+ function shutdown(){
+  if(!session)return
+  const {proc,source,stream,room}=session
+  session=null
+  if(proc){proc.onaudioprocess=null;proc.disconnect()}
+  source?.disconnect()
+  if(room)room.direct=null
+  stream?.getAudioTracks().forEach(t=>t.enabled=false)
+ }
+ panel.onclose=shutdown
+ $('micClose').onclick=()=>{shutdown();panel.close()}
+ window.addEventListener('pagehide',()=>panel.close())
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)panel.close()})
+ measure.onclick=()=>{
+  if(!session?.stream){monitor();return}
+  roomProfiles.delete(session.stream)
+  session.room=roomProfile(session.stream)
+  $('micFloor').textContent=''
+  status.textContent=roomMessage(session.room)
+ }
+ async function monitor(){
+  const run=session={}
+  measure.disabled=true
+  status.textContent='マイクを準備中…'
+  $('micFloor').textContent=''
+  $('micDb').textContent='― dB'
+  $('micLevel').value=-90
+  try{
+   const ctx=audio()
+   await ctx.resume()
+   if(session!==run)return
+   const stream=mic?.getAudioTracks()[0]?.readyState==='live'?mic:
+    await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,autoGainControl:false,echoCancellation:true,noiseSuppression:false}})
+   if(session!==run){if(stream!==mic)stream.getTracks().forEach(t=>t.stop());return}
+   const track=stream.getAudioTracks()[0]
+   if(stream!==mic)echoTracks.add(track)
+   run.stream=mic=stream
+   track.enabled=true
+   track.onended=()=>{if(mic===stream){panel.close();release()}}
+   $('off').hidden=false
+   run.room=roomProfile(stream)
+   run.room.direct=null
+   const source=run.source=ctx.createMediaStreamSource(stream)
+   const proc=run.proc=ctx.createScriptProcessor(ctx.sampleRate>64000?4096:2048,1,1)
+   let next=0,detected=0
+   proc.onaudioprocess=e=>{
+    if(session!==run)return
+    const x=e.inputBuffer.getChannelData(0),room=run.room
+    const ck=checkRoom(room,x,ctx.sampleRate,true)
+    const now=ctx.currentTime
+    if(ck?.voice)detected=now+.3
+    if(now<next)return
+    next=now+.09
+    const db=Math.round(ck?.db??10*Math.log10(x.reduce((a,b)=>a+b*b,0)/x.length+1e-14))
+    $('micLevel').value=db
+    $('micDb').textContent=db<-90?'−90 dB 未満':db+' dB'
+    if(!ck){status.textContent=roomMessage(room);return}
+    const gate=Math.round(Math.max(ck.threshold,room.floor+cfg.guard))
+    $('micFloor').textContent='周囲 '+Math.round(room.floor)+' dB　／　検出基準 '+gate+' dB'
+    status.textContent=db>=-3?'音が大きすぎます':now<detected?'声を検出しました':
+     ck.background||db<gate?'待機中 ・ 周囲の音を除外':!ck.near?'保留 ・ 声の明瞭さを確認中':'待機中 ・ 声を確認中'
+   }
+   source.connect(proc);proc.connect(ctx.destination)
+   measure.disabled=false
+   measure.textContent='周囲の音を測り直す'
+  }catch{
+   if(session!==run)return
+   shutdown()
+   status.textContent='マイクを開けません。ブラウザの許可を確認してください。'
+   measure.disabled=false;measure.textContent='再試行'
+  }
+ }
+ $('micSetup').onclick=()=>{
+  if(busy||panel.open)return
+  stopExample()
+  for(const [key,id] of Object.entries(controls))$(id).value=cfg[key]
+  $('quickValue').textContent=cfg.sensitivity
+  $('micTitle').textContent='マイク設定　児童 '+player
+  $('micExtra').textContent=cfg.clawFloor>-120?'クレーンには別に '+cfg.clawFloor+' dB の下限があります。小声の場合はゲーム別設定で「追加制限なし」を選べます。':''
+  panel.showModal()
+  monitor()
+ }
+})()
+const fields=['nearMode','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','guard','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','sensitivity','seconds','hold','show','trial','auto','example','volume','motion','category']
 for(let p of 'ABCDEF')$('profile').add(new Option('児童 '+p,p))
 for(let k of ['ゲームに合わせる',...Object.keys(sets),'自分の写真'])$('category').add(new Option(k,k))
 function training(){
@@ -9291,7 +9471,7 @@ $('settings').onclick=$('mode').onclick=()=>{
  if(!$('reception').hidden)gameMenu.value=-1
  else if(g>=0)gameMenu.value=g
  selectTeacherTab(g>=0||!$('reception').hidden)
- stopExample();reviewWord.value=lastAttempt?.label||'';settingsStart=settingsHash();$('notice').textContent='';sync();applyControls();$('panel').showModal();$('panel').scrollTop=0
+ stopExample();reviewWord.value=lastAttempt?.label||'';settingsStart=settingsHash();$('notice').textContent='';sync();applyControls();$('panel').showModal();$('close').focus({preventScroll:true});$('panel').scrollTop=0
 }
 $('close').onclick=()=>$('panel').close()
 $('panel').oncancel=e=>{if(busy){e.preventDefault();cancel?.()}}
