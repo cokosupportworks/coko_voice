@@ -194,24 +194,38 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 }
 #game.hush #pace,#game.hush #title,#game:not(.hush) #skipStory,#game.hush #console>div:first-child:has(#word:empty):has(#msg:empty){display:none}
 #game.hush #skipStory{background:#176c69;color:white;font-weight:bold}#game.noMessage #console>div:first-child{display:none}
-#micPanel{width:min(92vw,570px);padding:20px;color:#223a54}
-#micPanel h2{margin:0;font-size:23px}
-#micPanel section{padding:16px;margin:14px 0}
-#micPanel p{font-size:14px;margin:8px 0}
-#micPanel .row{gap:8px;flex-wrap:wrap;margin:10px 0}
-#micPanel input{min-width:90px;flex:1;max-width:220px}
-#micPanel output{font-variant-numeric:tabular-nums}
-#micPanel meter{display:block;width:100%;height:28px;accent-color:#087c76}
-#micPanel #acceptedLevel::-webkit-meter-optimum-value{background:#126cb4}
-#micPanel #acceptedLevel::-moz-meter-bar{background:#126cb4}
-#micPanel #acceptedDb{color:#125b92}
-#micPanel meter{margin:-5px 0}
-#micPanel .row{margin:6px 0}
-#micStatus{color:#106963;min-height:1.6em}
-#micPanel select{max-width:100%}
+#micPanel{width:min(94vw,620px);padding:16px 20px;color:#223a54;max-height:94dvh}
+#micPanel h2{margin:0;font-size:21px}
+#micPanel section{padding:12px 16px;margin:10px 0}
+#micPanel p{font-size:13px;margin:5px 0}
+#micPanel .row{gap:8px;flex-wrap:wrap;margin:2px 0}
+#micPanel output,.micTune output{font-variant-numeric:tabular-nums}
+#micPanel .track{height:11px;position:relative;background:#e3ebee;border-radius:6px;margin:3px 0 7px}
+.track meter{position:absolute;opacity:0;width:100%;height:100%;margin:0}
+.track b{display:block;background:#4c8396;height:100%;border-radius:6px;width:0}
+#gainLevel+b{background:#1766b0}
+#acceptedLevel+b{background:#078063}
+.track.marked:after,.track.marked:before{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--gate);border-left:3px solid #b33817}
+.track.marked:before{left:var(--manual);border-left:2px dashed #29394e}
+#micStatus{color:#106963;font-size:14px}
+#micMeasure,#teacherMeter,#micReset{font-size:14px;padding:7px 12px}
+.micTune label{display:grid;grid-template-columns:8em minmax(70px,1fr) 5em;align-items:center;gap:8px;font-size:15px;min-height:39px}
+.micTune input[type=range]{width:100%;height:35px;margin:0;max-width:none;min-width:0}
+.micTune input[type=checkbox]{justify-self:end;width:24px;height:24px}
+.micTune output{text-align:right;color:#12645e}
+@media(max-width:470px){#micPanel{padding:10px}#micPanel section{padding:10px}.micTune label{font-size:13px;grid-template-columns:7em minmax(60px,1fr) 4.5em;gap:4px}}
 @media(max-width:1100px){header #credit{display:none}}
 @media(max-width:850px){#micSetup span{display:none}header .tools #micSetup svg{display:block}header .tools #micSetup{min-width:42px}}
 @media(max-width:570px){header .tools{flex-wrap:wrap;justify-content:center;flex-shrink:1}header #brand{flex-basis:145px}}
+ #micPanel.fitting #fitManual,#micPanel.fitting>p,#micPanel.fitting #rawTrack~*{display:none}
+#micPanel #fitGuide,#micPanel #fitSteps{background:#e1f3ea;border:1px solid #a6d7c9}
+#fitSteps h3{margin:0;color:#145751}
+#micPanel #fitHelp,#micPanel #fitNote{font-size:17px;margin:15px 0}
+#micPanel #fitNote{color:#115653}
+#fitProgress{display:block;width:100%;height:18px;accent-color:#087568}
+#fitGuide small{font-size:14px}
+#fitGuide #fitResult:empty{display:none}
+#fitGuide button,#fitSteps button{min-height:44px}
 </style>
 <header><button id="brand" aria-label="ココトレ・ボイス　ホームへ" title="ホームへ"><svg xmlns="http://www.w3.org/2000/svg" width="603" height="100" viewBox="0 0 603 100" role="img" aria-label="ココトレ・ボイス"><title>ココトレ・ボイス</title><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M44 12 C22 12 8 27 8 48 C8 62 15 73 27 80 L26 92 L45 81" stroke="#008980" stroke-width="11"/>
@@ -266,24 +280,33 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <dialog id="how"><div class="row"><h2 id="howTitle"></h2><button onclick="$('how').close()">とじる</button></div><section><h3 id="howText"></h3><p>「どうぞ！」が でたら はなそう。「おためし」は こえを ださずに あそべます。ずかんには のこりません。</p></section><p>先生へ　説明は標準の出題用です。課題を変えた場合は、選んだカードの言葉で進みます。単語は「先生用」の個別設定でお手本を録音できます。母音の標準のお手本には、周波数を組み合わせた合成音を使います。</p></dialog>
 <dialog id="micPanel" aria-labelledby="micTitle">
 <div class="row"><h2 id="micTitle">マイク設定</h2><button id="micClose" class="major" autofocus>とじる</button></div>
-<section>
-<div class="row"><label for="micLevel">入力音量</label><output id="micDb">― dB</output></div>
-<meter id="micLevel" min="-90" max="0" value="-90"></meter>
-<div class="row"><label for="acceptedLevel">判定に届いた声</label><output id="acceptedDb">遮断中</output></div>
-<meter id="acceptedLevel" min="0" max="72" value="0"></meter>
-<p>下のバーは、通過した声が検出基準を何 dB 上回ったかを示します。除外した音では動きません。</p>
-<div id="micStatus"></div><p id="micFloor"></p>
-<button id="micMeasure">周囲の音を測り直す</button>
+<section id="fitGuide">
+<div class="row"><button class="major" id="fitStart" disabled>かんたん自動調整</button><small>周囲の音 → 小声 → 遠くの大声</small></div>
+<p id="fitResult" role="status"></p><button id="fitUndo" hidden>調整前に戻す</button></section>
+<section id="fitSteps" hidden>
+<h3 id="fitTitle"></h3><p id="fitHelp"></p>
+<progress id="fitProgress" max="3" value="0"></progress>
+<p id="fitNote" role="status"></p>
+<div class="row"><button id="fitNext" class="major">3秒間 測る</button><button id="fitBack">ひとつ戻る</button><button id="fitCancel">やめる</button></div>
+<p>「測定中」と出てから音を聞かせてください。3つの音を比較して自動で反映します。音声は端末内で処理し、保存しません。</p>
 </section>
 <section>
-<label class="row">マイク感度<input id="quickSensitivity" type="range" min="30" max="70"><output id="quickValue"></output></label>
-<label class="row">周囲の音を除く強さ<select id="quickGuard"></select></label>
-<label class="row">近くの声を優先<select id="quickNear"></select></label>
-<p>いつもの位置で小さく「あー」と言ってください。声を拾いにくいときは感度を上げるか、近くの声の優先を弱めます。遠くの声を拾うときは優先を強めます。</p>
-<p>声の立ち上がりと振動の規則性から推定します。距離の実測はできません。「しーーっ」の息の音は別判定です。</p>
+<div class="row"><label for="micLevel">入力音量</label><output id="micDb">―</output></div>
+<div class="track" id="rawTrack"><meter id="micLevel" min="-96" max="0" value="-96"></meter><b></b></div>
+<div class="row"><label for="gainLevel">ゲイン調整後</label><output id="gainDb">―</output></div>
+<div class="track marked"><meter id="gainLevel" min="-96" max="0" value="-96"></meter><b></b></div>
+<div class="row"><label for="acceptedLevel">判定音量</label><output id="acceptedDb">―</output></div>
+<div class="track marked"><meter id="acceptedLevel" min="-96" max="0" value="-96"></meter><b></b></div>
+<p id="micFloor"></p>
+<div class="row"><div id="micStatus"></div><button id="micMeasure">周囲の音を測り直す</button></div>
+</section>
+<section id="fitManual">
+<div class="micTune" id="quickTune"></div>
+<div class="row"><small>先生用と共通・児童別に自動保存</small><button id="micReset">標準に戻す</button></div>
+</section>
+<p>点線は指定したゲート、赤線は実際の判定基準です。自動補正は周囲の音より10 dB高い位置まで基準を引き上げます（上限 −15 dB）。</p>
+<p>近距離優先は声の立ち上がりと振動の規則性で推定します。距離の実測はできません。試した音声は保存しません。</p>
 <p id="micExtra"></p>
-</section>
-<p>この画面では音声を保存しません。設定は先生用と共通です。</p>
 </dialog>
 <dialog id="panel" aria-label="先生用">
 <div class="top">
@@ -336,14 +359,13 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <div class="row">レベル3<select id="gentle"><option value="1">やさしい</option><option value="0">母音は完全一致</option></select></div>
 <label><input id="split" type="checkbox"> 同じ母音も区切って発声する</label>
 <div class="row">見本の一致基準<input type="range" id="score" min="30" max="95"><output id="sv"></output></div>
-<label class="row">近くの声を優先<select id="nearMode"><option value="1">標準</option><option value="2">強め</option><option value="3">弱め</option><option value="0">オフ</option></select></label>
-<div class="row">マイク感度<input type="range" id="sensitivity" min="30" max="70"><output id="dv"></output></div>
+<div class="micTune" id="teacherTune"></div>
+<button id="teacherMeter">メーターを見ながら調整</button>
 <div class="row">受付時間<select id="seconds"><option value="5">5秒</option><option value="8">8秒</option><option value="12">12秒</option><option value="0">時間制限なし</option></select></div>
-<div class="row">周囲の音を除く強さ<select id="guard"><option value="7">弱め</option><option value="10">標準</option><option value="15">強め</option></select></div>
-<p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは除く強さを上げてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
+<p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r64</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r66</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -902,8 +924,14 @@ function pattern(w){let s='';for(let ch of w){if('ゃゅょ'.includes(ch))s=s.sl
 let pet,stageNo=0;let cfg,player='A',g=-1,turn=0,word='',picked='',deck=[],phase='ready',misses=0,mic=null,audioCtx=null,cancel=null,busy=false,choice='',pending=null,clip=null,prev='',collection=[],progress=0,move=0,beats=[],startTime=0,detail='',mode=0,part=0,area=0,sceneTimer,exampleSource,stored={},images={},filter=0
 const key=()=>'koe.club.1.'+player,rand=a=>a[Math.floor(Math.random()*a.length)],icon=w=>icons[w]||'⭐',paint=w=>hues[packs.色.indexOf(w)]||hues[turn%8],level=()=>cfg.overrides[word]||cfg.level
 function load(){
- cfg={nearMode:1,clawFloor:-120,hushLength:0.17,hushWait:4,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,sensitivity:52,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
+ cfg={inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
  try{Object.assign(cfg,stored[player]||JSON.parse(localStorage.getItem(key())))}catch{}
+ // Migrate each learner once. The old sensitivity included quiet-room compensation.
+ cfg.noiseGate??=Math.max(-90,Math.min(-15,-(cfg.sensitivity??52)-20))
+ cfg.noiseCut??=cfg.guard===7?25:cfg.guard===15?85:50
+ cfg.nearPriority??=[0,50,85,20][cfg.nearMode??1]??50
+ delete cfg.sensitivity;delete cfg.nearMode
+ cfg.guard=10 // fixed reference for existing games' relative volume scales
  updateFigureTitles(cfg.album)
  for(const item of cfg.album)if(item.id===31)item.title=games[31][0]
  if(!['local','device','web'].includes(cfg.railSpeech) || (cfg.railSpeech==='web' && cfg.railSpeechExternal!==true))cfg.railSpeech='local'
@@ -4553,14 +4581,24 @@ function roomProfile(stream){
  }
  return roomProfiles.get(stream)
 }
-// In quiet rooms keep up to 26 dB of headroom for a quiet speaker.
-// In noisy rooms keep the threshold above the measured background.
+// Keep calibration in original input units. Changes never compound on a cached stream.
 function roomThreshold(room){
- const quietBoost=Math.min(26,Math.max(0,-room.floor-54))
- return Math.max(-82,-cfg.sensitivity-quietBoost,room.floor+5)
+ const manual=(room.settings??cfg).noiseGate??-72
+ return (room.settings??cfg).autoGate===false||!room.ready ? manual :
+  Math.max(manual,Math.min(-15,room.floor+10))
 }
 function voiceBaseline(room){
- return Math.max(-82,room.floor,roomThreshold(room)-cfg.guard)
+ return roomThreshold(room)-cfg.guard
+}
+function tuneRoom(room){
+ if(!room.ready)return
+ const gain=(room.settings??cfg).inputGain??0,cut=((room.settings??cfg).noiseCut??50)/50
+ if(room.appliedGain===gain&&room.appliedCut===cut)return
+ room.rawFloor??=room.floor
+ room.rawNoise??=room.noise
+ room.floor=room.rawFloor+gain
+ room.noise=room.rawNoise.map(p=>p*10**(gain/10)*cut)
+ room.appliedGain=gain;room.appliedCut=cut
 }
 function analyzeRoom(pcm,room,widePitch=false){
  return analyze(pcm,roomThreshold(room),room.noise,widePitch)
@@ -4568,7 +4606,8 @@ function analyzeRoom(pcm,room,widePitch=false){
 // Conservative onset gate. This measures sustained periodicity, not metres.
 // Evaluate overlapping frames independently of the browser's callback alignment.
 function nearVoice(room,block,threshold,widePitch){
- const mode=cfg.nearMode??1
+ const priority=(room.settings??cfg).nearPriority??50
+ const minimum=priority<=50?.65+.004*priority:.85+.0015*(priority-50)
  const state=room.direct??={tail:new Float32Array(),recent:[],levels:[],hold:0}
  const buf=new Float32Array(state.tail.length+block.length)
  buf.set(state.tail);buf.set(block,state.tail.length)
@@ -4587,8 +4626,8 @@ function nearVoice(room,block,threshold,widePitch){
  }
  state.tail=buf.slice(i)
  state.hold=Math.max(0,state.hold-block.length/16000)
- if(best>=[0,.85,.9,.73][mode]-(rise>16?.14:0))state.hold=.19
- return {clarity:best,rise,near:!mode||state.hold>0}
+ if(best>=minimum-(rise>16?.14:0))state.hold=.19
+ return {clarity:best,rise,near:!priority||state.hold>0}
 }
 function checkRoom(room,x,rate,widePitch=false){
  const block = convert(x,rate)
@@ -4599,7 +4638,7 @@ function checkRoom(room,x,rate,widePitch=false){
   const tail=frame(block.subarray(block.length-480),null,widePitch)
   if(tail.db>feature.db && (tail.period>.43 || feature.period<=.43)) feature=tail
  }
- const {db,period,spec,power} = feature
+ const {db:rawDb,period,spec} = feature
  if(!room.ready){
   room.elapsed += x.length/rate
   if(room.elapsed>.15) room.frames.push(feature)
@@ -4609,16 +4648,31 @@ function checkRoom(room,x,rate,widePitch=false){
    // Estimate each frequency band separately so a brief sound cannot mask a word.
    const quiet=room.frames.filter(f=>f.db<=room.floor+2)
    room.noise=avg(quiet.map(f=>f.power))
-   room.ready = true
+   room.ready = true; tuneRoom(room)
   }
   return null
  }
- const threshold = roomThreshold(room)
- // Similar spectra need a clearer increase above their measured level.
- const background = db<=threshold || room.frames.filter(f=>db<=f.db+5 && dist(spec,f.spec)<4).length>=3
- const proximity=nearVoice(room,block,Math.max(threshold,room.floor+cfg.guard),widePitch)
- const pitched=!background && db>=room.floor+cfg.guard && period>.43
- return {period,power,spec,db,...proximity,pitched,voice:pitched && proximity.near,background,threshold}
+ tuneRoom(room)
+ const gain=(room.settings??cfg).inputGain??0,cut=((room.settings??cfg).noiseCut??50)/100
+ const gainDb=rawDb+gain,threshold=roomThreshold(room)
+ // Estimate noise overlap across the 24 calibrated bands. Use a broadband
+ // attenuator so that the formant ratios of a vowel stay intact.
+ let overlap=0,total=0
+ for(let i=0;i<feature.power.length;i++){
+  total+=feature.power[i]
+  overlap+=Math.min(feature.power[i],room.rawNoise[i])
+ }
+ const attenuation=cut*24*overlap/(total+1e-20)
+ const scale=10**((gain-attenuation)/20)
+ const db=gainDb-attenuation
+ const power=feature.power.map(p=>p*scale*scale)
+ const samples=scale===1?x:x.map(v=>v*scale)
+ if(scale!==1)for(let i=0;i<block.length;i++)block[i]*=scale
+ const similar=cut>0&&room.frames.filter(f=>rawDb<=f.db+10*cut && dist(spec,f.spec)<8*cut).length>=3
+ const background=db<=threshold||similar
+ const proximity=nearVoice(room,block,threshold,widePitch)
+ const pitched=!background && period>.43
+ return {rawDb,gainDb,samples,period,power,spec,db,...proximity,pitched,voice:pitched && proximity.near,background,threshold}
 }
 function roomMessage(room){
  return '周囲の音を測定中　話さずにお待ちください（'+Math.max(1,Math.ceil(2-room.elapsed))+'秒）'
@@ -6461,7 +6515,7 @@ function rememberAttempt(pcm,analysis,passed,level,target){
  const attempt={
   label:word,turn,passed,level,target:vowelTargets(word,target),
   time:new Date().toISOString(),summary:prev,wav:reviewWav(pcm),
-  settings:['レベル '+level,'マイク感度 '+cfg.sensitivity,'見本 '+(cfg.refs[word]?.length||0)+'件',
+  settings:['レベル '+level,'ゲイン '+cfg.inputGain+' dB・ゲート '+cfg.noiseGate+' dB・自動補正 '+(cfg.autoGate?'ON':'OFF')+'・環境音除去 '+cfg.noiseCut+'・近距離優先 '+cfg.nearPriority,'見本 '+(cfg.refs[word]?.length||0)+'件',
    '一致基準 '+cfg.score+'点',cfg.gentle?'やさしい':'母音は完全一致',
    cfg.split?'同じ母音を区切る':'同じ母音をまとめる'].join(' ／ '),
   recording:encodeRecording(pcm),
@@ -6555,6 +6609,7 @@ async function listen(type,retryHushRun=false){
  if(play)removeEcho(x,e.inputBuffer.getChannelData(1))
  const check=checkRoom(room,x,rate,widePitch)
  if(!check){info.textContent=room.ready?'どうぞ！':roomMessage(room);return}
+ x=check.samples
  time+=dt;clock+=dt
  inputPeak=Math.max(inputPeak,check.db)
 
@@ -6807,6 +6862,7 @@ function receivePhraseAudio(session, samples, rate){
   else $('receptionState').textContent = roomMessage(session.room)
   return
  }
+ samples=check.samples
  const loud = check.voice
  if(loud) session.silence = 0
  else session.silence += duration
@@ -8528,7 +8584,7 @@ const hushPics=[]
 function hushHear(r,ch,room,dt){
  const a=ch.power.map((v,i)=>Math.max(0,v-1.4*room.noise[i]))
  const total=sum(a)+1e-15,peak=Math.max(...a),band=(l,h)=>sum(a.slice(l,h))/total
- const strong=ch.db>Math.max(ch.threshold,room.floor+cfg.guard-3)
+ const strong=ch.db>ch.threshold
  const hiss=strong&&ch.period<.63&&band(15,24)>.82&&band(0,13)<.055&&peak<total*.59&&a.filter(x=>x>peak*.09).length>=3
  const ee=strong&&ch.period>.64&&band(7,13)<.12&&band(15,22)>.25&&band(0,7)>.045
  if(hiss){
@@ -9182,27 +9238,256 @@ function hushArt(c,h,thumb){
  }
  c.restore()
 }
+// Replay short, separate microphone captures locally. Trial rooms never write
+// into the live profile and their audio buffers are discarded after tuning.
+function calibrationSample(blocks,rate){
+ const levels=[],voiced=[]
+ let peak=0,clipped=0
+ for(const x of blocks){
+  for(const v of x){peak=Math.max(peak,Math.abs(v));if(Math.abs(v)>=.999)clipped++}
+  const pcm=convert(x,rate)
+  for(let i=0;i+480<=pcm.length;i+=320){
+   const f=frame(pcm.subarray(i,i+480),null,true,true)
+   levels.push(f.db)
+   if(f.period>.52)voiced.push(f.db)
+  }
+ }
+ const percentile=(arr,q)=>arr.sort((a,b)=>a-b)[Math.floor(arr.length*q)]??-140
+ return {blocks,rate,levels:voiced,peak:20*Math.log10(peak+1e-8),clipped:clipped>rate*.002,
+  typical:percentile(levels,.6),high:percentile(levels,.93),voice:percentile(voiced,Math.max(0,1-4/Math.max(1,voiced.length)))}
+}
+function calibrationError(sample,ambient){
+ if(sample.clipped)return '音が大きすぎます。マイクから少し離れて測り直してください。'
+ if(!ambient)return sample.high>-18?'周囲の音が大きすぎます。静かな場所に移ってください。':''
+ const limit=Math.max(-88,ambient.typical+4,sample.voice-12)
+ if(sample.levels.filter(v=>v>limit).length<6||sample.voice<ambient.high+3)
+  return '周囲の音に埋もれて、声を十分に拾えませんでした。「測定中」に「あー」を少し長めにお願いします。'
+ return ''
+}
+function calibrationRoom(ambient){
+ const room={elapsed:0,frames:[],floor:-120,ready:false}
+ for(const x of ambient.blocks){
+  checkRoom(room,x,ambient.rate)
+  if(room.ready)break
+ }
+ return room
+}
+async function chooseMicSettings(samples,active){
+ const [ambient,near,far]=samples,base=calibrationRoom(ambient)
+ const clampSetting=(v,min,max)=>Math.round(Math.min(max,Math.max(min,v)))
+ // Aim for usable headroom without clipping a louder example.
+ const inputGain=clampSetting(Math.min(-27-near.voice,-4-Math.max(near.peak,far.peak,ambient.peak)),-30,30)
+ const level=near.voice+inputGain
+ const floor=base.rawFloor+inputGain
+ const noise=ambient.high+inputGain
+ const limit=g===30?cfg.clawFloor??-120:-120
+ // Recheck with a different block boundary, a quieter learner and louder interference.
+ const tests=[near,far,ambient].map((sample,index)=>({sample,positive:index===0}))
+ for(const {sample,positive} of tests.slice()){
+  const size=sample.blocks[0].length
+  const shifted=new Float32Array((sample.blocks.length+1)*size)
+  const scale=10**((positive?-2:2)/20)
+  sample.blocks.forEach((x,i)=>shifted.set(x.map(v=>v*scale),i*size+size/2))
+  const blocks=Array.from({length:sample.blocks.length+1},(_,i)=>shifted.subarray(i*size,(i+1)*size))
+  tests.push({sample:{rate:sample.rate,blocks},positive})
+ }
+ const candidates=[]
+ for(const gap of [10,6,15]){
+  const noiseGate=clampSetting(Math.min(level-gap,Math.max(noise+5,far.voice+inputGain+4)), -90,-15)
+  const autoGate=floor+10<=level-gap
+  for(const noiseCut of [50,80,25])for(const nearPriority of [50,70,90,100,30]){
+   const setting={inputGain,noiseGate,autoGate,noiseCut,nearPriority}
+   // Prefer headroom for quiet speech and a moderate filter over extreme settings.
+   const score=Math.abs(gap-10)+Math.abs(nearPriority-55)/9+Math.abs(noiseCut-50)/9+(autoGate?0:2)
+   candidates.push({setting,score})
+  }
+ }
+ const seen=new Set()
+ let lastYield=performance.now()
+ for(const {setting} of candidates.sort((a,b)=>a.score-b.score)){
+  const key=JSON.stringify(setting)
+  if(seen.has(key))continue
+  seen.add(key)
+  if(!active())return null
+  let good=true
+  for(const {sample,positive} of tests){
+   for(const wide of [false,true]){
+    const room={...base,settings:setting,direct:null}
+    const probe={streak:0,off:0,gap:1,voice:false,volume:0}
+    let passed=0,heard=0
+    for(const x of sample.blocks){
+     if(performance.now()-lastYield>24){
+      await new Promise(resolve=>setTimeout(resolve,0))
+      if(!active())return null
+      lastYield=performance.now()
+     }
+     const dt=x.length/sample.rate
+     const ck=checkRoom(room,x,sample.rate,wide)
+     const input=voiceControl(ck,room,dt,probe,wide)
+     if(ck.voice)heard+=dt
+     if(input.solid&&(!wide||ck.db>=limit))passed+=input.credit
+     if(!positive&&(input.solid||heard>=.075)){good=false;break}
+     if(positive&&passed>=.14)break
+    }
+    if(positive&&passed<.14)good=false
+    if(!good)break
+   }
+   if(!good)break
+  }
+  if(good)return {setting,base}
+ }
+ return null
+}
+let syncMicControls
 // A monitor shares the game stream and calibration, never the game's input handler.
 ;(()=>{
  const panel=$('micPanel'),status=$('micStatus'),measure=$('micMeasure')
- const controls={sensitivity:'quickSensitivity',guard:'quickGuard',nearMode:'quickNear'}
+ const options=[
+  ['inputGain','入力ゲイン',-30,30,0],
+  ['noiseGate','ノイズゲート',-90,-15,-72],
+  ['noiseCut','環境音除去',0,100,50],
+  ['nearPriority','近距離優先',0,100,50],
+  ['autoGate','自動感度補正',0,1,true]
+ ]
  let session
  function resetProbe(run){
-  run.probe={streak:0,off:0,gap:1,volume:0,voice:false,gate:newClawGate()}
+  run.probe={streak:0,off:0,gap:1,volume:0,voice:false,gate:newClawGate(),breath:0,breathBreak:0,shaped:0,vowelTime:0}
   run.command='';run.until=0
-  $('acceptedLevel').value=0
-  $('acceptedDb').textContent='遮断中'
+  drawLevel('accepted',null)
  }
- for(const [key,id] of Object.entries(controls)){
-  const control=$(id)
-  if(control.tagName==='SELECT')control.innerHTML=$(key).innerHTML
-  control.oninput=()=>{
-   cfg[key]=Number(control.value)
-   $(key).value=control.value
-   $('dv').textContent=$('quickValue').textContent=cfg.sensitivity
-   if(session?.room){session.room.direct=null;resetProbe(session)}
-   persist()
+ function drawLevel(key,db){
+  const bar=$(key+'Level')
+  bar.value=db??-96
+  bar.nextElementSibling.style.width=((bar.value+96)/96*100)+'%'
+  $(key+'Db').textContent=db==null?(key==='accepted'?'遮断中':'―'):db<-96?'−96 dB 未満':db.toFixed(1)+' dB'
+ }
+ function drawGate(room){
+  if(room?.ready)tuneRoom(room)
+  const gate=Math.max(room?.ready?roomThreshold(room):cfg.noiseGate,g===30?cfg.clawFloor:-120)
+  panel.style.setProperty('--gate',((96+gate)/96*100)+'%')
+  panel.style.setProperty('--manual',((96+cfg.noiseGate)/96*100)+'%')
+  $('micFloor').textContent=(room?.ready?'周囲（調整後） '+Math.round(room.floor)+' dB　／　':'')+'判定基準 '+gate.toFixed(1)+' dB'
+  return gate
+ }
+ const links=[]
+ for(const [key,label,min,max] of options)for(const prefix of ['quick','teacher']){
+  const toggle=key==='autoGate',id=prefix+key[0].toUpperCase()+key.slice(1)
+  $(prefix+'Tune').insertAdjacentHTML('beforeend','<label for="'+id+'">'+label+'<input id="'+id+'" type="'+(toggle?'checkbox':'range')+'" min="'+min+'" max="'+max+'"><output for="'+id+'"></output></label>')
+  const el=$(id)
+  links.push(()=>{
+   const v=cfg[key]
+   if(toggle)el.checked=v
+   else if(+el.value!==v)el.value=v
+   el.nextElementSibling.textContent=toggle?(v?'ON':'OFF'):min<0?(v>0?'+':'')+v+' dB':v
+  })
+  el.oninput=()=>{
+   dropUndo()
+   cfg[key]=toggle?el.checked:+el.value
+   if(session?.room&&key==='nearPriority')session.room.direct=null
+   syncMicControls()
   }
+  el.onchange=()=>persist()
+ }
+ syncMicControls=()=>{for(const sync of links)sync();if(panel.open)drawGate(session?.room)}
+ $('micReset').onclick=()=>{
+  dropUndo()
+  for(const [key,,,,value] of options)cfg[key]=value
+  if(session?.room){session.room.direct=null;resetProbe(session)}
+  syncMicControls();persist()
+ }
+ const start=$('fitStart'),next=$('fitNext'),cancelFit=$('fitCancel'),undo=$('fitUndo')
+ const steps=[
+  ['周囲の音','端末をいつもの場所に置き、本人も先生も話さずに、普段の教室の音を聞かせてください。'],
+  ['いつもの位置での小声','端末は動かさず、学習者にいつもの位置から、小さな声で「あー」と1秒ほど言ってもらいます。'],
+  ['遠くでの大声','学習者は静かにします。先生など別の人が離れた場所から、無理のない大きな声で「あー」と1秒ほど言ってください。']
+ ]
+ function dropUndo(){
+  undo.hidden=true
+  if(session)session.before=null
+  $('fitResult').textContent=''
+ }
+ function finishFit(message=''){
+  if(session){session.fit=null;resetProbe(session)}
+  panel.classList.remove('fitting')
+  $('fitGuide').hidden=false;$('fitSteps').hidden=true
+  $('fitResult').textContent=message
+  panel.scrollTop=0
+ }
+ function showStep(fit,warning=''){
+  const [title,help]=steps[fit.index]
+  $('fitTitle').textContent=(fit.index+1)+' / 3　'+title
+  $('fitHelp').textContent=help
+  $('fitNote').textContent=warning||'準備ができたら測定を始めてください。'
+  $('fitProgress').value=0
+  next.disabled=false;next.hidden=false
+  next.textContent=warning?'もう一度測る':'3秒間 測る'
+  $('fitBack').hidden=!fit.index
+  cancelFit.textContent='やめる'
+ }
+ start.onclick=()=>{
+  if(!session?.stream||session.fit)return
+  dropUndo()
+  panel.classList.add('fitting')
+  $('fitSteps').hidden=false;$('fitGuide').hidden=true
+  showStep(session.fit={index:0,samples:[]})
+  panel.scrollTop=0
+ }
+ cancelFit.onclick=()=>finishFit('設定は変更していません。')
+ $('fitBack').onclick=()=>{
+  const fit=session.fit
+  fit.samples.length=--fit.index
+  showStep(fit)
+ }
+ next.onclick=()=>{
+  const fit=session.fit
+  fit.recording=[];fit.time=-.75
+  next.disabled=true;$('fitBack').hidden=true
+  $('fitNote').textContent='まもなく測ります…'
+ }
+ function installRoom(run,room){
+  room.direct=null
+  run.room=room
+  roomProfiles.set(run.stream,room)
+  resetProbe(run);syncMicControls();persist()
+ }
+ undo.onclick=()=>{
+  const saved=session?.before
+  if(!saved)return
+  Object.assign(cfg,saved.settings)
+  installRoom(session,saved.room);dropUndo()
+  $('fitResult').textContent='調整前の設定に戻しました。'
+ }
+ async function fitCapture(run,x,rate){
+  const fit=run.fit
+  if(!fit.recording)return
+  fit.time+=x.length/rate
+  if(fit.time<0)return
+  fit.recording.push(x.slice())
+  $('fitProgress').value=fit.time
+  $('fitNote').textContent='測定中　あと '+Math.max(1,Math.ceil(3-fit.time))+' 秒'
+  if(fit.time<3)return
+  const sample=calibrationSample(fit.recording,rate)
+  fit.recording=null
+  const warning=calibrationError(sample,fit.samples[0])
+  if(warning){showStep(fit,warning);return}
+  fit.samples.push(sample)
+  if(++fit.index<3){showStep(fit);return}
+  next.hidden=true
+  $('fitTitle').textContent='3つの音を比較中'
+  $('fitHelp').textContent='小声が通り、周囲の音と遠くの声を除外できる設定を探しています。'
+  $('fitNote').textContent='このままお待ちください。'
+  const active=()=>session===run&&run.fit===fit&&panel.open
+  const result=await chooseMicSettings(fit.samples,active)
+  if(!active())return
+  if(!result){
+   finishFit('小声と周囲の音を区別できる設定が見つかりませんでした。設定は変更していません。端末を学習者に近づけ、もう一度お試しください。')
+   return
+  }
+  run.before={room:run.room,settings:Object.fromEntries(options.map(([key])=>[key,cfg[key]]))}
+  Object.assign(cfg,result.setting)
+  installRoom(run,result.base)
+  finishFit('調整しました。今回の測定では、小声は通り、周囲の音と遠くの声は通りませんでした。いつもの位置でもう一度試してください。')
+  undo.hidden=false
  }
  function shutdown(){
   if(!session)return
@@ -9218,6 +9503,7 @@ function hushArt(c,h,thumb){
  window.addEventListener('pagehide',()=>panel.close())
  document.addEventListener('visibilitychange',()=>{if(document.hidden)panel.close()})
  measure.onclick=()=>{
+  dropUndo()
   if(!session?.stream){monitor();return}
   roomProfiles.delete(session.stream)
   session.room=roomProfile(session.stream);resetProbe(session)
@@ -9225,12 +9511,11 @@ function hushArt(c,h,thumb){
   status.textContent=roomMessage(session.room)
  }
  async function monitor(){
-  const run=session={};resetProbe(run)
+  const run=session={};start.disabled=true;dropUndo();finishFit()
   measure.disabled=true
   status.textContent='マイクを準備中…'
   $('micFloor').textContent=''
-  $('micDb').textContent='― dB'
-  $('micLevel').value=-90
+  drawLevel('mic',null);drawLevel('gain',null);drawGate()
   try{
    const ctx=audio()
    await ctx.resume()
@@ -9252,29 +9537,35 @@ function hushArt(c,h,thumb){
    proc.onaudioprocess=e=>{
     if(session!==run)return
     const x=e.inputBuffer.getChannelData(0),room=run.room
+    if(run.fit){
+     drawLevel('mic',10*Math.log10(x.reduce((a,b)=>a+b*b,0)/x.length+1e-14))
+     fitCapture(run,x,ctx.sampleRate).catch(()=>{
+      if(session===run&&run.fit)finishFit('測定できませんでした。もう一度お試しください。')
+     })
+     return
+    }
     const ck=checkRoom(room,x,ctx.sampleRate,crane)
     const now=ctx.currentTime
-    const db=Math.round(ck?.db??10*Math.log10(x.reduce((a,b)=>a+b*b,0)/x.length+1e-14))
-    $('micLevel').value=db
-    $('micDb').textContent=db<-90?'−90 dB 未満':db+' dB'
+    const raw=ck?.rawDb??10*Math.log10(x.reduce((a,b)=>a+b*b,0)/x.length+1e-14)
+    drawLevel('mic',raw)
+    drawLevel('gain',raw+cfg.inputGain)
+    const gate=drawGate(room)
     if(!ck){status.textContent=roomMessage(room);return}
     const dt=x.length/ctx.sampleRate
     const input=voiceControl(ck,room,dt,run.probe,crane)
-    const gate=Math.max(voiceBaseline(room)+cfg.guard,crane?cfg.clawFloor:-120)
     if(crane){
-     const k=craneHear(run.probe.gate,input,ck,x,ctx.sampleRate,room,dt)
+     const k=craneHear(run.probe.gate,input,ck,ck.samples,ctx.sampleRate,room,dt)
      if(k){run.command=k;run.until=now+1.2}
     }
-    const accepted=!run.probe.gate.motor&&input.solid&&ck.db>=gate
-    const margin=accepted?Math.max(0,ck.db-gate):0
-    $('acceptedLevel').value=margin
-    $('acceptedDb').textContent=accepted?'+'+margin.toFixed(1)+' dB':'遮断中'
-    $('micFloor').textContent='周囲 '+Math.round(room.floor)+' dB　／　検出基準 '+Math.round(gate)+' dB'
-    const state=run.probe.gate.motor?'モーター音を除外':db>=-3?'音が大きすぎます':accepted?'声を通過':ck.background||ck.db<gate?'基準未満・周囲の音':!ck.near?'保留・声の明瞭さを確認中':'保留・声の持続を確認中'
-    status.textContent=state+(now<run.until?'　直前の判定「'+run.command+'」':'')
+    const hiss=g===31&&hushBlock(run.probe,ck.samples,ctx.sampleRate,room,gate)
+    const motor=run.probe.gate.motor
+    const accepted=g===31?hiss||run.probe.latched&&run.probe.breathBreak===0:!motor&&input.solid&&ck.db>=gate
+    drawLevel('accepted',accepted?ck.db:null)
+    const state=motor?'モーター音を除外':ck.gainDb>=0?'ゲインを下げてください':accepted?'判定に通過':ck.background||ck.db<gate?'基準未満・環境音':g===31?'しーーっ を待機中':!ck.near?'保留・近距離優先':'保留・声の持続を確認中'
+    status.textContent=state+(now<run.until?'　直前「'+run.command+'」':'')
    }
    source.connect(proc);proc.connect(ctx.destination)
-   measure.disabled=false
+   measure.disabled=false;start.disabled=false
    measure.textContent='周囲の音を測り直す'
   }catch{
    if(session!==run)return
@@ -9283,18 +9574,17 @@ function hushArt(c,h,thumb){
    measure.disabled=false;measure.textContent='再試行'
   }
  }
- $('micSetup').onclick=()=>{
+ $('teacherMeter').onclick=$('micSetup').onclick=()=>{
   if(busy||panel.open)return
   stopExample()
-  for(const [key,id] of Object.entries(controls))$(id).value=cfg[key]
-  $('quickValue').textContent=cfg.sensitivity
+  syncMicControls()
   $('micTitle').textContent='マイク設定　児童 '+player
-  $('micExtra').textContent=cfg.clawFloor>-120?'クレーンには別に '+cfg.clawFloor+' dB の下限があります。小声の場合はゲーム別設定で「追加制限なし」を選べます。':''
+  $('micExtra').textContent=g===31?'しーーっ！！では息の音を専用の基準で判定します。':g===30&&cfg.clawFloor>-120?'クレーンには別に '+cfg.clawFloor+' dB の下限があります。小声の場合はゲーム別設定で「追加制限なし」を選べます。':''
   panel.showModal()
   monitor()
  }
 })()
-const fields=['nearMode','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','guard','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','sensitivity','seconds','hold','show','trial','auto','example','volume','motion','category']
+const fields=['clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
 for(let p of 'ABCDEF')$('profile').add(new Option('児童 '+p,p))
 for(let k of ['ゲームに合わせる',...Object.keys(sets),'自分の写真'])$('category').add(new Option(k,k))
 function training(){
@@ -9442,14 +9732,14 @@ $('reviewSave').onclick=()=>{
 
 function sync(){
  for(let k of fields){let b=$(k);if(b.type==='checkbox')b.checked=cfg[k];else b.value=cfg[k]}
- $('sv').textContent=cfg.score;$('dv').textContent=cfg.sensitivity;$('person').textContent=player
+ $('sv').textContent=cfg.score;syncMicControls();$('person').textContent=player
  $('last').textContent=prev||'まだ判定していません。'
  showGameSettings()
  let all=Object.values(cfg.stats);$('stats').textContent='判定 '+sum(all.map(x=>x.attempt))+' 回（うち代理 '+sum(all.map(x=>x.manual||0))+' 回） ／ クリア '+sum(all.map(x=>x.win))+' 問 ／ スキップ '+sum(all.map(x=>x.skip))+' 問'
  $('history').innerHTML=Object.entries(cfg.stats).map(([i,v])=>'<p>'+games[i][0]+'　判定 '+v.attempt+'（うち代理 '+(v.manual||0)+'） ／ クリア '+v.win+' ／ スキップ '+v.skip+'</p>').join('')+'<p>クレーンでは景品を取った回の下降回数を判定として集計します。途中で代理操作を使った場合はその回を代理に含めます。おためしは集計しません。クリアには先生が進めた問題を含みます。複数の言葉を言う課題は最後まで進むと1問です。</p>'
  tasks()
 }
-for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;$('sv').textContent=cfg.score;$('dv').textContent=cfg.sensitivity;if(k==='category')tasks();if(k==='proxy'){proxyAutomatic=false;if(cfg.proxy)release()}if(k==='raceMode')showRaceOptions();applyControls();persist()}
+for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;$('sv').textContent=cfg.score;syncMicControls();if(k==='category')tasks();if(k==='proxy'){proxyAutomatic=false;if(cfg.proxy)release()}if(k==='raceMode')showRaceOptions();applyControls();persist()}
 $('profile').onchange=()=>{proxyAutomatic=false;$('clawLog').textContent='';$('clawRead').textContent=$('clawHistory').textContent='';clearAttemptComparison();clearFilm();player=$('profile').value;load();sync()}
 $('override').onchange=()=>{cfg.overrides[choice]=+$('override').value;persist()}
 $('sample').onchange=training
@@ -9467,7 +9757,7 @@ function addReference(features,recording,label=choice){
 $('save').onclick=()=>addReference(pending,refPreview)
 $('useModel').onclick=()=>{
  const recording=cfg.models[choice]
- const analysis=analyze(recordingSamples(recording),-cfg.sensitivity,null,vowels.includes(choice))
+ const analysis=analyze(recordingSamples(recording),cfg.noiseGate,null,vowels.includes(choice))
  if(!analysis){
   $('modelmsg').textContent='お手本から声を確認できませんでした'
   return
