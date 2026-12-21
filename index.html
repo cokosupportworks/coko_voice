@@ -192,7 +192,8 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
  #game.crane #console>div:first-child{width:100%}
  #game.crane>.row{flex-wrap:wrap}
 }
-#game.hush #pace{display:none}</style>
+#game.hush #pace,#game.hush #title,#game:not(.hush) #skipStory,#game.hush #console>div:first-child:has(#word:empty):has(#msg:empty){display:none}
+#game.hush #skipStory{background:#176c69;color:white;font-weight:bold}</style>
 <header><button id="brand" aria-label="ココトレ・ボイス　ホームへ" title="ホームへ"><svg xmlns="http://www.w3.org/2000/svg" width="603" height="100" viewBox="0 0 603 100" role="img" aria-label="ココトレ・ボイス"><title>ココトレ・ボイス</title><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M44 12 C22 12 8 27 8 48 C8 62 15 73 27 80 L26 92 L45 81" stroke="#008980" stroke-width="11"/>
 <path d="M58 82 C78 81 92 67 92 47 C92 34 86 24 75 17 L76 6 L57 16" stroke="#193C60" stroke-width="11"/>
@@ -219,7 +220,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
  <rect class="stopIcon" x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>
 </svg><span></span></button><button id="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><ruby>先生用<rt>せんせいよう</rt></ruby></button><div id="proxyPad" hidden role="group" aria-label="先生の代理判定"></div></div></header><div id="alert" role="alert"></div>
 <main><div id="home"><button id="receptionEntry"><strong>うけつけくん</strong><span>教室の入口で あいさつ・お願い ›</span></button><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">ぜんぶ</button><button>ことば</button><button>こえで うごかす</button><button>新作 7本</button></div></div><div id="cards"></div></div>
-<div id="game" hidden><div class="row"><button id="back">‹ もどる</button><h2 id="title"></h2><button id="clawChange" hidden>だいを かえる</button><button id="garageOpen">ガレージ</button><button id="mode"></button></div>
+<div id="game" hidden><div class="row"><button id="back">‹ もどる</button><h2 id="title"></h2><button id="skipStory" hidden>おはなしを とばす ⏭</button><button id="clawChange" hidden>だいを かえる</button><button id="garageOpen">ガレージ</button><button id="mode"></button></div>
 <div id="stage"><canvas id="scene" width="1640" height="680"></canvas><div id="pace"></div><div id="clawLobby" hidden role="group" aria-label="クレーンの台を選ぶ"></div></div><div id="choices"></div>
 <div id="console"><div><div id="word"></div><div id="msg" role="status"></div></div>
 <button id="talk" class="major">🎙 こえを だす</button>
@@ -301,7 +302,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは除く強さを上げてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r59</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r61</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -4356,7 +4357,7 @@ function showNext(){
  clearTimeout(timer)
  if(step){part=1;prevMix=picked;if(g===0&&mode===1)picked=deck[(deck.indexOf(picked)+1)%deck.length];prepare();return}
  if(turn>=courseLength()){
- phase='done';$('word').textContent='おめでとう！';$('msg').textContent='さいごまで できたね';$('talk').hidden=false;$('talk').textContent='もういちど';$('choices').replaceChildren();return}
+ phase='done';$('word').textContent='おめでとう！';$('msg').textContent='さいごまで できたね';$('talk').hidden=false;$('talk').textContent=g===31&&gameRun.partName==='safe'?nextHushLap(gameRun)+'しゅうめにチャレンジ':'もういちど';$('choices').replaceChildren();return}
  round()
  if(autoVoice&&cfg.auto&&voiceGame()&&!document.hidden&&!$('panel').open){if(manualMode()){if(g!==30)startProxyRun()}else listen('play')}
 }
@@ -4431,7 +4432,7 @@ function win(kind='voice'){
 $('demo').onclick=()=>g===31?hushDemo():g===30?craneDemo():g===23?chaseDemo():g===16?raceDemo():g===27?kitchenDemo():win('demo')
 $('skip').onclick=()=>win('skip')
 $('pass').onclick=()=>{$('panel').close();win('teacher')}
-$('talk').onclick=()=>{if(busy){cancel?.();return}if(g===31&&phase==='done'&&gameRun.partName==='chase'){retryHush();return}if(g===22&&phase==='ready'&&gameRun.partName==='intro'){rescueReady(gameRun);return}if(g===23&&phase==='done'&&(gameRun.state==='out'||gameRun.demo)){round();return}if(phase==='done')enter(g);else if(phase==='wait')showNext();else if(phase==='ready'){if(manualMode()){if(voiceGame()&&g!==30)startProxyRun();return}if(inRailWebSpeech())listenRailWebSpeech();else listen('play')}}
+$('talk').onclick=()=>{if(busy){cancel?.();return}if(g===31&&phase==='done'){retryHush();return}if(g===22&&phase==='ready'&&gameRun.partName==='intro'){rescueReady(gameRun);return}if(g===23&&phase==='done'&&(gameRun.state==='out'||gameRun.demo)){round();return}if(phase==='done')enter(g);else if(phase==='wait')showNext();else if(phase==='ready'){if(manualMode()){if(voiceGame()&&g!==30)startProxyRun();return}if(inRailWebSpeech())listenRailWebSpeech();else listen('play')}}
 function stopExample(){try{exampleSource?.stop()}catch{}exampleSource=null}
 $('hear').onclick=()=>{
  stopExample()
@@ -8455,8 +8456,8 @@ const kintaArrival=.8
 let hushFailNext=false
 function hushInit(r){
  $('talk').textContent='はじめる'
- Object.assign(r,{partName:'intro',age:0,group:0,total:courseLength(),wake:0,breath:0,breathBreak:0,shaped:0,vowelTime:0,quiet:false,nextBark:0})
- $('hear').hidden=true;$('word').textContent='しーーっ！！';$('msg').textContent='ジョンと ポールの ぼうけん'
+ Object.assign(r,{lap:1,partName:'intro',age:0,group:0,total:courseLength(),wake:0,breath:0,breathBreak:0,shaped:0,vowelTime:0,quiet:false,nextBark:0})
+ $('skipStory').hidden=true;$('hear').hidden=true;$('word').textContent='';$('msg').textContent=''
 }
 function hushDemo(){
  if(busy)return
@@ -8466,14 +8467,26 @@ function hushDemo(){
 const hushLeapStart=3.54,hushLeapDuration=1.04
 const hushImpact=hushLeapStart+hushLeapDuration*.76
 function hushPart(r,s){
+  $('skipStory').hidden=true
   r.partName=s;r.age=0;r.nextBark=0
   if(s!=='walk')return
   r.kinta=!r.demo&&!r.metKinta&&cfg.stats[31]?.win>0&&Math.random()<.1
   if(r.kinta)r.metKinta=true
-  r.limit=r.kinta?kintaArrival+3:(r.demo?2.5:cfg.hushWait)*(1-.24*r.group/r.total)
+  const base=r.kinta?3:(r.demo?2.5:cfg.hushWait)*(1-.24*r.group/r.total)
+  r.wait=Math.max(1,base-.5*(r.lap-1))
+  r.limit=r.wait+(r.kinta?kintaArrival:0)
  }
+$('skipStory').onclick=()=>{
+ if(g===31&&busy&&gameRun.partName==='intro')hushPart(gameRun,'walk')
+}
+function nextHushLap(r){
+ return r.demo?1:r.lap+(r.partName==='safe'?1:0)
+}
 function retryHush(){
+ const lap=nextHushLap(gameRun)
+ turn=0;collection=[];progress=0;autoVoice=false
  round()
+ gameRun.lap=lap
  hushPart(gameRun,'walk')
  $('word').textContent=gameRun.kinta?'きんたくん！':'しーーっ！'
  if(manualMode())startProxyRun()
@@ -8484,7 +8497,8 @@ function hushStep(r,input,dt){
  const a=r.age,stage=r.partName
  function cue(w,m){if($('word').textContent!==w)$('word').textContent=w;if($('msg').textContent!==m)$('msg').textContent=m}
  if(stage==='intro'){
-  cue('しーーっ！！',a<4?'こうえんで やきゅう':a<8?'てんちょうの おやしき':'どっちが とりに いく？')
+  if($('skipStory').hidden){$('skipStory').disabled=false;$('skipStory').hidden=false}
+  cue('',a<4?'こうえんで やきゅう':a<8?'てんちょうの おやしき':'どっちが とりに いく？')
   if(a>=1.35&&!r.bat){r.bat=true;bell(1150,0,.1);bell(310,0,.07)}
   if(a>=10.9&&!r.janken){r.janken=true;bell(495);bell(330,.18)}
   if(a>=13.4)hushPart(r,'walk')
@@ -8562,6 +8576,26 @@ function hushArt(c,h,thumb){
  else if(h>600)c.translate(0,124)
  function tag(txt,x,y,w=440,size=23,bg=ink,col=cream){
   box(x-w/2,y-size*.89,w,size*1.78,10,bg,'#ffffff77',1.4);label(txt,x,y+1,size,col,w-18)
+ }
+ function medals(count){
+  const cols=Math.min(count,Math.max(6,Math.ceil(Math.sqrt(count*3))))
+  const rows=Math.ceil(count/cols),pitch=Math.min(99,700/cols,190/rows)
+  for(let i=0;i<count;i++){
+   const row=Math.floor(i/cols),n=Math.min(cols,count-row*cols)
+   const x=410+(i%cols-(n-1)/2)*pitch,y=230+(row-(rows-1)/2)*pitch
+   const grow=cfg.motion?ease((a-3.3-.55*i/count)/.28):1
+   if(!grow)continue
+   c.save();c.translate(x,y);c.scale(pitch*grow/100,pitch*grow/100)
+   path('M-34 -47H-8L15 -5H-11Z','#185997','#172b4b',2)
+   path('M34 -47H8L-15 -5H11Z','#e64236','#75271c',2)
+   path('M16 -46H23L5 -10H-2Z','#fff3d6')
+   disk(0,11,36,36,'#97510d','#673a1a',2)
+   disk(0,8,36,36,shade(-28,44,'#fff9b4','#ffbf29','#d47e08'),'#fff0ab',2)
+   disk(0,8,28,28,shade(-20,36,'#d9880d','#ffd54a'),'#a95d0d',2)
+   star(0,10,24,'#ac5406');star(0,7,24,'#fff4a1')
+   star(-24,-16,8,'white',4,.24)
+   c.restore()
+  }
  }
  function ball(x,y,s=12){
   disk(x,y,s,s,'#fffaeb','#653c30',1.6)
@@ -8962,6 +8996,8 @@ function hushArt(c,h,thumb){
    actor(1,542,413,161,-1,0,back===1?'cheer':'idle',0)
    tag(a<1.25?'そーっと…':a<3.3?'とれた！':'だいせいこう！',410,43,396,30)
    if(a>=3.3){for(let i=0;i<23;i++)star(30+(i*173)%760,79+(i*61+a*95)%328,9,i%2?'#f55536':'#fff833')}
+   if(a>=3.3&&r.lap>1)medals(r.lap-1)
+   tag(r.lap+'しゅうめ',717,41,154,21)
   }else{
    if(r.kinta){
     const arrive=ease(a/kintaArrival),leave=r.shouted?0:ease((a-limit)/1.8)
@@ -8978,8 +9014,8 @@ function hushArt(c,h,thumb){
     }else if(r.quiet)tag('しずかに なった！',410,78,264,23,'#135e52','white')
     else if(arrive<1)tag('きんたくん！',410,80,244,27,'#a52822','white')
     else{
-     tag('しーーっ！　あと '+Math.ceil(limit-a)+' びょう',410,76,345,24,'#a52822','white')
-     box(260,105,300,9,4,ink);box(260,105,300*clamp((limit-a)/3),9,4,'#ffca32')
+     tag('しーーっ！　あと '+Math.ceil((limit-a)*2)/2+' びょう',410,76,345,24,'#a52822','white')
+     box(260,105,300,9,4,ink);box(260,105,300*clamp((limit-a)/r.wait),9,4,'#ffca32')
     }
    }else{
    const d=r.group%2?-1:1
@@ -9011,12 +9047,12 @@ function hushArt(c,h,thumb){
   box(13,9,794,37,12,'#13273eea')
   label('おめざめ',91,28,19,cream)
   for(let i=0;i<3;i++)box(162+111*i,20,103,16,5,i<r.wake?['#fbcc44','#f59135','#fa4539'][i]:'#596577')
-  label('⚾  '+Math.min(r.group+1,r.total)+' / '+r.total,705,28,20,cream)
+  label('⚾  '+Math.min(r.group+1,r.total)+' / '+r.total,577,28,20,cream)
+  label(r.lap+'しゅうめ',725,28,20,'#ffe27a')
   }
  }
- if(h>600&&!thumb&&!r.shouted){
-  tag('しーーっ！！',410,-63,343,41,ink,'#ffe162')
-  tag(stage==='walk'?'いきを ながく　しーーっ！':'いぬを おこさないでね',410,530,611,31)
+ if(h>600&&!thumb&&stage==='walk'&&!r.quiet&&!r.shouted&&a<r.limit&&(!r.kinta||a>=kintaArrival)){
+  tag('いきを ながく　しーーっ！',410,530,611,31)
  }
  c.restore()
 }
