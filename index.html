@@ -217,7 +217,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 @media(max-width:1100px){header #credit{display:none}}
 @media(max-width:850px){#micSetup span{display:none}header .tools #micSetup svg{display:block}header .tools #micSetup{min-width:42px}}
 @media(max-width:570px){header .tools{flex-wrap:wrap;justify-content:center;flex-shrink:1}header #brand{flex-basis:145px}}
- #micPanel.fitting #fitManual,#micPanel.fitting>p,#micPanel.fitting #rawTrack~*{display:none}
+ #micPanel.fitting #craneTrace,#micPanel.fitting #fitManual,#micPanel.fitting>p,#micPanel.fitting #rawTrack~*{display:none}
 #micPanel #fitGuide,#micPanel #fitSteps{background:#e1f3ea;border:1px solid #a6d7c9}
 #fitSteps h3{margin:0;color:#145751}
 #micPanel #fitHelp,#micPanel #fitNote{font-size:17px;margin:15px 0}
@@ -281,14 +281,14 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <dialog id="micPanel" aria-labelledby="micTitle">
 <div class="row"><h2 id="micTitle">マイク設定</h2><button id="micClose" class="major" autofocus>とじる</button></div>
 <section id="fitGuide">
-<div class="row"><button class="major" id="fitStart" disabled>かんたん自動調整</button><small>周囲の音 → 小声 → 遠くの大声</small></div>
+<div class="row"><button class="major" id="fitStart" disabled>かんたん自動調整</button><small id="fitFlow">周囲の音 → 小声 → 遠くの大声</small></div>
 <p id="fitResult" role="status"></p><button id="fitUndo" hidden>調整前に戻す</button></section>
 <section id="fitSteps" hidden>
 <h3 id="fitTitle"></h3><p id="fitHelp"></p>
 <progress id="fitProgress" max="3" value="0"></progress>
 <p id="fitNote" role="status"></p>
 <div class="row"><button id="fitNext" class="major">3秒間 測る</button><button id="fitBack">ひとつ戻る</button><button id="fitCancel">やめる</button></div>
-<p>「測定中」と出てから音を聞かせてください。3つの音を比較して自動で反映します。音声は端末内で処理し、保存しません。</p>
+<p>「測定中」と出てから音を聞かせてください。測った音を比較して自動で反映します。音声は端末内で処理し、保存しません。</p>
 </section>
 <section>
 <div class="row"><label for="micLevel">入力音量</label><output id="micDb">―</output></div>
@@ -300,6 +300,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p id="micFloor"></p>
 <div class="row"><div id="micStatus"></div><button id="micMeasure">周囲の音を測り直す</button></div>
 </section>
+<details id="craneTrace" hidden><summary>クレーンの判定履歴・直近6件</summary><div id="traceRows" style="white-space:pre-line;font-size:14px"></div><p>上が最新です。ゲーム、試し判定、マイク調整中に拾った音を表示します。周囲の声を含むことがあります。</p></details>
 <section id="fitManual">
 <div class="micTune" id="quickTune"></div>
 <div class="row"><small>先生用と共通・児童別に自動保存</small><button id="micReset">標準に戻す</button></div>
@@ -365,7 +366,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r66</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r67</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -481,10 +482,10 @@ function convert(buf,rate){
  for(let i=0;i<out.length;i++){let a=Math.floor(i*step),b=Math.max(a+1,Math.floor((i+1)*step));for(let j=a;j<b;j++)out[i]+=buf[j]/(b-a)}
  return out
 }
-function frame(x,noise,widePitch=false,pitchOnly=false){
+function frame(x,noise,widePitch=false,pitchOnly=false,finePitch=false){
  let r=new Float64Array(512),im=r.slice(),energy=0,period=0
  for(let i=0;i<480;i++){energy+=x[i]*x[i];r[i]=(x[i]-.96*(x[i-1]||0))*(.5-.5*Math.cos(2*Math.PI*i/479))}
- for(let lag=24;lag<=220;lag+=2){
+ for(let lag=24;lag<=220;lag+=finePitch?1:2){
  let v=0,w=0;for(let j=lag;j<480;j+=2){let a=x[j],b=x[j-lag];v+=2*a*b;w+=a*a+b*b}
  period=Math.max(period,v/(w+1e-12))}
  // Some sustained low voices have their first correlation peak past 220 samples.
@@ -4613,7 +4614,8 @@ function nearVoice(room,block,threshold,widePitch){
  buf.set(state.tail);buf.set(block,state.tail.length)
  let i=0,best=0,rise=0
  for(;i+480<=buf.length;i+=160){
-  const f=frame(buf.subarray(i,i+480),null,widePitch,true)
+  // Skipping odd pitch lags underestimates periodicity for high harmonics.
+  const f=frame(buf.subarray(i,i+480),null,widePitch,true,widePitch&&priority>50)
   state.levels.push(f.db)
   if(state.levels.length>18)state.levels.shift()
   state.recent.push(f.db>threshold?f.period:0)
@@ -4626,7 +4628,11 @@ function nearVoice(room,block,threshold,widePitch){
  }
  state.tail=buf.slice(i)
  state.hold=Math.max(0,state.hold-block.length/16000)
- if(best>=minimum-(rise>16?.14:0))state.hold=.19
+ const margin=mean(state.levels.slice(-5))-room.floor
+ const attack=rise>16?.14:0
+ // Keep an established vowel open across changes in its harmonic content.
+ const continuing=widePitch&&state.hold>0&&margin>=12&&best>=.74
+ if((best>=minimum-attack||continuing)&&(!widePitch||margin>=Math.max(0,(priority-50)*.14)))state.hold=.19
  return {clarity:best,rise,near:!priority||state.hold>0}
 }
 function checkRoom(room,x,rate,widePitch=false){
@@ -6559,7 +6565,7 @@ async function listen(type,retryHushRun=false){
  if(active){
   if(g===30){
    if(cabinet<0||gameRun?.action!=='aim'||manualMode())return
-   Object.assign(gameRun,{gate:newClawGate(),streak:0,strong:0,off:0,voice:false,gap:1,previousKey:'',lockVoice:false})
+   Object.assign(gameRun,{gate:newClawGate(),trace:null,streak:0,strong:0,off:0,voice:false,gap:1,previousKey:'',lockVoice:false})
   }else if(!(g===31&&retryHushRun))prepareArcade()
   autoVoice=false;progress=0
   if(g===22){rescueReady(gameRun);gameRun.partName='listening'}
@@ -6618,6 +6624,7 @@ async function listen(type,retryHushRun=false){
  if(testing||active&&g===30){
   const run=testing?probe:gameRun
   input.vowel=craneHear(run.gate,input,check,x,rate,room,dt)
+  if(testing||run.action==="aim"&&!run.lockVoice)craneTrace(run,check,input,input.vowel,dt,testing?"試し":"ゲーム")
   if(testing){craneTestDisplay(probe,input.vowel,check);return}
  }
  $('bar').style.width=(clamp((check.db-check.threshold+8)/42)*100)+'%'
@@ -7334,6 +7341,45 @@ function listenRailWebSpeech(){
  recognition.onend=afterEnd
  start()
 }
+// Short per-attempt diagnostics only, never PCM, never persisted.
+const craneAttempts=new WeakMap()
+function craneTrace(run,check,input,key,dt,source){
+ const gate=run.gate
+ const loud=check.period>=.43&&check.rawDb>-90
+ let event=run.trace
+ if(!event&&!loud)return
+ if(!event)event=run.trace={peak:-140,age:0,gap:0,stage:0,label:'音量不足'}
+ if(!loud||check.rawDb<event.peak-19){
+  event.gap+=dt
+  if(event.gap>.14)run.trace=null
+  return
+ }
+ event.age+=dt;event.gap=0
+ event.peak=Math.max(event.peak,check.rawDb)
+ let stage=0,label='音量不足'
+ if(key){stage=7;label='「'+key+'」を検出'}
+ else if(gate.motor){stage=1;label='モーター音を除外'}
+ else if(check.db<=check.threshold){label='ゲート未満'}
+ else if(check.db<cfg.clawFloor){label='台の最小音量未満'}
+ else if(check.background){stage=1;label='環境音として除外'}
+ else if(!check.near){stage=2;label='近距離優先で保留'}
+ else if(!input.solid){stage=3;label='声の持続・音色で保留'}
+ else if(!gate.detail?.key){stage=4;label=gate.detail?.reason||'母音を確認中'}
+ else{stage=5;label='「'+gate.detail.key+'」候補・未確定'}
+ if(stage>=event.stage){event.stage=stage;event.label=label}
+ if(event.age<.08&&!key)return
+ if(!event.entry){
+  const log=craneAttempts.get(cfg)||[]
+  event.entry={};log.unshift(event.entry);log.length=Math.min(log.length,6)
+  craneAttempts.set(cfg,log)
+ }
+ event.entry.text=source+'　'+event.label+'　入力 '+Math.round(event.peak)+' dB'
+}
+function showCraneTrace(){
+ const log=craneAttempts.get(cfg)||[]
+ $('craneTrace').hidden=g!==30
+ $('traceRows').textContent=log.map(e=>e.text).join('\n')||'まだ記録はありません。'
+}
 // Live three-way control. The two unused vowels and uncertain frames are abstentions.
 const craneKeys='あいお'
 function craneReferenceSet(refs){
@@ -7375,6 +7421,10 @@ function craneClassify(frames,refs){
  // Closely spaced low resonances with a deep valley above F2 can
  // still have strong upper harmonics, especially in a short ゴー.
  const rounded=roundedO(spec,f1,f2)
+ // Bright recordings can have more energy above F2 than at F2 itself.
+ // Require an actual low resonance pair and a deep mid-band trough.
+ const brightO=f1>=380&&f1<=560&&frames.some(f=>f.high>=650&&f.high<=1170&&f.high-f.low>=200)&&
+  body>=bottom-8&&mid<body-6&&band(11,13)<body-10&&top>body+4
  // A missing F2 can make the third resonance look like the second.
  // Require energy on the upper flank of the open vowel before acting.
  const merged=f1>=580&&f1<=900&&(!f2||f2>2250||f2<1000)
@@ -7385,7 +7435,7 @@ function craneClassify(frames,refs){
   return result('','あ と お の境界を保留')
  }
  let label=''
- if(rounded&&(!nearest||nearest==='お'))return {...result('お','低い共鳴の組み合わせ'),rounded:true}
+ if((rounded||brightO)&&(!nearest||nearest==='お'))return {...result('お','低い共鳴の組み合わせ'),rounded:true}
  else if(f1>=550&&f1<=1280&&open&&(!f2||f2>=1000||f1>=780))label='あ'
  else if(f1>130&&f1<=480&&(!f2||f2>=1700)&&top>valley+7&&bottom>body+8&&bottom>valley+10&&costs[1]+1<Math.min(costs[2],costs[3]))label='い'
  else if(f1>=260&&f1<=755&&(!f2||f2<1330||f2>2250)&&mid<Math.max(bottom,body)-5&&body>bottom-12&&top<body-4&&near(4,.75))label='お'
@@ -9273,23 +9323,26 @@ function calibrationRoom(ambient){
  return room
 }
 async function chooseMicSettings(samples,active){
- const [ambient,near,far]=samples,base=calibrationRoom(ambient)
+ const ambient=samples[0],far=samples.at(-1),voices=samples.slice(1,-1)
+ const crane=voices.length===3,base=calibrationRoom(ambient)
+ const weakest=Math.min(...voices.map(v=>v.voice))
  const clampSetting=(v,min,max)=>Math.round(Math.min(max,Math.max(min,v)))
  // Aim for usable headroom without clipping a louder example.
- const inputGain=clampSetting(Math.min(-27-near.voice,-4-Math.max(near.peak,far.peak,ambient.peak)),-30,30)
- const level=near.voice+inputGain
+ const inputGain=clampSetting(Math.min(-27-weakest,-4-Math.max(...samples.map(v=>v.peak))),-30,30)
+ const level=weakest+inputGain
  const floor=base.rawFloor+inputGain
  const noise=ambient.high+inputGain
- const limit=g===30?cfg.clawFloor??-120:-120
+ const limit=crane?cfg.clawFloor??-120:-120
  // Recheck with a different block boundary, a quieter learner and louder interference.
- const tests=[near,far,ambient].map((sample,index)=>({sample,positive:index===0}))
- for(const {sample,positive} of tests.slice()){
+ const tests=voices.map((sample,i)=>({sample,positive:true,target:crane?'あいお'[i]:''}))
+ tests.push({sample:far,positive:false},{sample:ambient,positive:false})
+ for(const {sample,positive,target} of tests.slice()){
   const size=sample.blocks[0].length
   const shifted=new Float32Array((sample.blocks.length+1)*size)
   const scale=10**((positive?-2:2)/20)
   sample.blocks.forEach((x,i)=>shifted.set(x.map(v=>v*scale),i*size+size/2))
   const blocks=Array.from({length:sample.blocks.length+1},(_,i)=>shifted.subarray(i*size,(i+1)*size))
-  tests.push({sample:{rate:sample.rate,blocks},positive})
+  tests.push({sample:{rate:sample.rate,blocks},positive,target})
  }
  const candidates=[]
  for(const gap of [10,6,15]){
@@ -9310,11 +9363,12 @@ async function chooseMicSettings(samples,active){
   seen.add(key)
   if(!active())return null
   let good=true
-  for(const {sample,positive} of tests){
-   for(const wide of [false,true]){
+  for(const {sample,positive,target} of tests){
+   for(const wide of (crane?[true]:[false,true])){
     const room={...base,settings:setting,direct:null}
     const probe={streak:0,off:0,gap:1,voice:false,volume:0}
-    let passed=0,heard=0
+    let passed=0,heard=0,matched=false
+    const claw=crane?newClawGate():null
     for(const x of sample.blocks){
      if(performance.now()-lastYield>24){
       await new Promise(resolve=>setTimeout(resolve,0))
@@ -9324,12 +9378,17 @@ async function chooseMicSettings(samples,active){
      const dt=x.length/sample.rate
      const ck=checkRoom(room,x,sample.rate,wide)
      const input=voiceControl(ck,room,dt,probe,wide)
+     if(claw){
+      const key=craneHear(claw,input,ck,ck.samples,sample.rate,room,dt)
+      if(key&&key!==target){good=false;break}
+      if(key)matched=true
+     }
      if(ck.voice)heard+=dt
      if(input.solid&&(!wide||ck.db>=limit))passed+=input.credit
      if(!positive&&(input.solid||heard>=.075)){good=false;break}
-     if(positive&&passed>=.14)break
+     if(!crane&&positive&&passed>=.14)break
     }
-    if(positive&&passed<.14)good=false
+    if(positive&&(crane?!matched:passed<.14))good=false
     if(!good)break
    }
    if(!good)break
@@ -9395,8 +9454,10 @@ let syncMicControls
   if(session?.room){session.room.direct=null;resetProbe(session)}
   syncMicControls();persist()
  }
+ $('craneTrace').ontoggle=()=>{if($('craneTrace').open)showCraneTrace()}
  const start=$('fitStart'),next=$('fitNext'),cancelFit=$('fitCancel'),undo=$('fitUndo')
- const steps=[
+ let steps
+ const standardSteps=[
   ['周囲の音','端末をいつもの場所に置き、本人も先生も話さずに、普段の教室の音を聞かせてください。'],
   ['いつもの位置での小声','端末は動かさず、学習者にいつもの位置から、小さな声で「あー」と1秒ほど言ってもらいます。'],
   ['遠くでの大声','学習者は静かにします。先生など別の人が離れた場所から、無理のない大きな声で「あー」と1秒ほど言ってください。']
@@ -9415,7 +9476,7 @@ let syncMicControls
  }
  function showStep(fit,warning=''){
   const [title,help]=steps[fit.index]
-  $('fitTitle').textContent=(fit.index+1)+' / 3　'+title
+  $('fitTitle').textContent=(fit.index+1)+' / '+steps.length+'　'+title
   $('fitHelp').textContent=help
   $('fitNote').textContent=warning||'準備ができたら測定を始めてください。'
   $('fitProgress').value=0
@@ -9429,6 +9490,8 @@ let syncMicControls
   dropUndo()
   panel.classList.add('fitting')
   $('fitSteps').hidden=false;$('fitGuide').hidden=true
+  steps=g===30?[standardSteps[0],...['あー','いー','ゴー（おー）'].map(v=>[
+   'いつもの位置で「'+v+'」','学習者がいつもの位置から、小さめの声で「'+v+'」と1秒ほど言ってください。ほかの人は静かにします。']),standardSteps[2]]:standardSteps
   showStep(session.fit={index:0,samples:[]})
   panel.scrollTop=0
  }
@@ -9469,24 +9532,24 @@ let syncMicControls
   const sample=calibrationSample(fit.recording,rate)
   fit.recording=null
   const warning=calibrationError(sample,fit.samples[0])
-  if(warning){showStep(fit,warning);return}
+  if(warning){showStep(fit,warning.replace('「あー」',['','「あー」','「いー」','「ゴー」','「あー」'][steps.length===5?fit.index:1]));return}
   fit.samples.push(sample)
-  if(++fit.index<3){showStep(fit);return}
+  if(++fit.index<steps.length){showStep(fit);return}
   next.hidden=true
-  $('fitTitle').textContent='3つの音を比較中'
-  $('fitHelp').textContent='小声が通り、周囲の音と遠くの声を除外できる設定を探しています。'
+  $('fitTitle').textContent=steps.length+'つの音を比較中'
+  $('fitHelp').textContent=steps.length===5?'「あ」「い」「お」の操作がすべて正しく通るか試しています。':'小声が通り、周囲の音と遠くの声を除外できる設定を探しています。'
   $('fitNote').textContent='このままお待ちください。'
   const active=()=>session===run&&run.fit===fit&&panel.open
   const result=await chooseMicSettings(fit.samples,active)
   if(!active())return
   if(!result){
-   finishFit('小声と周囲の音を区別できる設定が見つかりませんでした。設定は変更していません。端末を学習者に近づけ、もう一度お試しください。')
+   finishFit(steps.length===5?'3つの操作と周囲の音の除外を両立できませんでした。設定は変更していません。端末を少し近づけ、各音を分けて試してください。':'小声と周囲の音を区別できる設定が見つかりませんでした。設定は変更していません。端末を学習者に近づけ、もう一度お試しください。')
    return
   }
   run.before={room:run.room,settings:Object.fromEntries(options.map(([key])=>[key,cfg[key]]))}
   Object.assign(cfg,result.setting)
   installRoom(run,result.base)
-  finishFit('調整しました。今回の測定では、小声は通り、周囲の音と遠くの声は通りませんでした。いつもの位置でもう一度試してください。')
+  finishFit(steps.length===5?'調整しました。今回の測定では「あ」「い」「お」がすべて正しく通り、周囲の音と遠くの声を除外できました。':'調整しました。今回の測定では、小声は通り、周囲の音と遠くの声は通りませんでした。いつもの位置でもう一度試してください。')
   undo.hidden=false
  }
  function shutdown(){
@@ -9555,6 +9618,8 @@ let syncMicControls
     const input=voiceControl(ck,room,dt,run.probe,crane)
     if(crane){
      const k=craneHear(run.probe.gate,input,ck,ck.samples,ctx.sampleRate,room,dt)
+     craneTrace(run.probe,ck,input,k,dt,'調整')
+     if($('craneTrace').open)showCraneTrace()
      if(k){run.command=k;run.until=now+1.2}
     }
     const hiss=g===31&&hushBlock(run.probe,ck.samples,ctx.sampleRate,room,gate)
@@ -9580,6 +9645,8 @@ let syncMicControls
   syncMicControls()
   $('micTitle').textContent='マイク設定　児童 '+player
   $('micExtra').textContent=g===31?'しーーっ！！では息の音を専用の基準で判定します。':g===30&&cfg.clawFloor>-120?'クレーンには別に '+cfg.clawFloor+' dB の下限があります。小声の場合はゲーム別設定で「追加制限なし」を選べます。':''
+  $('fitFlow').textContent=g===30?'周囲 → あ → い → ゴー → 遠くの声':'周囲の音 → 小声 → 遠くの大声'
+  showCraneTrace()
   panel.showModal()
   monitor()
  }
