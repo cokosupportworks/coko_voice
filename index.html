@@ -1,7 +1,9 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ココトレ・ボイス</title><meta name="theme-color" content="#ffffff"><meta name="description" content="ココサポートワークスの自立活動教材。声で遊ぶ30のゲームで、発声・発音・発語を練習できます。"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%20role%3D%22img%22%20aria-label%3D%22%E3%82%B3%E3%82%B3%E3%83%88%E3%83%AC%E3%83%BB%E3%83%9C%E3%82%A4%E3%82%B9%22%3E%3Ctitle%3E%E3%82%B3%E3%82%B3%E3%83%88%E3%83%AC%E3%83%BB%E3%83%9C%E3%82%A4%E3%82%B9%3C/title%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cpath%20d%3D%22M44%2012%20C22%2012%208%2027%208%2048%20C8%2062%2015%2073%2027%2080%20L26%2092%20L45%2081%22%20stroke%3D%22%23008980%22%20stroke-width%3D%2211%22/%3E%0A%3Cpath%20d%3D%22M58%2082%20C78%2081%2092%2067%2092%2047%20C92%2034%2086%2024%2075%2017%20L76%206%20L57%2016%22%20stroke%3D%22%23193C60%22%20stroke-width%3D%2211%22/%3E%0A%3Cpath%20d%3D%22M26%2043V53%20M38%2033V63%22%20stroke%3D%22%23008980%22%20stroke-width%3D%228.5%22/%3E%0A%3Cpath%20d%3D%22M62%2029V66%20M74%2041V54%22%20stroke%3D%22%23193C60%22%20stroke-width%3D%228.5%22/%3E%0A%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%226.8%22%20fill%3D%22%23F49B23%22/%3E%0A%3C/g%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#223a54;background:#fff9ec;font:bold 16px/1.55 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}button,select,input{font:inherit;color:inherit;accent-color:#176c69}button,select{border:0;cursor:pointer;background:white;padding:10px 17px;border-radius:18px;box-shadow:0 3px #2038571c;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.5}button:hover{filter:brightness(.966)}button.on,.major{background:#176c69;color:white}header{background:white;padding:13px 4%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e6e1d5;position:relative}header button{background:#eff5f2;box-shadow:none}main{max-width:1170px;margin:auto;padding:22px 26px 55px}h1,h2,h3,p{margin:7px 0}h1{font-size:clamp(23px,3.3vw,34px)}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:10px 0}.group{display:flex;gap:9px;flex-wrap:wrap;align-items:center}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(227px,1fr));gap:21px 16px;margin-top:20px}.card{text-align:left;padding:7px 7px 13px;box-shadow:0 4px 0 #dfd9c8,0 6px 15px #766f5110;border-radius:23px}.card canvas{width:100%;border-radius:17px;display:block;margin-bottom:9px}.card strong,.card small{display:block;margin:0 7px}.card strong{font-size:18px}.card small,small{color:#536b7c;font-size:13px}.card i{float:right;margin-right:6px;color:#176c69;font-style:normal}#game{text-align:center;max-width:880px;margin:auto}#game h2{font-size:clamp(18px,3vw,25px)}#scene{display:block;width:100%;border-radius:26px;box-shadow:0 4px #0001}#stage{position:relative}#pace{position:absolute;top:10px;left:12px;background:white;border-radius:20px;font-size:14px;padding:4px 13px}#choices{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}#choices button{padding:5px 11px;border:3px solid transparent;min-width:54px}#choices button.on{background:#fff;border-color:#058875;color:#223a54}#choices span,.badge{font-size:32px;display:block;line-height:1.27}img{height:1.25em;max-width:100%;object-fit:contain;vertical-align:middle}#word{font-size:clamp(28px,4.5vw,43px);margin:8px 0 0}#msg{min-height:30px;margin:2px auto 10px;color:#286062}#talk{font-size:23px;padding:14px 38px;border-radius:40px;box-shadow:0 5px #104543;min-width:230px}#talk.live{background:#be4435;box-shadow:0 5px #8a3027}#extras{justify-content:center;margin-top:18px}#power{height:8px;background:#e3ddcc;border-radius:12px;max-width:240px;margin:13px auto 0;overflow:hidden}#bar{height:100%;background:#16a98e;width:0}dialog{width:min(94vw,660px);max-height:92svh;border:none;color:inherit;border-radius:25px;padding:18px;background:#f0f6f5}dialog::backdrop{background:#102f47a1}dialog section{padding:15px;background:white;border-radius:15px;margin:12px 0}dialog p{font-weight:400;font-size:14px}dialog button,dialog select,input[type=text]{background:#edf3fa;padding:9px 12px;max-width:100%;border:0;border-radius:12px}dialog .top{position:sticky;top:-19px;background:#f0f6f5;padding:8px 0;z-index:2}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}summary{cursor:pointer}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.tile{text-align:center;border-radius:12px;padding:8px 2px;background:white;font-size:13px}.tile span{font-size:39px;display:block}#alert{color:#982f22;background:#ffe9cb;text-align:center}#aquarium{overflow:hidden;background:linear-gradient(#90e9ff,#2486bf);border-radius:20px;padding:15px 0;text-align:center;font-size:35px}#aquarium div{animation:swim 7s ease-in-out infinite alternate}@keyframes swim{from{transform:translateX(-14%)}to{transform:translateX(14%)}}[hidden]{display:none!important}
-@media(max-width:700px){main{padding:10px 10px 32px}header{padding:10px;gap:5px}button,select{font-size:14px;padding:9px 11px}header button{padding:8px}#cards{grid-template-columns:1fr 1fr;gap:14px 9px}.card{padding:5px 5px 10px;border-radius:17px}.card strong{font-size:15px}.card small{font-size:11px}.card i{display:none}.card canvas{border-radius:13px}#choices button{padding:4px;min-width:42px}#choices span{font-size:25px}#choices{gap:5px}#pace{font-size:12px;top:5px;left:5px;padding:3px 9px}#game h2{margin:0}#scene{border-radius:17px}.row{gap:5px}#extras{gap:5px}#msg{font-size:15px}}
+*{box-sizing:border-box}body{margin:0;color:#223a54;background:#fff9ec;font:bold 16px/1.55 "Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}button,select,input{font:inherit;color:inherit;accent-color:#176c69}button,select{border:0;cursor:pointer;background:white;padding:10px 17px;border-radius:18px;box-shadow:0 3px #2038571c;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.5}button:hover{filter:brightness(.966)}button.on,.major{background:#176c69;color:white}header{background:white;padding:13px 4%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e6e1d5;position:relative}header button{background:#eff5f2;box-shadow:none}main{max-width:1170px;margin:auto;padding:22px 26px 55px}h1,h2,h3,p{margin:7px 0}h1{font-size:clamp(23px,3.3vw,34px)}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:10px 0}.group{display:flex;gap:9px;flex-wrap:wrap;align-items:center}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(227px,1fr));gap:21px 16px;margin-top:20px}.card{text-align:left;padding:7px 7px 13px;box-shadow:0 4px 0 #dfd9c8,0 6px 15px #766f5110;border-radius:23px}.card canvas{width:100%;border-radius:17px;display:block;margin-bottom:9px}.card strong,.card small{display:block;margin:0 7px}.card strong{font-size:18px}.card small,small{color:#536b7c;font-size:13px}.card i{float:right;margin-right:6px;color:#176c69;font-style:normal}#game{text-align:center;max-width:880px;margin:auto}#game.mirror #pace,#game.mirror #power,#game.mirror #console>div:first-child:has(#msg:empty){display:none}
+#game h2{font-size:clamp(18px,3vw,25px)}#scene{display:block;width:100%;border-radius:26px;box-shadow:0 4px #0001}#stage{position:relative}#pace{position:absolute;top:10px;left:12px;background:white;border-radius:20px;font-size:14px;padding:4px 13px}#choices{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}#choices button{padding:5px 11px;border:3px solid transparent;min-width:54px}#choices button.on{background:#fff;border-color:#058875;color:#223a54}#choices span,.badge{font-size:32px;display:block;line-height:1.27}img{height:1.25em;max-width:100%;object-fit:contain;vertical-align:middle}#word{font-size:clamp(28px,4.5vw,43px);margin:8px 0 0}#msg{min-height:30px;margin:2px auto 10px;color:#286062}#talk{font-size:23px;padding:14px 38px;border-radius:40px;box-shadow:0 5px #104543;min-width:230px}#talk.live{background:#be4435;box-shadow:0 5px #8a3027}#extras{justify-content:center;margin-top:18px}#power{height:8px;background:#e3ddcc;border-radius:12px;max-width:240px;margin:13px auto 0;overflow:hidden}#bar{height:100%;background:#16a98e;width:0}dialog{width:min(94vw,660px);max-height:92svh;border:none;color:inherit;border-radius:25px;padding:18px;background:#f0f6f5}dialog::backdrop{background:#102f47a1}dialog section{padding:15px;background:white;border-radius:15px;margin:12px 0}dialog p{font-weight:400;font-size:14px}dialog button,dialog select,input[type=text]{background:#edf3fa;padding:9px 12px;max-width:100%;border:0;border-radius:12px}dialog .top{position:sticky;top:-19px;background:#f0f6f5;padding:8px 0;z-index:2}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}summary{cursor:pointer}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.tile{text-align:center;border-radius:12px;padding:8px 2px;background:white;font-size:13px}.tile span{font-size:39px;display:block}#alert{color:#982f22;background:#ffe9cb;text-align:center}#aquarium{overflow:hidden;background:linear-gradient(#90e9ff,#2486bf);border-radius:20px;padding:15px 0;text-align:center;font-size:35px}#aquarium div{animation:swim 7s ease-in-out infinite alternate}@keyframes swim{from{transform:translateX(-14%)}to{transform:translateX(14%)}}[hidden]{display:none!important}
+@media(max-width:700px){main{padding:10px 10px 32px}header{padding:10px;gap:5px}button,select{font-size:14px;padding:9px 11px}header button{padding:8px}#cards{grid-template-columns:1fr 1fr;gap:14px 9px}.card{padding:5px 5px 10px;border-radius:17px}.card strong{font-size:15px}.card small{font-size:11px}.card i{display:none}.card canvas{border-radius:13px}#choices button{padding:4px;min-width:42px}#choices span{font-size:25px}#choices{gap:5px}#pace{font-size:12px;top:5px;left:5px;padding:3px 9px}#game.mirror #pace,#game.mirror #power,#game.mirror #console>div:first-child:has(#msg:empty){display:none}
+#game h2{margin:0}#scene{border-radius:17px}.row{gap:5px}#extras{gap:5px}#msg{font-size:15px}}
 
 @media(min-width:701px) and (max-height:940px){main:has(#game:not([hidden])){padding:5px 20px 12px}#game .row{margin:5px 0}#stage{width:min(100%,max(480px,calc((100svh - 478px)*2.41)));margin:auto}#word{margin:0;font-size:33px}#extras,#choices{margin-top:9px}#choices button{padding:2px 9px}#talk{padding:10px 38px}#msg{margin-bottom:5px}}
 #pet{background:#fff0c6;text-align:center;border-radius:18px;padding:12px}#petIcon{line-height:1.4}#pet input{max-width:135px}.tile{overflow-wrap:anywhere}#off{color:#ad3c24}
@@ -60,6 +62,7 @@ body:has(#game:not([hidden])) #credit{display:none}
 main:has(#game:not([hidden])){max-width:none;padding:0 .65vw 6px}
 #game{max-width:none}
 #game>.row{margin:3px 0;gap:3px}
+#game.mirror #pace,#game.mirror #power,#game.mirror #console>div:first-child:has(#msg:empty){display:none}
 #game h2{margin:0;font-size:clamp(16px,2.3vw,23px)}
 #game button:not(#talk){padding:6px 13px;font-size:15px}
 #game #stage{margin:auto;width:min(100%,max(340px,calc((100dvh - 274px)*2.41176)))}
@@ -252,7 +255,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
  <g class="microphone"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></g>
  <rect class="stopIcon" x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>
 </svg><span></span></button><button id="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><ruby>先生用<rt>せんせいよう</rt></ruby></button><div id="proxyPad" hidden role="group" aria-label="先生の代理判定"></div></div></header><div id="alert" role="alert"></div>
-<main><div id="home"><button id="receptionEntry"><strong>うけつけくん</strong><span>教室の入口で あいさつ・お願い ›</span></button><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">ぜんぶ</button><button>ことば</button><button>こえで うごかす</button><button>新作 7本</button></div></div><div id="cards"></div></div>
+<main><div id="home"><button id="receptionEntry"><strong>うけつけくん</strong><span>教室の入口で あいさつ・お願い ›</span></button><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">こえで うごかす</button><button hidden>ことば</button></div></div><div id="cards"></div></div>
 <div id="game" hidden><div class="row"><button id="back">‹ もどる</button><h2 id="title"></h2><button id="skipStory" hidden>おはなしを とばす ⏭</button><button id="clawChange" hidden>だいを かえる</button><button id="garageOpen">ガレージ</button><button id="mode"></button></div>
 <div id="stage"><canvas id="scene" width="1640" height="680"></canvas><div id="pace"></div><div id="clawLobby" hidden role="group" aria-label="クレーンの台を選ぶ"></div></div><div id="choices"></div>
 <div id="console"><div><div id="word"></div><div id="msg" role="status"></div></div>
@@ -281,7 +284,8 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <dialog id="micPanel" aria-labelledby="micTitle">
 <div class="row"><h2 id="micTitle">マイク設定</h2><button id="micClose" class="major" autofocus>とじる</button></div>
 <section id="fitGuide">
-<div class="row"><button class="major" id="fitStart" disabled>かんたん自動調整</button><small id="fitFlow">周囲の音 → 小声 → 遠くの大声</small></div>
+<div class="row"><button class="major" id="fitStart" disabled>かんたん自動調整</button><small id="fitFlow">周囲の音 → 小声</small></div>
+<label><input type="checkbox" id="fitFar"> 遠くの声も測る（任意）</label>
 <p id="fitResult" role="status"></p><button id="fitUndo" hidden>調整前に戻す</button></section>
 <section id="fitSteps" hidden>
 <h3 id="fitTitle"></h3><p id="fitHelp"></p>
@@ -318,10 +322,14 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 </div></div>
 <div id="teacherActions" class="group"><button id="pass">先生が進める</button><button id="teacherHelp">あそびかた</button><button id="teacherDemo">おためし</button></div>
 <div id="generalPane" role="tabpanel" aria-labelledby="generalTab">
-<section><h3>先生の代理判定</h3>
+<section><h3>ゲームの一覧</h3>
+<label><input type="checkbox" id="showWords" aria-describedby="wordNote">「言葉」のミニゲームを一覧に表示する</label>
+<p id="wordNote">言葉の判定は自動ではできません。先生が手動で判定する必要があります。</p>
+<p>ヘッダーの ○ で正解、× でもう一度。マイクは使いません。</p></section>
+<section><h3>先生の代理判定（こえで うごかす）</h3>
 <label><input type="checkbox" id="proxy">ヘッダーの端に代理判定ボタンを表示して手動にする</label>
-<p>児童ごとに全ゲーム共通です。手動中はゲームのマイク判定を止めます。「手動」「自動」で一時的に切り替えられます。別のゲームを開くと手動に戻ります。</p>
-<p>ことばは ○ と ×、母音の課題は a i u e o、クレーンは a i o です。声を使うゲームでは「声」や「小・中・大」を発声の長さに合わせて押します。リズムや静止の課題は「はじめる」から開始してください。</p></section>
+<p>児童ごとに設定できます。手動中はゲームのマイク判定を止めます。「手動」「自動」で一時的に切り替えられます。別のゲームを開くと手動に戻ります。</p>
+<p>クレーンは a i o です。声を使うゲームでは「声」や「小・中・大」を発声の長さに合わせて押します。リズムや静止の課題は「はじめる」から開始してください。</p></section>
 <section id="learningLog"><h3>学習の記録</h3><p id="last"></p>
 <div id="reviewAttempt" hidden>
  <h3>成功と失敗を比べる</h3>
@@ -366,7 +374,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r69</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r81</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -391,6 +399,12 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>本人の声を実際の距離で1音ずつ録音し、再生してから「見本に追加」を押します。「お」は「おー」で登録してください。3音の見本がそろうと個別の照合を始めます。近すぎる音は保留にします。</p>
 <button id="clawTest">マイクで聞き分けを試す</button><p id="clawRead" role="status">試し判定では操作も録音の保存もしません。</p>
 <p id="clawHistory"></p><p id="clawLog"></p><p>代理判定は「全体設定」から。a が「あ」、i が「い」、o が「ゴー」です。</p></section>
+<section id="mirrorSettings" hidden><h3>こえの みずかがみ</h3>
+<label class="row">空のうつりこみ<select id="mirrorSky"><option value="0">自動で変化（約3分で一周）</option><option value="1">昼の青空</option><option value="2">夕焼け</option><option value="3">月と星・夜光虫</option><option value="4">明け方</option></select></label>
+<label class="row">虫の声<select id="mirrorAmbient"><option value="0">なし</option><option value="30">小さめ</option><option value="55">標準</option><option value="90">大きめ</option></select></label>
+<label class="row">小雨<select id="mirrorRain"><option value="0">降らない</option><option value="1">ときどき</option><option value="2">ずっと</option></select></label>
+<p>夜には虫の声がときどき聞こえます。小雨は映像のみです。</p>
+<p>得点や時間制限はありません。「おためし」では声を使わず波紋と音を体験できます。</p></section>
 <section id="courseSettings"><div class="row">1回の問題数<select id="rounds" aria-label="1回の問題数"><option>1</option><option>3</option><option>5</option><option>6</option><option>10</option></select></div>
 <div class="row">コースの長さ<select id="course" aria-label="コースの長さ"><option value="3">短め・3ステージ</option><option value="5">標準・5ステージ</option><option value="8">長め・8ステージ</option></select></div>
 <div class="row">声を伸ばす目安<select id="hold"><option value="0.4">0.4秒</option><option value="0.8">0.8秒</option><option value="1.5">1.5秒</option></select></div>
@@ -897,6 +911,11 @@ const $=id=>document.getElementById(id),games=[
 games.push(['こえの ひこうせん','ちいさな こえと ふつうの こえ'],['りんごを いくつ？','かぞえて そのかずだけ あっ！'],['ビート・キッチン','リズムを まねて こたえよう'],['えいがかんではおしずかに','しずかに えいがを みよう'],['ほしぞら サーフィン','ほしに あわせて ジャンプ！'])
 games.push(['あいのクレーンゲーム','あ・い・ゴー！ で ゲット'])
 games.push(['しーーっ！！','いぬを おこさず ボールを とろう'])
+games.push(['こえの みずかがみ','こえで ひかる わっかを つくろう'])
+// Retain game IDs for existing saved settings and records.
+const removedGames=new Set([5,8,10,13,15,17,19,20,24,25,26,29])
+const wordGame=()=>g>=0&&g<15
+const gameAvailable=i=>!removedGames.has(i)&&(i>=15||cfg.showWords)
 const sets={
 果物:'🍎りんご 🍊みかん 🍑もも 🍓いちご 🍌ばなな 🍇ぶどう 🍍ぱいん 🥝きうい',
 海の生き物:'🐟あじ 🐠たい 🐡ふぐ 🐙たこ 🦑いか 🦐えび 🐢かめ 🐬いるか 🦈さめ 🐋くじら 🐳じんべえざめ 🐠きんのさかな 🐲ぬし 🐟あゆ 🐟ます 🐟こい 🐸かえる 🦀かに 🦞ざりがに 🦑だいおういか',
@@ -925,7 +944,7 @@ function pattern(w){let s='';for(let ch of w){if('ゃゅょ'.includes(ch))s=s.sl
 let pet,stageNo=0;let cfg,player='A',g=-1,turn=0,word='',picked='',deck=[],phase='ready',misses=0,mic=null,audioCtx=null,cancel=null,busy=false,choice='',pending=null,clip=null,prev='',collection=[],progress=0,move=0,beats=[],startTime=0,detail='',mode=0,part=0,area=0,sceneTimer,exampleSource,stored={},images={},filter=0
 const key=()=>'koe.club.1.'+player,rand=a=>a[Math.floor(Math.random()*a.length)],icon=w=>icons[w]||'⭐',paint=w=>hues[packs.色.indexOf(w)]||hues[turn%8],level=()=>cfg.overrides[word]||cfg.level
 function load(){
- cfg={inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
+ cfg={mirrorSky:0,mirrorAmbient:55,mirrorRain:1,inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,showWords:false,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
  try{Object.assign(cfg,stored[player]||JSON.parse(localStorage.getItem(key())))}catch{}
  // Preserve the selected preset from versions through r67.
  if(!cfg.hushDurationV2){
@@ -4253,9 +4272,435 @@ function splashScene(c,h,t,p,thumb,rect,dot,line){
   }
  }
 }
+// Water mirror. Coordinates on the wave grid represent a horizontal lake.
+function mirrorInit(r){
+ $('pace').textContent=''
+ $('word').textContent=''
+ $('msg').textContent='こえで みずを ゆらそう'
+ $('hear').hidden=true
+ r.nextDrop=0;r.duration=0
+}
+// All sources, including the outdoor sounds, share the echo reference.
+function lakeAudio(r){
+ if(!r.waterBus){
+  const ctx=audio()
+  r.waterBus=ctx.createGain()
+  r.waterBus.connect(gameOutput(ctx))
+ }
+ return r.waterBus
+}
+function lakeSoundscape(bus){
+ const ctx=bus.context,mix=ctx.createGain(),sources=new Set()
+ mix.connect(bus)
+ function chirp(offset,pitch,position){
+  const start=ctx.currentTime+offset,len=.044
+  const src=ctx.createOscillator(),env=ctx.createGain(),pan=ctx.createStereoPanner?.()
+  src.connect(env)
+  src.frequency.setValueAtTime(3750*pitch,start)
+  src.frequency.exponentialRampToValueAtTime(3990*pitch,start+len*.83)
+  const vol=env.gain
+  vol.setValueAtTime(0,start)
+  vol.linearRampToValueAtTime(.006,start+.012)
+  vol.exponentialRampToValueAtTime(.000001,start+len)
+  env.connect(pan||mix)
+  if(pan){pan.pan.value=position;pan.connect(mix)}
+  sources.add(src)
+  src.onended=()=>{sources.delete(src);src.disconnect();env.disconnect();pan?.disconnect()}
+  src.start(start)
+  src.stop(start+len)
+ }
+ function play(x){
+  const pitch=.87+Math.random()*.26
+  for(let j=0;j<3;j++)for(let i=0;i<5;i++)chirp(j*.72+i*.047,pitch,x)
+ }
+ let target=-1
+ return {play,level(value){
+  if(value===target)return
+  target=value;mix.gain.setTargetAtTime(value,ctx.currentTime,.17)
+ },stop(){
+  mix.gain.setTargetAtTime(0,ctx.currentTime,.018)
+  for(const src of sources)src.stop(ctx.currentTime+.12)
+  setTimeout(()=>mix.disconnect(),160)
+ }}
+}
+function mirrorWeather(r,input,dt){
+ const time=r.time
+ if(!r.weather){
+  r.weather={start:22+Math.random()*20,duration:12+Math.random()*6,drop:0,cricket:5}
+ }
+ const weather=r.weather
+ if(time>weather.start+weather.duration){
+  weather.start=time+52+Math.random()*48
+  weather.duration=12+Math.random()*6
+ }
+ const age=time-weather.start
+ const rain=cfg.mirrorRain===2?1:cfg.mirrorRain===1?clamp(Math.min(age,weather.duration-age)/3):0
+ r.rain=rain
+ const level=cfg.volume*cfg.mirrorAmbient/5100
+ if(level&&!r.soundscape)r.soundscape=lakeSoundscape(lakeAudio(r))
+ const air=r.soundscape
+ air?.level(level*((input.on||input.solid) ? .38 : 1))
+ if(rain&&time>=weather.drop){
+  const x=Math.random()
+  r.lake?.shower(x,Math.random())
+  weather.drop=time+(.035+Math.random()*.108)/(rain*(cfg.motion?1:.45)+.03)
+ }
+ if(air&&r.lake?.night>.38&&time>=weather.cricket){
+  air.play(Math.random()*1.5-.75)
+  weather.cricket=time+10+Math.random()*11
+ }
+}
+function mirrorStep(r,input,dt){
+ if(r.demo){
+  const a=r.time%4.8
+  input={solid:a<.23||a>1.2&&a<1.55||a>2.5&&a<3.85,level:22+a*5}
+ }
+ mirrorWeather(r,input,dt)
+ if(!input.solid){
+  if(!input.on)r.source=null
+  return false
+ }
+ if(!r.source){
+  r.source={x:.14+Math.random()*.72,y:.18+Math.random()*.68}
+  r.duration=r.nextDrop=0
+ }
+ r.duration+=dt
+ const power=clamp((input.level-cfg.guard+3)/34)
+ if(r.time>=r.nextDrop){
+  r.lake?.drop(r.source.x,r.source.y,power,Math.min(1,r.duration/1.6))
+  r.nextDrop=r.time+.47-power*.19
+ }
+ return false
+}
+function silenceMirror(r){
+ r?.soundscape?.stop()
+ if(r){r.soundscape=null;r.rain=0}
+
+ if(!r?.waterBus)return
+ const bus=r.waterBus
+ bus.gain.setTargetAtTime(0,bus.context.currentTime,.015)
+ setTimeout(()=>bus.disconnect(),120)
+ r.waterBus=null
+}
+function lakeCanvas(w,h){
+ const c=document.createElement('canvas')
+ c.width=w;c.height=h
+ return c.getContext('2d',{willReadFrequently:true})
+}
+function lakeRandom(seed){
+ return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+}
+function lakeNoise(seed){
+ const rnd=lakeRandom(seed),a=Float32Array.from({length:65536},rnd)
+ return (x,y)=>{
+  const i=Math.floor(x),j=Math.floor(y),k=i+(j<<8)
+  x-=i;y-=j;x*=x*(3-2*x);y*=y*(3-2*y)
+  return (a[k&65535]*(1-x)+a[(k+1)&65535]*x)*(1-y)+(a[(k+256)&65535]*(1-x)+a[(k+257)&65535]*x)*y
+ }
+}
+// Off-screen reflection map only. Leave room around the view for steep wave normals.
+function lakeSky(w,h,phase){
+ const c=lakeCanvas(w,h),rnd=lakeRandom(320),noise=lakeNoise(710)
+ const night=phase===2,sunset=phase===1
+ const [deep,mid,lit,cloud,shadow]=[
+  ['#0057ac','#008deb','#6cdaff',[255,255,255],'#035676'],
+  ['#142e52','#654e70','#ffac63',[255,190,152],'#171d36'],
+  ['#030e23','#0b2748','#457da0',[85,135,181],'#020d1c'],
+  ['#293555','#736e98','#ffa59d',[251,206,191],'#19263e']
+ ][phase]
+ const grad=c.createLinearGradient(phase===3?w:0,h,phase===3?0:w*.84,0)
+ grad.addColorStop(0,deep);grad.addColorStop(.59,mid);grad.addColorStop(1,lit)
+ c.fillStyle=grad;c.fillRect(0,0,w,h)
+ const im=c.getImageData(0,0,w,h),d=im.data
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const v=j/h,u=i/h
+  let n=0
+  for(let f=1,s=.53;f<=32;f*=2,s*=.53)n+=s*noise(u*3*f+phase*10,v*6*f+u*f+53)
+  const alpha=phase===0?clamp((n-.52)*5.1)*.81:clamp((n-.395)*3.6)*(night?.34:.59)
+  const k=4*(j*w+i)
+  for(let m=0;m<3;m++)d[k+m]+=(cloud[m]-d[k+m])*alpha
+ }
+ c.putImageData(im,0,0)
+ function glow(x,y,size,color){
+  const g=c.createRadialGradient(x,y,0,x,y,size)
+  g.addColorStop(0,color);g.addColorStop(1,'transparent')
+  c.fillStyle=g;c.fillRect(x-size,y-size,size*2,size*2)
+ }
+ c.globalCompositeOperation='lighter'
+ if(night){
+  const stars=lakeRandom(331)
+  for(let i=0;i<w*.48;i++){
+   const u=stars()*w,v=stars()*h,b=stars()**6
+   c.fillStyle='rgba(210,231,255,'+(.45+.55*b)+')'
+   c.beginPath();c.arc(u,v,.75+b*1.25,0,2*pi);c.fill()
+   if(b>.65)glow(u,v,7,'#8ccaff98')
+  }
+ }
+ c.globalCompositeOperation='source-over'
+ // Overhanging twigs and leaves exist only in the reflection.
+ c.strokeStyle=c.fillStyle=shadow;c.lineCap='round'
+ function twig(x,y,a,len,n){
+  const u=x+len*Math.cos(a),v=y+len*Math.sin(a)
+  c.globalAlpha=.74;c.lineWidth=Math.max(1,len*n*.014)
+  c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((x+u)/2,(y+v)/2+len*.09,u,v);c.stroke()
+  if(n>0){
+   twig(u,v,a-.18-rnd()*.5,len*(.61+rnd()*.19),n-1)
+   twig(u,v,a+.13+rnd()*.58,len*(.65+rnd()*.14),n-1)
+  }
+  if(n<3)for(let i=0;i<18;i++){
+   const b=rnd()*pi*2,r=rnd()*h*.052,l=h*(.006+rnd()*.015)
+   c.globalAlpha=.24+rnd()*.48;c.beginPath()
+   c.ellipse(u+Math.cos(b)*r,v+Math.sin(b)*r,l,l*.4,b+.4,0,2*pi);c.fill()
+  }
+ }
+ twig(.04*w,.04*h,.48,h*.15,5)
+ twig(.96*w,.96*h,-2.36,h*.145,5)
+ twig(.1*w,h,-1.32,h*.12,4)
+ return c.canvas
+}
+// Near-vertical view of a small patch of water. Project the reflected sky
+// direction onto the camera plane. Only the high part of either path enters it.
+function reflectionPath(w,h){
+ const span=1.8*Math.min(w,h)/w
+ return (seconds,mode)=>{
+  const t=mode?[0,150,0,60,120][mode]:seconds%180
+  const moon=t<120, offset=moon?(t-60)/60:(t-150)/30
+  // Travel at constant projected speed. The virtual source continues beyond
+  // the padded reflection texture before the other body begins its transit.
+  const x=.5+offset*(moon?2/3:1.25)
+  const east=(x-.5)*span
+  const north=(moon?-.19:.14)*Math.sqrt(1+east*east)+(moon?.13:-.09)*east
+  const y=.5+north*w/(span*h)
+  const altitude=clamp((1-Math.abs(offset))/(moon?.19:.38))
+  return {x,y,moon,strength:altitude*altitude*(3-2*altitude)}
+ }
+}
+// The leading edge travels sqrt(.414) grid cells per simulation tick.
+// Track separate fronts so opposite slopes still spark when they cancel.
+function planktonField(c,nx,ny){
+ const {width:w,height:h}=c.canvas,rnd=lakeRandom(713),fronts=[]
+ const sprite=lakeCanvas(48,48),halo=sprite.createRadialGradient(24,24,0,24,24,24)
+ for(const [p,color] of [[0,'#ffffff'],[.12,'#dbffff'],[.21,'#68eeffdd'],[.4,'#0ab8ff64'],[1,'#0077ff00']])halo.addColorStop(p,color)
+ sprite.fillStyle=halo;sprite.fillRect(0,0,48,48)
+ const particles=Array.from({length:Math.round(w*h/78)},()=>{
+  const x=rnd()*nx,y=rnd()*ny
+  return {x,y,px:x*w/nx,py:y*h/ny,size:3+10*rnd()**3,glow:0,phase:rnd()*2*pi}
+ })
+ function excite(cx,cy,s,amp){
+  fronts.push({cx,cy,r:0,width:2+s,power:Math.min(1.3,.38+amp*.38)})
+  if(fronts.length>24)fronts.shift()
+ }
+ function advance(){
+  for(const f of fronts)f.r+=Math.sqrt(.414)
+  if(fronts.length&&fronts[0].r>159)fronts.shift()
+ }
+ function illuminate(night,clock,dt){
+  if(!night||!fronts.length)return
+  c.save();c.globalCompositeOperation='lighter'
+  const intensity=night*(cfg.motion?1:.55),decay=Math.exp(-dt*6.5)
+  for(const f of fronts){
+   f.strength=f.power*(1-f.r/159)**2
+   f.lo=Math.max(0,f.r-2*f.width)**2
+   f.hi=(f.r+2*f.width)**2
+  }
+  for(const p of particles){
+   let energy=0,collision=0
+   for(const f of fronts){
+    const x=p.x-f.cx,y=p.y-f.cy,d=x*x+y*y
+    if(d>f.hi||d<f.lo)continue
+    const q=(Math.sqrt(d)-f.r)/f.width,light=f.strength/(1+q*q*2.8)
+    collision+=energy*light;energy+=light
+   }
+   p.glow=Math.max(p.glow*decay,energy+collision*6)
+   if(p.glow<.05)continue
+   const pulse=.8+.2*Math.sin(p.phase+clock*5)
+   const power=p.glow*pulse
+   const size=p.size*(.76+Math.min(2.3,power)*.77)
+   c.globalAlpha=intensity*Math.min(1,power*1.5)
+   c.drawImage(sprite.canvas,p.px-size/2,p.py-size/2,size,size)
+  }
+  c.restore()
+ }
+ return {excite,advance,illuminate}
+}
+function lakeSurface(w,h){
+ const c=lakeCanvas(w,h),pad=Math.ceil(h*.22),mw=w+2*pad,mh=h+2*pad
+ const skies=[],mix=lakeCanvas(mw,mh),image=c.createImageData(w,h),pixels=image.data
+ const nx=Math.ceil(w/3),ny=Math.ceil(h/2.85),stride=nx+2
+ let field=new Float32Array((ny+2)*stride),past=field.slice()
+ const plankton=planktonField(c,nx,ny),lightAt=reflectionPath(w,h)
+ const sx=field.slice(),sy=field.slice()
+ const noise=lakeNoise(889),breeze=new Float32Array(65536)
+ for(let i=0;i<breeze.length;i++){
+  const x=i%256,y=i>>8
+  breeze[i]=(noise(x*.067,y*.62)-.5)*.68+(noise(x*.24,y*1.4)-.5)*.32
+ }
+ // Blend the last 32 samples into the first 32 before wrapping.
+ for(let y=0;y<256;y++)for(let x=0;x<32;x++){
+  const t=x/32,f=t*t*(3-2*t),i=256*y+x
+  breeze[i]=breeze[i+224]*(1-f)+breeze[i]*f
+ }
+ for(let y=0;y<32;y++)for(let x=0;x<224;x++){
+  const t=y/32,f=t*t*(3-2*t),i=256*y+x
+  breeze[i]=breeze[i+224*256]*(1-f)+breeze[i]*f
+ }
+ function drop(x,y,power,held){
+  const cx=x*nx,cy=y*ny,s=1.1+power*1.7+held*.7
+  const amp=(.58+power*1.6+held*.5)*(cfg.motion?1:.48)
+  plankton?.excite(cx,cy,s,amp)
+  for(let j=Math.max(1,Math.floor(cy-4*s));j<=Math.min(ny,cy+4*s);j++)
+   for(let i=Math.max(1,Math.floor(cx-4*s));i<=Math.min(nx,cx+4*s);i++){
+    const q=((i-cx)**2+(j-cy)**2)/(2*s*s)
+    field[j*stride+i]-=amp*(1-q)*Math.exp(-q)
+   }
+ }
+ // Rain uses short-lived, small surface normals. It never excites plankton.
+ const drizzle=[]
+ function shower(x,y){
+  if(drizzle.length<32)drizzle.push({x:x*nx,y:y*ny,t:0,scale:.64+Math.random()*.62})
+ }
+ function rainNormals(dt){
+  for(let i=drizzle.length-1;i>=0;i--){
+   const d=drizzle[i],t=d.t+=dt
+   if(t>.94){drizzle.splice(i,1);continue}
+   const radius=t*14*d.scale,edge=radius+3
+   const depth=.089*(1-t)**2*d.scale
+   for(let y=Math.max(1,Math.floor(d.y-edge));y<=Math.min(ny,d.y+edge);y++){
+    for(let x=Math.max(1,Math.floor(d.x-edge));x<=Math.min(nx,d.x+edge);x++){
+     const dx=x-d.x,dy=y-d.y,r=Math.sqrt(dx*dx+dy*dy),q=r-radius
+     if(q>3||q< -5)continue
+     const slope=depth*(q*Math.exp(-q*q*.65)+.36*(q+3)*Math.exp(-.75*(q+3)**2))/(r+.15)
+     const k=y*stride+x
+     sx[k]+=slope*dx;sy[k]+=slope*dy
+    }
+   }
+  }
+ }
+ // A narrow specular rim at the impact point, followed by a fainter crest.
+ function rainHighlights(){
+  if(!drizzle.length)return
+  c.save()
+  for(const d of drizzle){
+   const x=d.x*w/nx,y=d.y*h/ny,r=d.t*14*d.scale*w/nx
+   const opacity=(1-d.t)**1.6
+   c.globalAlpha=opacity
+   c.lineWidth=1
+   for(let i=0;i<2;i++){
+    const radius=r-i*5
+    if(radius<1)continue
+    c.strokeStyle=i?'#03203656':'#032036a0'
+    c.beginPath();c.ellipse(x,y+1,radius,radius*.95,0,0,2*pi);c.stroke()
+    c.strokeStyle=i?'#c9f4ff62':'#e0f9ffbc'
+    c.beginPath();c.ellipse(x,y,radius,radius*.95,0,.18,2.86)
+    c.moveTo(x-radius,y);c.ellipse(x,y,radius,radius*.95,0,pi,5.89);c.stroke()
+   }
+   if(d.t<.14){
+    c.fillStyle='#f4ffffbc';c.beginPath();c.arc(x,y,1.5,0,pi*2);c.fill()
+   }
+  }
+  c.restore()
+ }
+ // Damped finite differences. Crossing waves share the same height field.
+ function advance(){
+  for(let j=1;j<=ny;j++)for(let i=j*stride+1;i<=j*stride+nx;i++){
+   const z=field[i],lap=field[i-1]+field[i+1]+field[i-stride]+field[i+stride]-4*z
+   past[i]=z+.982*(z-past[i])+.414*lap
+  }
+  plankton?.advance()
+  const old=past;past=field;field=old
+ }
+ let night=0,last=-1,clock=0,sky,previous='',acc=0
+ function draw(now,mode,rain=0){
+  if(now-last<1/32&&last>=0&&mode===previous)return
+  const dt=last<0?0:Math.min(.1,now-last)
+  last=now;previous=mode;clock+=dt
+  acc+=dt*60
+  while(acc>=1){advance();acc--}
+  // Extend full night by a minute without changing the daytime clock.
+  const t=clock%180,skyTime=t-Math.min(60,Math.max(0,t-30))
+  const phase=mode?mode-1:(1+skyTime/30)%4,k=Math.floor(phase),blend=phase-k
+  const skyAt=i=>skies[i]??=lakeSky(mw,mh,i)
+  const b=Math.round(blend*60)/60,tag=k+':'+b
+  if(tag!==sky?.tag){
+   mix.globalAlpha=1;mix.drawImage(skyAt(k),0,0)
+   if(b){mix.globalAlpha=b*b*(3-2*b);mix.drawImage(skyAt((k+1)%4),0,0)}
+   sky=mix.getImageData(0,0,mw,mh);sky.tag=tag
+  }
+  // Interpolate central differences so each ring has smooth normals.
+  for(let i=stride;i<field.length-stride;i++){
+   sx[i]=(field[i+1]-field[i-1])*.5
+   sy[i]=(field[i+stride]-field[i-stride])*.5
+  }
+  rainNormals(dt)
+  const a=sky.data,time=clock*(cfg.motion?1:.22),wind=time*8
+  night=k===2?1-b:k===1?b:0
+  const lightSource=lightAt(clock,mode)
+  const lx=pad+w*lightSource.x,ly=pad+h*lightSource.y,moon=lightSource.moon
+  const intensity=lightSource.strength*(1-rain*.78)
+  const warm=k===1?1-b:k===0?b:0
+  const fade=b*b*(3-2*b),day=k===0?1-fade:k===3?fade:0
+  for(let j=0;j<h;j++){
+   const v=j/h,row=v*ny,base=(row|0)*stride,fy=row%1
+   const current=(j*.56+wind*.62)%224,offset=Math.floor(current)*256,frac=current%1
+   const next=offset===223*256?0:offset+256
+   const drift=Math.floor((j*.21+224-(wind*.45)%224)%224)*256
+   const windX=wind%224
+   const tint=(.09+v*.13)*(1-day*.84)
+   const shelf=clamp(v*1.34-.18)
+   for(let i=0;i<w;i++){
+    const col=i*nx/w,idx=base+(col|0),fx=col%1
+    const low=idx+stride
+    const dx=((1-fx)*sx[idx]+fx*sx[idx+1])*(1-fy)+((1-fx)*sx[low]+fx*sx[low+1])*fy
+    const dy=((1-fx)*sy[idx]+fx*sy[idx+1])*(1-fy)+((1-fx)*sy[low]+fx*sy[low+1])*fy
+    const s=((i*.38+windX)%224)|0,q=((i*.16+224-windX)%224)|0
+    const n=breeze[offset+s]*(1-frac)+breeze[next+s]*frac+breeze[drift+q]*.79
+    const cross=breeze[offset+(s+90)%224]*.56+breeze[drift+(q+117)%224]*.65
+    const refraction=h*1.76/(1+Math.abs(dy)*8+Math.abs(dx)*8)
+    const u=Math.min(mw-1,Math.max(0,pad+i+refraction*dx+h*.046*cross))
+    const y=Math.min(mh-1,Math.max(0,pad+j+refraction*dy+h*.064*n))
+    const src=4*((y|0)*mw+(u|0)),dest=4*(j*w+i)
+    const rx=(u-lx)/h,ry=(y-ly)/h
+    const dist=rx*rx+ry*ry
+    const beam=Math.max(0,1-24*(rx+cross*.108)**2-11*(ry+n*.18)**2)
+    const glint=beam*beam*Math.max(0,Math.abs(n+dy*1.9)*3.2-.73)*315
+    const disc=moon?clamp((.0025-dist)*4800)*146:clamp((.0016-dist)*4000)*98
+    const radiance=intensity*(glint+disc+(moon?94:246-day*87)/(1+dist*(moon?78:52+day*82)))
+    const light=(1-tint)*(1-rain*.19)*(1+n*.11+Math.max(-.46,Math.min(.5,dx*1.2+dy*1.85)))
+    const clear=day*(.24+.49*clamp(.05+shelf*.69+i/w*.22+n*.09))
+    pixels[dest]=a[src]*light*(1-clear)+clear*(10+123*shelf)*light+radiance*(moon?.77:1)+tint*5
+    pixels[dest+1]=a[src+1]*light*(1-clear)+clear*(225+27*shelf)*light+radiance*(moon?.94:.88-warm*.18)+tint*(39-night*21)
+    pixels[dest+2]=a[src+2]*light*(1-clear)+clear*(237-33*shelf)*light+radiance*(moon?1:.69-warm*.38)+tint*(64-night*25)
+    pixels[dest+3]=255
+   }
+  }
+  c.putImageData(image,0,0)
+  rainHighlights()
+  plankton?.illuminate(night,clock,dt)
+ }
+ return {draw,drop,shower,advance,get night(){return night},canvas:c.canvas}
+}
+let mirrorCard
+function mirrorArt(c,thumb){
+ const {width:w,height:h}=c.canvas
+ if(thumb){
+  if(!mirrorCard){
+   const m=lakeSurface(600,250)
+   m.drop(.38,.51,1,.4);m.drop(.68,.63,.85,.2)
+   for(let i=0;i<47;i++)m.advance()
+   m.draw(0,3);mirrorCard=m.canvas
+  }
+  c.drawImage(mirrorCard,0,0,w,h);return
+ }
+ const r=gameRun,width=900,height=Math.round(width*h/w)
+ if(!r.lake||r.lake.canvas.height!==height)r.lake=lakeSurface(width,height)
+ r.lake.draw(performance.now()/1000,cfg.mirrorSky,r.rain)
+ c.drawImage(r.lake.canvas,0,0,w,h)
+}
 const clamp=n=>Math.min(1,Math.max(0,n)),pi=Math.PI
 function art(canvas,id,t=0,p=0,thumb=false){
- const c=canvas.getContext('2d');c.restore();c.save();const w=thumb?packs[games[id][2]]?.[0]||'あ':picked,main=images[w]||icon(w),color=thumb?'#f65549':paint(w),n=thumb?2:stageNo,total=thumb?5:courseLength(id),q=thumb?.62:progress,items=thumb?[]:collection
+ const c=canvas.getContext('2d');c.restore();c.save()
+ if(id===32){c.resetTransform();return mirrorArt(c,thumb)}
+ const w=thumb?packs[games[id][2]]?.[0]||'あ':picked,main=images[w]||icon(w),color=thumb?'#f65549':paint(w),n=thumb?2:stageNo,total=thumb?5:courseLength(id),q=thumb?.62:progress,items=thumb?[]:collection
  c.setTransform(canvas.width/820,0,0,canvas.height/340,0,0)
  const rect=(x,y,b,h,r,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,b,h,r);c.fill()},dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,Math.max(.01,r),0,pi*2);c.fill()},line=(x,y,u,v,d,col)=>{c.strokeStyle=col;c.lineCap='round';c.lineWidth=d;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()},e=(s,x,y,z=100,a=0)=>{if(z<=1)return;c.save();c.translate(x,y);c.rotate(a);if(typeof s==='object'){if(s.naturalWidth)c.drawImage(s,-z/2,-z/2,z,z)}else{c.font='bold '+z+'px "Apple Color Emoji","Segoe UI Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#24394e';c.fillText(s,0,z*.04)}c.restore()},rain=(x,y,r)=>{for(let j=0;j<12;j++){let a=j*pi/6;dot(x+Math.sin(a)*r,y+Math.cos(a)*r,7,hues[j%4])}}
  if(id>=15){
@@ -4352,24 +4797,31 @@ function home(){
  closeReception()
  hushSpell();stopRail();stopCurry();hushFish();silenceJuice()
  clearTimeout(timer);cancelAnimationFrame(sceneTimer);stopExample();g=-1;phase='ready';$('home').hidden=false;$('game').hidden=true
+ if(!cfg.showWords)filter=0
+ $('filters').children[1].hidden=!cfg.showWords
+ Array.from($('filters').children,(b,i)=>b.classList.toggle('on',filter===i))
  let div=$('cards');div.replaceChildren()
  games.forEach(([title,sub],i)=>{
- if(filter===1&&i>=15||filter===2&&i<15||filter===3&&i<25)return
+ if(!gameAvailable(i))return
+ if((filter===1)!==(i<15))return
  let card=document.createElement('button');card.className='card';card.innerHTML='<canvas width="656" height="272"></canvas><i>'+(cfg.stats[i]?.win?'★':'›')+'</i><strong>'+title+'</strong><small>'+sub+'</small>';if(i===22)rescueRuby(card.querySelector("strong"),title);div.append(card);art(card.firstChild,i,0,0,true);card.onclick=()=>enter(i)
  });window.scrollTo(0,0)
 }
-;[...$('filters').children].forEach((b,i)=>b.onclick=()=>{filter=i;for(let x of $('filters').children)x.classList.toggle('on',x===b);home()})
+;[...$('filters').children].forEach((b,i)=>b.onclick=()=>{filter=i;home()})
 $('brand').onclick=$('back').onclick=home
 function enter(i){
+ if(!gameAvailable(i))return
  stopArcade()
+ if(i<15&&mic)release()
  if(i!==g)proxyAutomatic=false
  cabinet=-1
  $('game').classList.toggle('noMessage',[22,23,30,31].includes(i))
+ $('game').classList.toggle('mirror',i===32)
  $('game').classList.toggle('hush',i===31)
  $('game').classList.toggle('crane',i===30)
  $('game').classList.toggle('arcade',i>=15)
  $('game').classList.toggle('racing',i===16)
- $('game').classList.toggle('garden',i===21||i===22||i===23||i===28||i===30||i===31)
+ $('game').classList.toggle('garden',i===21||i===22||i===23||i===28||i===30||i===31||i===32)
  $('game').classList.toggle('cinema',i===28)
  if(g!==i)clearAttemptComparison()
  spiritRow=[];spiritHits=[];$('scene').style.cursor=i===4?'pointer':''
@@ -4474,7 +4926,7 @@ function prepare(){
  if(g===0&&part&&mode>=2)word=mode===2?'ぎゅうにゅう':'こおり'
  $('pace').textContent='★ '+turn+' / '+courseLength()
  $('word').textContent=cfg.show||g>=15?word:'？'
- $('mode').textContent=inRailWebSpeech()?'Web Speech API ⚙':g<15?'レベル '+level()+' ⚙':'こえ ⚙'
+ $('mode').textContent=wordGame()?'手動 ⚙':'こえ ⚙'
  $('msg').textContent=g===4?(packs.色.includes(picked)?'やじるしの おばけは なにいろ？':'やじるしの えを いおう'):g===6&&mode===3?['ふくろは いりますか？','ほかにも いりますか？','はい、どうぞ！'][turn%3]:g===0&&part?'もうひとつ いれよう':g===0&&mode===1?'ふたつ えらぼう':g===5?(part?'もうすぐ うまれるよ！':'たまごを ゆらそう'):g===19?'おてほんと おなじ はやさで':games[g][1]
  $('choices').replaceChildren()
  if(g<15&&!(g===6&&(part||mode===3))&&!(g===0&&part&&mode>=2)){
@@ -4567,7 +5019,7 @@ function win(kind='voice'){
  else{phase='wait';$('talk').hidden=false;$('talk').textContent='つぎへ →'}
  },lengthOfWin()+200)
 }
-$('demo').onclick=()=>g===31?hushDemo():g===30?craneDemo():g===23?chaseDemo():g===16?raceDemo():g===27?kitchenDemo():win('demo')
+$('demo').onclick=()=>g===32?startProxyRun(true):g===31?hushDemo():g===30?craneDemo():g===23?chaseDemo():g===16?raceDemo():g===27?kitchenDemo():win('demo')
 $('skip').onclick=()=>changePrompt(()=>win('skip'))
 $('pass').onclick=()=>{$('panel').close();win('teacher')}
 $('talk').onclick=()=>{if(retryVoiceTimer){cancelVoiceRetry();$('msg').textContent='中止しました';return}if(busy){cancel?.();return}if(g===31&&phase==='done'){retryHush();return}if(g===23&&phase==='done'&&(gameRun.state==='out'||gameRun.demo)){round();return}if(phase==='done')enter(g);else if(phase==='wait')showNext();else if(phase==='ready'){if(manualMode()){if(voiceGame()&&g!==30)startProxyRun();return}if(inRailWebSpeech())listenRailWebSpeech();else listen('play')}}
@@ -4584,6 +5036,7 @@ $('book').onclick=()=>{
  $('pet').hidden=true;let a=cfg.album,fish=a.filter(x=>x.id===1)
  $('collection').innerHTML=(fish.length?'<h3>すいぞくかん</h3><div id="aquarium"><div>'+fish.map(x=>x.icon).join(' ')+'</div></div>':'')+(a.length?'':'<section>こえで あそぶと ここに あつまるよ。</section>')
  for(let i=0;i<games.length;i++){
+  if(!gameAvailable(i))continue
  let items=a.filter(x=>x.id===i);if(!items.length)continue
  let section=document.createElement('section');section.innerHTML='<h3>'+games[i][0]+'</h3><div class="tiles">'+items.map(x=>'<div class="tile"><span>'+x.icon+'</span>'+x.title+'<br>'+(x.size?'最大 '+x.size+'cm · ':'')+'×'+x.count+'</div>').join('')+'</div>'
  if(i===30)section.querySelectorAll('.tile span').forEach((slot,j)=>{
@@ -5953,6 +6406,7 @@ function stopArcade(){
  if(g===30&&gameRun?.action==='drop'&&!busy)for(const id of ['settings','mode','demo','clawChange'])$(id).disabled=false
  clearProxyHold();proxySequence=''
  $('clawLobby').hidden=$('clawChange').hidden=$('proxyPad').hidden=true
+ if(g===32)silenceMirror(gameRun)
  if(g===23)quietChase(gameRun)
  cancelVoiceRetry()
  $('skipStory').hidden=true
@@ -5962,7 +6416,7 @@ function stopArcade(){
  $('scene').height=680
 }
 function resizeArcade(){
- const cv=$('scene'),h=matchMedia('(orientation:portrait)').matches?1464:g===21||g===22||g===23||g===28||g===30||g===31?922:680
+ const cv=$('scene'),h=matchMedia('(orientation:portrait)').matches?1464:g===21||g===22||g===23||g===28||g===30||g===31||g===32?922:680
  if(cv.height!==h)cv.height=h
 }
 function prepareArcade(){
@@ -5971,6 +6425,7 @@ function prepareArcade(){
   part:0,rest:0,beat:-1,marks:[],roundTime:0,stress:0,talkTime:0,played:0,exit:0,
   target:g===26?2+Math.floor(Math.random()*(2+rank)):count,
   speed:.83-.09*rank,volume:0,band:turn%2,star:0,jump:0}
+ if(g===32){mirrorInit(gameRun);return}
  if(g===31){hushInit(gameRun);return}
  if(g===30){craneInit(gameRun);return}
  if(g===23){initChase(gameRun);return}
@@ -6028,6 +6483,7 @@ function arcadeStep(r,input,dt){
  let cue=arcadeInstruction(),msg='',complete=false
  const hit=()=>{r.hits++;r.flash=.28;r.held=0;r.rest=1;bell(392+r.hits*65,0,.08)}
  if(r.gap>.19)r.rest=0
+ if(g===32)return mirrorStep(r,input,dt)
  if(g===31)return hushStep(r,input,dt)
  if(g===30)return craneStep(r,input,dt)
  if(g===23)return chaseStep(r,input,dt)
@@ -6628,6 +7084,7 @@ function needsGameMic(id,r){
 }
 function voiceGame(){return g>=15&&g!==20&&g!==24}
 async function listen(type,retryHushRun=false){
+ if(type==='play'&&manualMode())return
  if(busy){cancel?.();return}
  const testing=type==='clawTest',probe=testing?{streak:0,off:0,gap:1,voice:false,volume:0,gate:newClawGate(),held:10}:null
  let play=type==='play'||testing,sample=type==='ref',active=play&&!testing&&voiceGame(),target=pattern(word),lv=g===20||g===24?3:level()
@@ -6640,7 +7097,7 @@ async function listen(type,retryHushRun=false){
   if(g===30){
    if(cabinet<0||gameRun?.action!=='aim'||manualMode())return
    Object.assign(gameRun,{gate:newClawGate(),trace:null,streak:0,strong:0,off:0,voice:false,gap:1,previousKey:'',lockVoice:false})
-  }else if(!(g===31&&retryHushRun))prepareArcade()
+  }else if(g!==32&&!(g===31&&retryHushRun))prepareArcade()
   autoVoice=false;progress=0
 
  }
@@ -6731,6 +7188,7 @@ async function listen(type,retryHushRun=false){
  }
  $('bar').style.width=(clamp((check.db-check.threshold+8)/42)*100)+'%'
  if(active){
+  if(g===32&&info.textContent)info.textContent=''
   stepGame(input,dt)
   return
  }
@@ -6807,6 +7265,7 @@ async function listen(type,retryHushRun=false){
  persist()
  }catch(e){console.error(e);info.textContent=({NotAllowedError:'このサイトのマイク使用を許可してから、もう一度お試しください。',NotFoundError:'マイクが見つかりません。端末のマイクを確認してください。',NotReadableError:'ほかのアプリのマイク使用を終了してから、もう一度お試しください。'})[e.name]||'マイクを使えません。iPadではSafariで公開ページを開き直してください。'}
  finally{proxyListening=false
+ if(active&&g===32)silenceMirror(gameRun)
  if(active&&g===31)stopKinta(gameRun)
  if(active&&g===16)silenceRace(gameRun)
  if(active&&g===27)kitchenStop(gameRun)
@@ -6844,6 +7303,7 @@ guide[18]='あっ と いって はっぱに とびうつろう。こえを く�
 guide[19]='おてほんを きこう。きみの ばんに なったら ひかる まるに あわせて「た」と いおう。'
 guide[16]='ガレージで くるまと コースを えらぼう。まんなかの 01 が きみだよ。GO！で「あー」。ちょうどいい こえを つづけると ニトロで ダッシュ！ ふみきりや こうじでは こえを とめよう。うすい くるまは まえの じぶんだよ。'
 guide.push('きいろい ところに ひこうせんを あわせよう。ちいさい こえと ふつうの こえを つかうよ。','りんごを かぞえて、おなじ かずだけ「あっ」。おわったら しずかに まとう。','あおは シェフの おてほん。「３・２・１・はい！」の つぎの はくで、オレンジに なったら きみの ばん！ おさらに あわせて「た」と いおう。− は おやすみ。「はやい」は すこし あと、「おそい」は すこし まえに いってみよう。','しずかに えいがを みよう。こえが でると とまるよ。しずかに なると また はじまるよ。こえが つづくと ロビーで ひとやすみ。','ほしが きいろの わっかに はいったら「あっ」と いって ジャンプ！')
+guide[32]='みじかく「あっ」と いうと、みずに わっかが ひろがるよ。「あー」と のばすと わっかが かさなるよ。よるは わっかが ひかるよ。やすむと しずかな みずに もどるよ。おわるときは「やめる」を おしてね。'
 guide[31]='きみは あかい ふくの ポール。おしゃべりが きこえたら もんに つくまえに「しーーっ」と いきを ながく だそう。３かい とおると いぬが おきるよ。ジョンが ボールを とるまで まもろう！'
 guide[30]='だいを えらんで「あー」で よこ、「いー」で たて。はしまで いくと もどるよ。みじかく いうと １マス、のばすと つづけて うごくよ。いったん こえを とめて、きいろい わくで「ゴー！」か「おー！」。とれなかったら はじめの ばしょに もどるよ。'
 $('help').onclick=()=>{ $('howTitle').textContent=games[g][0];if(g===22)rescueRuby($('howTitle'),games[g][0]);$('howText').textContent=guide[g]+(g===30&&cabinet>=0?'　'+['はこを はさもう。','まんなかを ねらおう。よこに ずれると カプセルが ころがるよ。','ひだりの はし、つぎに みぎの はしを おして はこを おとそう。','どの たまでも いいよ。はねて ころがって あかい あなに はいれば あたり！ はずれた たまは あなに のこるよ。','けいひんの うえの わっかを ひっぱって とびらを あけよう。'][cabinet]:'');$('how').showModal() }
@@ -7226,7 +7686,7 @@ function normalizeRailTranscript(text){
   .replace(/[\s。、！？,.!?]/g,'')
 }
 function inRailWebSpeech(){
- return g===3 && ['device','web'].includes(cfg.railSpeech)
+ return false // Word games only accept teacher decisions.
 }
 function rememberRailSpeech(method,attempt){
  if(g!==3) return
@@ -7237,7 +7697,7 @@ function rememberRailSpeech(method,attempt){
 }
 function renderRailSpeechComparison(){
  const section=$('railSpeechSettings')
- section.hidden=gameIndex()!==3
+ section.hidden=true
  if(section.hidden)return
  $('railSpeechMethod').value=cfg.railSpeech
  const menu=$('railSpeechWord')
@@ -8517,7 +8977,7 @@ function driveRail(r,x,y,d){
 }
 // Shared teacher controls. Automatic and teacher inputs are mutually exclusive.
 let proxyAutomatic=false,proxyHold=null,proxyRunner=null,proxySequence='',proxyListening=false
-const manualMode=()=>g>=0&&cfg.proxy&&!proxyAutomatic
+const manualMode=()=>wordGame()||(g>=0&&cfg.proxy&&!proxyAutomatic)
 function countProxy(n=1){
  const row=stat();row.attempt+=n;row.manual=(row.manual||0)+n
 }
@@ -8526,7 +8986,7 @@ function proxyLabels(){
  if(g===30)return ['a','i','o']
  if(g===20||g===24)return [...'aiueo']
  if(g<15)return ['○','×']
- if([16,22,25,28].includes(g))return ['小','中','大']
+ if([16,22,25,28,32].includes(g))return ['小','中','大']
  return ['声']
 }
 function clearProxyHold(){
@@ -8535,7 +8995,7 @@ function clearProxyHold(){
 }
 function proxyConfig(){
  const pad=$('proxyPad')
- if(!cfg||g<0||!cfg.proxy){pad.hidden=true;return}
+ if(!cfg||g<0||(!wordGame()&&!cfg.proxy)){pad.hidden=true;return}
  pad.hidden=false
  const manual=manualMode(),key=g+'-'+manual
  if(pad.dataset.key!==key){
@@ -8553,7 +9013,7 @@ function proxyConfig(){
    proxyConfig()
    if(phase==='ready'&&!busy)proxyPrompt()
   }
-  pad.append(toggle)
+  if(!wordGame())pad.append(toggle)
   if(manual)for(const name of proxyLabels()){
    const b=document.createElement('button')
    b.textContent=name
@@ -8578,7 +9038,7 @@ function proxyConfig(){
 function proxyPrompt(){
  if(g<0||phase!=='ready')return
  if(g===30&&cabinet<0)return
- if(!busy&&(g===30||cfg.proxy)){
+ if(!busy&&(wordGame()||g===30||cfg.proxy)){
   $('talk').hidden=manualMode()&&(!voiceGame()||g===30)
   if(g!==22||gameRun.partName!=='intro')$('talk').textContent='はじめる'
  }
@@ -8627,7 +9087,7 @@ function proxyLevel(name){
  return i<0?30:[12,26,44][i]
 }
 function proxyFrame(now){
- if(!cfg.proxy)return
+ if(!wordGame()&&!cfg.proxy)return
  proxyConfig()
  if(!manualMode()||busy||g!==30||phase!=='ready'||cabinet<0)return
  const r=gameRun
@@ -8657,6 +9117,7 @@ function startProxyRun(demo=false){
  function halt(){
   cancelAnimationFrame(id);clearProxyHold();proxyRunner=null
   $('skipStory').hidden=true
+  if(g===32)silenceMirror(r)
   if(g===31)stopKinta(r)
   if(g===16)silenceRace(r)
   if(g===23)quietChase(r)
@@ -9431,7 +9892,11 @@ function calibrationRoom(ambient){
  return room
 }
 async function chooseMicSettings(samples,active){
- const ambient=samples[0],far=samples.at(-1),voices=samples.slice(1,-1)
+ // The ordinary course records one voice and the crane records three.
+ // A final negative example is optional in both courses.
+ if(![2,3,4,5].includes(samples.length))return null
+ const ambient=samples[0],far=samples.length%2?samples.at(-1):null
+ const voices=far?samples.slice(1,-1):samples.slice(1)
  const crane=voices.length===3,base=calibrationRoom(ambient)
  const weakest=Math.min(...voices.map(v=>v.voice))
  const clampSetting=(v,min,max)=>Math.round(Math.min(max,Math.max(min,v)))
@@ -9443,7 +9908,8 @@ async function chooseMicSettings(samples,active){
  const limit=crane?cfg.clawFloor??-120:-120
  // Recheck with a different block boundary, a quieter learner and louder interference.
  const tests=voices.map((sample,i)=>({sample,positive:true,target:crane?'あいお'[i]:''}))
- tests.push({sample:far,positive:false},{sample:ambient,positive:false})
+ if(far)tests.push({sample:far,positive:false})
+ tests.push({sample:ambient,positive:false})
  for(const {sample,positive,target} of tests.slice()){
   const size=sample.blocks[0].length
   const shifted=new Float32Array((sample.blocks.length+1)*size)
@@ -9454,12 +9920,15 @@ async function chooseMicSettings(samples,active){
  }
  const candidates=[]
  for(const gap of [10,6,15]){
-  const noiseGate=clampSetting(Math.min(level-gap,Math.max(noise+5,far.voice+inputGain+4)), -90,-15)
+  // Without a distant speaker, keep the gate close to the weakest
+  // usable voice and prefer a stricter onset test if it survives replay.
+  const ceiling=level-gap
+  const noiseGate=clampSetting(far?Math.min(ceiling,Math.max(noise+5,far.voice+inputGain+4)):ceiling,-90,-15)
   const autoGate=floor+10<=level-gap
   for(const noiseCut of [50,80,25])for(const nearPriority of [50,70,90,100,30]){
    const setting={inputGain,noiseGate,autoGate,noiseCut,nearPriority}
    // Prefer headroom for quiet speech and a moderate filter over extreme settings.
-   const score=Math.abs(gap-10)+Math.abs(nearPriority-55)/9+Math.abs(noiseCut-50)/9+(autoGate?0:2)
+   const score=Math.abs(gap-10)+Math.abs(nearPriority-(far?55:90))/9+Math.abs(noiseCut-50)/9+(autoGate?0:2)
    candidates.push({setting,score})
   }
  }
@@ -9565,6 +10034,11 @@ let syncMicControls
  $('craneTrace').ontoggle=()=>{if($('craneTrace').open)showCraneTrace()}
  const start=$('fitStart'),next=$('fitNext'),cancelFit=$('fitCancel'),undo=$('fitUndo')
  let steps
+ const farOption=$('fitFar')
+ function showFlow(){
+  $('fitFlow').textContent=(g===30?'周囲 → あ → い → ゴー':'周囲の音 → 小声')+(farOption.checked?' → 遠くの声':'')
+ }
+ farOption.onchange=showFlow
  const standardSteps=[
   ['周囲の音','端末をいつもの場所に置き、本人も先生も話さずに、普段の教室の音を聞かせてください。'],
   ['いつもの位置での小声','端末は動かさず、学習者にいつもの位置から、小さな声で「あー」と1秒ほど言ってもらいます。'],
@@ -9599,8 +10073,9 @@ let syncMicControls
   panel.classList.add('fitting')
   $('fitSteps').hidden=false;$('fitGuide').hidden=true
   steps=g===30?[standardSteps[0],...['あー','いー','ゴー（おー）'].map(v=>[
-   'いつもの位置で「'+v+'」','学習者がいつもの位置から、小さめの声で「'+v+'」と1秒ほど言ってください。ほかの人は静かにします。']),standardSteps[2]]:standardSteps
-  showStep(session.fit={index:0,samples:[]})
+   'いつもの位置で「'+v+'」','学習者がいつもの位置から、小さめの声で「'+v+'」と1秒ほど言ってください。ほかの人は静かにします。'])]:standardSteps.slice(0,2)
+  if(farOption.checked)steps.push(standardSteps[2])
+  showStep(session.fit={index:0,samples:[],far:farOption.checked,crane:g===30})
   panel.scrollTop=0
  }
  cancelFit.onclick=()=>finishFit('設定は変更していません。')
@@ -9640,24 +10115,25 @@ let syncMicControls
   const sample=calibrationSample(fit.recording,rate)
   fit.recording=null
   const warning=calibrationError(sample,fit.samples[0])
-  if(warning){showStep(fit,warning.replace('「あー」',['','「あー」','「いー」','「ゴー」','「あー」'][steps.length===5?fit.index:1]));return}
+  if(warning){showStep(fit,warning.replace('「あー」',['','「あー」','「いー」','「ゴー」','「あー」'][fit.crane?fit.index:1]));return}
   fit.samples.push(sample)
   if(++fit.index<steps.length){showStep(fit);return}
   next.hidden=true
   $('fitTitle').textContent=steps.length+'つの音を比較中'
-  $('fitHelp').textContent=steps.length===5?'「あ」「い」「お」の操作がすべて正しく通るか試しています。':'小声が通り、周囲の音と遠くの声を除外できる設定を探しています。'
+  $('fitHelp').textContent=fit.crane?'「あ」「い」「お」の操作がすべて正しく通るか試しています。':'小声を拾えて、周囲の音を除外できる設定を探しています。'
   $('fitNote').textContent='このままお待ちください。'
   const active=()=>session===run&&run.fit===fit&&panel.open
   const result=await chooseMicSettings(fit.samples,active)
   if(!active())return
   if(!result){
-   finishFit(steps.length===5?'3つの操作と周囲の音の除外を両立できませんでした。設定は変更していません。端末を少し近づけ、各音を分けて試してください。':'小声と周囲の音を区別できる設定が見つかりませんでした。設定は変更していません。端末を学習者に近づけ、もう一度お試しください。')
+   finishFit((fit.crane?'3つの操作を正しく判定し、':'小声を拾い、')+(fit.far?'周囲の音と遠くの声':'周囲の音')+'を除外できる設定が見つかりませんでした。設定は変更していません。端末を少し近づけて再測定してください。')
    return
   }
   run.before={room:run.room,settings:Object.fromEntries(options.map(([key])=>[key,cfg[key]]))}
   Object.assign(cfg,result.setting)
   installRoom(run,result.base)
-  finishFit(steps.length===5?'調整しました。今回の測定では「あ」「い」「お」がすべて正しく通り、周囲の音と遠くの声を除外できました。':'調整しました。今回の測定では、小声は通り、周囲の音と遠くの声は通りませんでした。いつもの位置でもう一度試してください。')
+  const passed=fit.crane?'「あ」「い」「お」の3操作を確認しました。':'小声を拾えることを確認しました。'
+  finishFit('調整しました。'+passed+(fit.far?'今回の周囲の音と遠くの声を除外できました。':'今回の周囲の音を除外できました。遠くの声は未確認です。'))
   undo.hidden=false
  }
  function shutdown(){
@@ -9753,13 +10229,13 @@ let syncMicControls
   syncMicControls()
   $('micTitle').textContent='マイク設定　児童 '+player
   $('micExtra').textContent=g===31?'しーーっ！！では息の音を専用の基準で判定します。':g===30&&cfg.clawFloor>-120?'クレーンには別に '+cfg.clawFloor+' dB の下限があります。小声の場合はゲーム別設定で「追加制限なし」を選べます。':''
-  $('fitFlow').textContent=g===30?'周囲 → あ → い → ゴー → 遠くの声':'周囲の音 → 小声 → 遠くの大声'
+  farOption.checked=false;showFlow()
   showCraneTrace()
   panel.showModal()
   monitor()
  }
 })()
-const fields=['clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
+const fields=['showWords','mirrorSky','mirrorAmbient','mirrorRain','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
 for(let p of 'ABCDEF')$('profile').add(new Option('児童 '+p,p))
 for(let k of ['ゲームに合わせる',...Object.keys(sets),'自分の写真'])$('category').add(new Option(k,k))
 function training(){
@@ -9773,13 +10249,19 @@ function training(){
  lock(false)
 }
 const gameMenu=$('gameChoice')
-for(const [title,start,end] of [['ことばのゲーム',0,15],['こえで うごかす',15,games.length]]){
+function refreshGameMenu(){
+ const current=gameMenu.value
+ gameMenu.replaceChildren()
+ for(const [title,start,end] of [['ことばのゲーム',0,15],['こえで うごかす',15,games.length]]){
+ if(start===0&&!cfg.showWords)continue
  const group=document.createElement('optgroup')
  group.label=title
- for(let i=start;i<end;i++)group.append(new Option(games[i][0],i))
+ for(let i=start;i<end;i++)if(!removedGames.has(i))group.append(new Option(games[i][0],i))
  gameMenu.append(group)
 }
 gameMenu.add(new Option('うけつけくん',-1))
+ if(current!==''&&(current==='-1'||gameAvailable(+current)))gameMenu.value=current
+}
 function gameIndex(){return Number(gameMenu.value)}
 function showRaceOptions(){
  $('raceTarget').hidden=!cfg.raceMode
@@ -9795,14 +10277,14 @@ for(const id of ['course','rounds']){
 }
 function showGameSettings(){
  const i=gameIndex()
- for(const [id,index] of Object.entries({hushSettings:31,clawSettings:30,chaseSettings:23,rescueSettings:22,raceSettings:16,beatSettings:27,airSettings:25,movieSettings:28,rainbowSettings:20,receptionConfig:-1}))$(id).hidden=i!==index
+ for(const [id,index] of Object.entries({mirrorSettings:32,hushSettings:31,clawSettings:30,chaseSettings:23,rescueSettings:22,raceSettings:16,beatSettings:27,airSettings:25,movieSettings:28,rainbowSettings:20,receptionConfig:-1}))$(id).hidden=i!==index
  $('wordSettings').hidden=i<0||i>=15
- $('courseSettings').hidden=i<0||i===28||i===22
+ $('courseSettings').hidden=i<0||i===28||i===22||i===32
  $('course').parentElement.hidden=i<15
  $('rounds').parentElement.hidden=i>=15
  if(i>=0&&i!==28)$(i<15?'rounds':'course').value=courseLength(i)
  $('holdNote').hidden=$('hold').parentElement.hidden=![15,17,25].includes(i)
- $('pass').hidden=g<0||g===30||g===31
+ $('pass').hidden=g<0||g===30||g===31||g===32
  showRaceOptions()
  renderRailSpeechComparison()
  if(i===-1)syncReceptionLevel()
@@ -9906,6 +10388,7 @@ $('reviewSave').onclick=()=>{
 }
 
 function sync(){
+ refreshGameMenu()
  for(let k of fields){let b=$(k);if(b.type==='checkbox')b.checked=cfg[k];else b.value=cfg[k]}
  $('sv').textContent=cfg.score;syncMicControls();$('person').textContent=player
  $('last').textContent=prev||'まだ判定していません。'
@@ -9914,7 +10397,7 @@ function sync(){
  $('history').innerHTML=Object.entries(cfg.stats).map(([i,v])=>'<p>'+games[i][0]+'　判定 '+v.attempt+'（うち代理 '+(v.manual||0)+'） ／ クリア '+v.win+' ／ スキップ '+v.skip+'</p>').join('')+'<p>クレーンでは景品を取った回の下降回数を判定として集計します。途中で代理操作を使った場合はその回を代理に含めます。おためしは集計しません。クリアには先生が進めた問題を含みます。複数の言葉を言う課題は最後まで進むと1問です。</p>'
  tasks()
 }
-for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;$('sv').textContent=cfg.score;syncMicControls();if(k==='category')tasks();if(k==='proxy'){proxyAutomatic=false;if(cfg.proxy)release()}if(k==='raceMode')showRaceOptions();applyControls();persist()}
+for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;$('sv').textContent=cfg.score;syncMicControls();if(k==='showWords'){refreshGameMenu();showGameSettings();updateWordPool()}if(k==='category')tasks();if(k==='proxy'){proxyAutomatic=false;if(cfg.proxy)release()}if(k==='raceMode')showRaceOptions();applyControls();persist()}
 $('profile').onchange=()=>{proxyAutomatic=false;$('clawLog').textContent='';$('clawRead').textContent=$('clawHistory').textContent='';clearAttemptComparison();clearFilm();player=$('profile').value;load();sync()}
 $('override').onchange=()=>{cfg.overrides[choice]=+$('override').value;persist()}
 $('sample').onchange=training
@@ -10003,9 +10486,9 @@ $('panel').onclose=()=>{
  const action=teacherAction
  teacherAction=null
  applyControls()
- if(!$('reception').hidden){release();syncReceptionLevel();return}if(g<0)home();else if(phase!=='win'){if(settingsStart!==settingsHash())enter(g);else if(g===22&&phase==='ready'){gameRun.need=cfg.rescueNeed;if(gameRun.partName==='ready')rescueReady(gameRun)}else if(phase==='ready'&&!action){if(g===30){proxyPrompt();$('demo').hidden=cabinet<0||!cfg.trial}else prepare()}else if(phase==='wait'&&cfg.auto)showNext()}
+ if(!$('reception').hidden){release();syncReceptionLevel();return}if(g<0||!gameAvailable(g))home();else if(phase!=='win'){if(settingsStart!==settingsHash())enter(g);else if(g===22&&phase==='ready'){gameRun.need=cfg.rescueNeed;if(gameRun.partName==='ready')rescueReady(gameRun)}else if(phase==='ready'&&!action){if(g===30){proxyPrompt();$('demo').hidden=cabinet<0||!cfg.trial}else prepare()}else if(phase==='wait'&&cfg.auto)showNext()}
  if(action&&g>=0&&!$(action).hidden)$(action).click()
 }
 $('clear').onclick=()=>{if(confirm('児童 '+player+' の記録・写真・音声・設定をすべて削除しますか？')){clearAttemptComparison();clearFilm();delete stored[player];try{localStorage.removeItem(key())}catch{}load();settingsStart='';sync()}}
-load();applyControls();home()
+load();refreshGameMenu();applyControls();home()
 </script></html>
