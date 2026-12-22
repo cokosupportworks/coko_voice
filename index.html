@@ -378,7 +378,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r85</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r89</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -411,7 +411,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <label class="row">虫の声<select id="mirrorAmbient"><option value="0">なし</option><option value="30">小さめ</option><option value="55">標準</option><option value="90">大きめ</option></select></label>
 <label class="row">雨<select id="mirrorRain"><option value="0">降らない</option><option value="1">ときどき</option><option value="2">ずっと小雨</option><option value="3">ずっと大雨</option></select></label>
 <p>夜には虫の声がときどき聞こえます。「ときどき」では小雨と、ときおり大雨が降ります。雨は映像のみです。</p>
-<p>得点や時間制限はありません。「おためし」では声を使わず波紋と音を体験できます。</p></section>
+<p>波紋の大きさは一声ごとの最大音量で決まります。伸ばすと同じ場所から繰り返し波紋が出ます。得点や時間制限はありません。「おためし」では声を使わず波紋と音を体験できます。</p></section>
 <section id="frogSettings" hidden><h3>カエルジャンプ</h3>
 <label class="row">次の声までの待ち時間<select id="frogWait">
 <option value="0">着地したらすぐ</option><option value="0.8">0.8秒（標準）</option><option value="1">1秒</option><option value="1.5">1.5秒</option><option value="2">2秒</option><option value="3">3秒</option><option value="5">5秒</option></select></label>
@@ -532,7 +532,7 @@ function frame(x,noise,widePitch=false,pitchOnly=false,finePitch=false){
   return 10*Math.log10(clean+m*.0005+1e-16)
  })
  let center=mean(bands),spec=bands.map(x=>x-center)
- return {db:10*Math.log10(energy/480+1e-14),period,spec,power}
+ return {db:10*Math.log10(energy/480+1e-14),period,spec,power,bins:widePitch?p:null}
 }
 function analyze(pcm,threshold,noise,widePitch=false){
  let all=[]
@@ -3489,7 +3489,7 @@ function rescueRuby(node,s){
  }
 }
 function initRescue(r){
- Object.assign(r,{partName:'intro',age:0,need:cfg.rescueNeed,arrivals:[],peak:0,people:0,quiet:0,spoken:0,cue:-1})
+ Object.assign(r,{partName:'intro',age:0,need:cfg.rescueNeed,arrivals:[],callDb:null,peak:0,people:0,quiet:0,spoken:0,cue:-1})
  rescueRuby($('pace'),'プロローグ')
  $('talk').textContent='はじめる'
  rescueRuby($('word'),'真夜中の空')
@@ -3514,20 +3514,16 @@ function rescueInput(r,input,dt){
   rescueRuby($('msg'),'どうぞ！ むりのない こえで')
  }
  if(input.solid){
-  // Only a pair of adjacent voiced windows can set the high-water mark.
-  const power=Math.max(0,input.level-cfg.guard)
-  if(r.previous!=null){
-   r.peak=Math.max(r.peak,Math.min(r.previous,power))
-   const amount=clamp(r.peak/cfg.rescueRange)
-   r.people=1+Math.round(199*amount**1.6)
-   if(!r.spoken){$('talk').disabled=true;r.age=0;r.partName='calling';rescueRuby($('word'),'みんなーー！！')}
-   while(r.arrivals.length<r.people)r.arrivals.push(r.age)
-   r.spoken+=dt
-   rescueRuby($('msg'),r.people+'人 きた！')
-  }
-  r.previous=power;r.quiet=0
+  // The common gate has already verified consecutive voice frames.
+  if(input.controlDb!=null)r.callDb=Math.max(r.callDb??-Infinity,input.controlDb)
+  r.peak=Math.max(r.peak,input.level-cfg.guard)
+  const amount=clamp(r.peak/cfg.rescueRange)
+  r.people=1+Math.round(199*amount**1.6)
+  if(!r.spoken){$('talk').disabled=true;r.age=0;r.partName='calling';rescueRuby($('word'),'みんなーー！！')}
+  while(r.arrivals.length<r.people)r.arrivals.push(r.age)
+  r.spoken+=dt;r.quiet=0
+  rescueRuby($('msg'),r.people+'人 きた！')
  }else{
-  r.previous=null
   if(r.spoken)r.quiet+=dt
  }
  return r.spoken>0&&(r.quiet>=.24||r.age>=2.5||r.spoken>=2.5)
@@ -3550,7 +3546,7 @@ function rescueResult(kind){
   $('msg').textContent='ぞくぞく あつまる！'
  }else rescueHeadcount(r)
  if(!r.demo){
-  prev='金太くんとUFO ／ '+r.people+'人（目標 '+r.need+'人） ／ '+(r.success?'救出成功':'救出失敗')+(kind==='voice'?' ／ 声量の目安 ＋'+Math.round(r.peak)+' dB（検出基準から）':' ／ 先生が進めた')
+  prev='金太くんとUFO ／ '+r.people+'人（目標 '+r.need+'人） ／ '+(r.success?'救出成功':'救出失敗')+(r.callDb!=null?' ／ 最大 '+r.callDb.toFixed(1)+' dB':' ／ 先生が進めた')
   if(r.success){
    stat().win++
    const entry=cfg.album.find(a=>a.id===22&&a.title==='金太くんと UFO')
@@ -4422,7 +4418,7 @@ function mirrorInit(r){
  $('word').textContent=''
  $('msg').textContent='こえで みずを ゆらそう'
  $('hear').hidden=true
- r.nextDrop=0;r.duration=0
+ r.nextDrop=0
 }
 // All sources, including the outdoor sounds, share the echo reference.
 function lakeAudio(r){
@@ -4513,15 +4509,26 @@ function mirrorStep(r,input,dt){
   if(!input.on)r.source=null
   return false
  }
- if(!r.source){
+ // Recover the attack measured while the voice gate was confirming the call.
+ // A short loud call must not start from the decayed level in the previous silence.
+ if(!r.source||input.start){
   r.source={x:.14+Math.random()*.72,y:.18+Math.random()*.68}
-  r.duration=r.nextDrop=0
+  r.nextDrop=0
+  r.wavePeak=input.start&&Number.isFinite(r.attack)?r.attack:-Infinity
+  r.waveBand=-1
  }
- r.duration+=dt
- const power=input.check?wavePower(input.check.threshold+input.level-cfg.guard):mirrorPower(input.level)
- if(r.time>=r.nextDrop){
+ let power
+ if(input.check){
+  r.wavePeak=Math.max(r.wavePeak,input.check.db)
+  input.waveDb=r.wavePeak
+  power=wavePower(r.wavePeak)
+ }else power=mirrorPower(input.level)
+ // If the voice gets louder after confirmation, do not wait for the repeat timer.
+ const band=Math.min(3,Math.floor(power*3))
+ if(r.time>=r.nextDrop||band>r.waveBand){
+  r.waveBand=band
   input.ripple=power
-  r.lake?.drop(r.source.x,r.source.y,power,Math.min(1,r.duration/1.6))
+  r.lake?.drop(r.source.x,r.source.y,power)
   r.nextDrop=r.time+.47-power*.19
  }
  return false
@@ -4698,9 +4705,9 @@ function lakeSurface(w,h,gpu=null){
   const t=y/32,f=t*t*(3-2*t),i=256*y+x
   breeze[i]=breeze[i+224*256]*(1-f)+breeze[i]*f
  }
- function drop(x,y,power,held){
-  const cx=x*nx,cy=y*ny,s=1.1+power*1.7+held*.7
-  const amp=(.58+power*1.6+held*.5)*(cfg.motion?1:.48)
+ function drop(x,y,power){
+  const cx=x*nx,cy=y*ny,s=1.1+power*2.4
+  const amp=(.58+power*2.1)*(cfg.motion?1:.48)
   plankton?.excite(cx,cy,s,amp)
   for(let j=Math.max(1,Math.floor(cy-4*s));j<=Math.min(ny,cy+4*s);j++)
    for(let i=Math.max(1,Math.floor(cx-4*s));i<=Math.min(nx,cx+4*s);i++){
@@ -4947,7 +4954,7 @@ function mirrorArt(c,thumb){
  if(thumb){
   if(!mirrorCard){
    const m=lakeSurface(600,250)
-   m.drop(.38,.51,1,.4);m.drop(.68,.63,.85,.2)
+   m.drop(.38,.51,1);m.drop(.68,.63,.85)
    for(let i=0;i<47;i++)m.advance()
    m.draw(0,3);mirrorCard=m.canvas
   }
@@ -5399,6 +5406,50 @@ function tuneRoom(room){
 function analyzeRoom(pcm,room,widePitch=false){
  return analyze(pcm,roomThreshold(room),room.noise,widePitch)
 }
+// A resonating surface can pass the pitch test. Follow its envelope at 2 ms
+// resolution, independent of where the browser splits its audio callbacks.
+function impactTail(state,block,threshold){
+ const e=state.envelope??={energy:0,n:0,recent:[],age:0}
+ const levels=e.recent
+ for(const sample of block){
+  e.energy+=sample*sample
+  if(++e.n<32)continue
+  const db=10*Math.log10(e.energy/32+1e-14)
+  e.energy=e.n=0
+  // Skip the boundary bin, which may contain only part of the attack.
+  const rise=levels.length>=5?db-Math.max(...levels.slice(0,-1)):0
+  levels.push(db)
+  if(levels.length>6)levels.shift()
+  if(levels.length<6)continue
+  if(db>threshold&&rise>15&&(!e.age||e.age>5)){
+   e.age=1;e.peak=db;e.trough=db;e.abrupt=rise>26
+   continue
+  }
+  if(!e.age)continue
+  e.age++
+  const recent=Math.max(...levels)
+  if(e.age<=5){
+   e.peak=Math.max(e.peak,db)
+   // A voice can rise sharply across a gain boundary and still keep building.
+   // Compare with the first complete bin rather than the partial onset.
+   if(e.age===2)e.initial=e.peak
+   else if(db>e.initial+4)e.age=0
+  }
+  // A new strike can be quieter than the first. Follow each new transient
+  // separately, but release on a growing or sustained vowel.
+  if(e.age>22&&db>e.trough+3&&db>threshold){
+   e.age=1;e.peak=db;e.trough=db
+  }else if(e.age>=10){
+   // After 44 ms a sustained vowel should recover. A particularly sharp
+   // attack can have a slower resonant decay. Never hold beyond 800 ms.
+   const minimumDrop=e.age*(e.abrupt ? .04 : .09)
+   const sustained=e.age>=22&&recent>e.peak-minimumDrop
+   if(recent<threshold-3||recent>e.peak+3||sustained||e.age>400)e.age=0
+   e.trough=e.age===10?recent:Math.min(e.trough,recent)
+  }
+ }
+ return e.age>=10
+}
 // Conservative onset gate. This measures sustained periodicity, not metres.
 // Evaluate overlapping frames independently of the browser's callback alignment.
 function nearVoice(room,block,threshold,widePitch){
@@ -5428,16 +5479,19 @@ function nearVoice(room,block,threshold,widePitch){
  // Keep an established vowel open across changes in its harmonic content.
  const continuing=widePitch&&state.hold>0&&margin>=12&&best>=.74
  if((best>=minimum-attack||continuing)&&(!widePitch||margin>=Math.max(0,(priority-50)*.14)))state.hold=.19
- return {clarity:best,rise,near:!priority||state.hold>0}
+ const impact=impactTail(state,block,threshold)
+ return {impact,clarity:best,rise,near:!priority||state.hold>0}
 }
 function checkRoom(room,x,rate,widePitch=false){
  const block = convert(x,rate)
  const window = new Float32Array(480)
  window.set(block.subarray(0,480))
- let feature = frame(window,null,widePitch)
+ let feature = frame(window,null,widePitch),alternate
  if(block.length>540){
   const tail=frame(block.subarray(block.length-480),null,widePitch)
-  if(tail.db>feature.db && (tail.period>.43 || feature.period<=.43)) feature=tail
+  if(tail.db>feature.db && (tail.period>.43 || feature.period<=.43)){
+   alternate=feature;feature=tail
+  }else alternate=tail
  }
  const {db:rawDb,period,spec} = feature
  if(!room.ready){
@@ -5479,8 +5533,8 @@ function checkRoom(room,x,rate,widePitch=false){
  const similar=cut>0&&room.frames.filter(f=>rawDb<=f.db+10*cut && dist(spec,f.spec)<8*cut).length>=3
  const background=db<=threshold||similar
  const proximity=nearVoice(room,block,threshold,widePitch)
- const pitched=!background && period>.43
- return {rawDb,gainDb,samples,period,power,spec,db,...proximity,pitched,voice:pitched && proximity.near,background,threshold}
+ const pitched=!background && !proximity.impact && period>.43
+ return {rawDb,gainDb,samples,period,power,spec,bins:feature.bins,otherBins:alternate?.db>rawDb-6?alternate.bins:null,db,...proximity,pitched,voice:pitched && proximity.near,background,threshold}
 }
 function roomMessage(room){
  return '周囲の音を測定中　話さずにお待ちください（'+Math.max(1,Math.ceil(2-room.elapsed))+'秒）'
@@ -6770,9 +6824,18 @@ function voiceControl(check,room,dt,r,crane=false){
  const shortBeat=g===27&&r.streak>=.078&&r.strong>=2&&period>.68&&level>=cfg.guard+5&&db>=r.attack-10
  if(candidate&&(r.streak>=.11||shortBeat)&&r.strong>=2&&(r.streak>.21||db>=r.attack-19))r.voice=true
  r.gap=r.voice?0:r.gap+dt
- r.volume=candidate?(r.streak<=dt?level:r.volume*.65+level*.35):r.volume*.8
- return {pending,dt,credit:r.voice&&!previous?r.streak:dt,on:r.voice,start:r.voice&&!previous,level:r.volume,solid:r.voice&&candidate}
+ // Gate and strength have separate jobs. Recover the onset once, then
+ // follow the current window so easing off the accelerator works immediately.
+ const solid=r.voice&&candidate,start=r.voice&&!previous
+ const byStrength=usesVoiceStrength(g)
+ const controlDb=byStrength&&solid?(start?Math.max(db,r.attack):db):null
+ if(byStrength){
+  r.volume=solid?cfg.guard+Math.max(0,controlDb-strengthFloor):0
+ }else r.volume=candidate?(r.streak<=dt?level:r.volume*.65+level*.35):r.volume*.8
+ return {pending,dt,credit:start?r.streak:dt,on:r.voice,start,level:r.volume,solid,controlDb}
 }
+const strengthFloor=-44
+function usesVoiceStrength(id){return id===16||id===21||id===22||id===28}
 function arcadeStep(r,input,dt){
  const {on,start,solid,level,credit=dt}=input
  r.time+=dt;r.roundTime+=dt;r.flash=Math.max(0,r.flash-dt)
@@ -7634,7 +7697,7 @@ function exampleVowels(){
  }}
  exampleSource=c.createBufferSource();exampleSource.buffer=buf;exampleSource.connect(gameOutput(c));exampleSource.start()
 }
-// The bar shows the post-gain signal. A white tick follows the smoothed
+// The bar shows the post-gain signal. A white tick follows the accepted
 // level actually used by continuous controls, in the same dB coordinates.
 const scalePanel=$('voiceScale')
 let scaleKey='',scaleState='待機中',scaleRecord=null,scaleRun=null,scaleLow,scaleSpan
@@ -7696,8 +7759,15 @@ function drawVoiceScale(t){
   default:title='ジャンプ';marks=[[0,'ひと声']]
  }
  $('scaleTitle').textContent=title
- scaleLow=Math.max(-120,t-15)
- scaleSpan=g===32? -scaleLow:Math.max(45,marks.at(-1)[0]+7)+t-scaleLow
+ const fixed=[16,22,28].includes(g)
+ if(fixed){
+  marks=marks.map(([offset,label],i)=>[i?strengthFloor+offset-t:0,label])
+  // Keep the detection gate visible even with a high manual setting.
+  if(marks[1][0]<=0)marks[0][1]='検出'
+  marks=marks.filter(([offset],i)=>!i||offset>0)
+ }
+ scaleLow=Math.max(-120,(fixed?Math.min(t,strengthFloor):t)-15)
+ scaleSpan=fixed||g===32? -scaleLow:Math.max(45,marks.at(-1)[0]+7)+t-scaleLow
  if(scaleRecord)showScaleRecord()
  const ticks=$('scaleMarks');ticks.replaceChildren()
  for(const [diff,label] of marks){
@@ -7714,10 +7784,10 @@ function readVoiceScale(x,r){
  const {db,threshold:t}=x.check
  drawVoiceScale(t)
  const lv=x.level,detected=x.solid
- let hit=detected,desc=db<=t?'基準未満':x.check.background?'環境音':x.check.pitched&&!x.check.near?'近距離条件未達':'声を確認中',hold=false
+ let hit=detected,desc=x.check.impact&&g!==31?'衝撃音を除外':db<=t?'基準未満':x.check.background?'環境音':x.check.pitched&&!x.check.near?'近距離条件未達':'声を確認中',hold=false
  switch(g){
   case 32:
-   if(hit)desc=['小','中','大'][Math.min(2,Math.floor((x.ripple??wavePower(t+lv-cfg.guard))*3))]+'の波紋'
+   if(hit)desc=['小','中','大'][Math.min(2,Math.floor((x.ripple??wavePower(x.waveDb??db))*3))]+'の波紋'
    break
   case 16:if(hit)desc=r.hot?'過熱':r.warning?'減速':r.band==='high'?'強すぎ':r.band==='good'?'加速':cfg.raceMode?'弱め':'発進';break
   case 18:hit=x.jumped;if(x.start){desc=hit?'ジャンプ':'待ち時間中';hold=true}break
@@ -7725,13 +7795,13 @@ function readVoiceScale(x,r){
   case 22:if(r.people)desc=r.people+'人';break
   case 23:desc=r.state==='out'?'アウト':r.state==='watch'?hit?'声あり':'静か':hit?'進む':'止まる';break
   case 27:hit=x.start;if(hit){desc=r.comment||'発声';hold=true}break
-  case 28:hit=x.on;desc=hit?'一時停止':r.silence<.18&&film.src?'待機中':'上映中';break
+  case 28:desc=x.on?'一時停止':r.silence<.18&&film.src?'待機中':'上映中';break
   case 30:hit=!!x.vowel&&!x.craneLocked;if(hit){desc=({'あ':'あ 横','い':'い 縦','お':'お 下降'})[x.vowel];hold=true}else if(db<cfg.clawFloor)desc='基準未満';break
   case 31:hit=x.hush;desc=hit?'成功':(r.breath+r.vowelTime).toFixed(2)+' / '+cfg.hushLength+'秒';hold=hit;break
  }
  $('scaleFill').style.height=scalePosition(db)+'%'
- const smoothed=detected&&[16,22,28,32].includes(g)
- $('scaleTrack').style.setProperty('--accepted',smoothed?scalePosition(t+lv-cfg.guard)+'%':'-10px')
+ const accepted=detected&&(x.controlDb!=null||g===32)
+ $('scaleTrack').style.setProperty('--accepted',accepted?scalePosition(x.waveDb??x.controlDb??(t+lv-cfg.guard))+'%':'-10px')
  const number=db<=-120?'— dB':Math.round(db)+' dB'
  if($('scaleDb').textContent!==number)$('scaleDb').textContent=number
  scalePanel.dataset.active=!!hit
@@ -7741,7 +7811,7 @@ function showScaleRecord(){
  const {peak,result,passed}=scaleRecord
  $('peakTick').hidden=false
  $('peakTick').style.bottom=Math.min(99,scalePosition(peak))+'%'
- const text='最大 '+Math.round(peak)+' dB'
+ const text='最大 '+([16,22,28,32].includes(g)?Math.floor(peak*10)/10:Math.round(peak))+' dB'
  if($('scalePeak').textContent!==text)$('scalePeak').textContent=text
  if($('scaleResult').textContent!==result)$('scaleResult').textContent=result
  scalePanel.dataset.passed=passed
@@ -7763,12 +7833,15 @@ function rememberScale(x,r,desc,hit,event){
  }
  const v=scaleRun
  v.gap=0;v.duration+=dt
- v.peak=Math.max(v.peak,db)
+ if(x.controlDb!=null){
+  v.measured=true
+  v.peak=g===22?r.callDb:Math.max(v.passed?v.peak:-Infinity,x.controlDb)
+ }else if(!v.passed||!v.measured)v.peak=x.waveDb??(g===32&&v.passed?v.peak:Math.max(v.peak,db))
  if(x.start||x.hush)v.started=true
  // Latch discrete actions. For volume-driven games retain the decision
  // at the strongest accepted level, not the fading tail of the vowel.
  if(g===32&&hit&&x.ripple==null&&v.passed)return showScaleRecord()
- if(event||(!v.action&&(hit||!v.passed)&&(!hit||x.level>=v.best||[21,22,23].includes(g)))){
+ if(event||(!v.action&&(hit||!v.passed)&&(!hit||x.level>=v.best||[21,22,23,32].includes(g)))){
   v.result=desc
   v.passed=hit
   if(event)v.action=true
@@ -8157,10 +8230,12 @@ function craneTrace(run,check,input,key,dt,source){
  event.peak=Math.max(event.peak,check.rawDb)
  let stage=0,label='音量不足'
  if(key){stage=7;label='「'+key+'」を検出'}
+ else if(check.impact){stage=3;label='衝撃音として除外'}
  else if(gate.motor){stage=1;label='モーター音を除外'}
  else if(check.db<=check.threshold){label='ゲート未満'}
  else if(check.db<cfg.clawFloor){label='台の最小音量未満'}
  else if(check.background){stage=1;label='環境音として除外'}
+ else if(gate.ringing&&gate.detail?.reason==='打音の余韻を確認中'){stage=4;label=gate.detail.reason}
  else if(!check.near){stage=2;label='近距離優先で保留'}
  else if(!input.solid){stage=3;label='声の持続・音色で保留'}
  else if(!gate.detail?.key){stage=4;label=gate.detail?.reason||'母音を確認中'}
@@ -8258,7 +8333,55 @@ function motorBleed(samples){
  })
  return sum(fractions)>.55&&fractions.filter(v=>v>.045).length>=3
 }
+// Resolve one pitch series in a mixture without lowering the microphone gate.
+// Use local peaks of the existing 30 ms spectrum (16 kHz, 512 FFT bins).
+function craneHarmonics(bins){
+ if(!bins)return []
+ const peaks=[]
+ let strongest=0
+ for(let i=3;i<100;i++){
+  const v=bins[i]
+  if(v<=bins[i-1]||v<=bins[i+1])continue
+  const delta=.5*(bins[i+1]-bins[i-1])/(2*v-bins[i-1]-bins[i+1])
+  peaks.push({hz:(i+delta)*31.25,v})
+  strongest=Math.max(strongest,v)
+ }
+ // Look for three consecutive harmonics spanning the open vowel's two
+ // resonances. A single ringing mode or a harmonic pair is insufficient.
+ const total=sum(peaks.map(x=>x.v)),pitches=[]
+ for(const p of peaks){
+  if(p.hz<550||p.hz>1300||p.v<strongest*.65)continue
+  for(let n=2;n<=8;n++){
+   const f=p.hz/n
+   if(f<130||f>500||(n+2)*f<1200)continue
+   const q=peaks.find(x=>Math.abs(x.hz-(n+1)*f)<38&&x.v>p.v*.07)
+   const h=peaks.find(x=>Math.abs(x.hz-(n+2)*f)<42&&x.v>p.v*.02)
+   if(!q||!h)continue
+   const share=(p.v+q.v+h.v)/total
+   if(share>.40)pitches.push({f,share})
+  }
+ }
+ return pitches
+}
+function craneSeries(gate,input,check,dt){
+ // The two overlapping FFTs count as one time step. Require evidence
+ // across callbacks, including two frames dominated by the same series.
+ const pitches=input.pending&&check.db>check.threshold+7?craneHarmonics(check.bins).concat(craneHarmonics(check.otherBins)):[]
+ const history=gate.tracks??=[]
+ history.push(pitches)
+ if(history.length>4)history.shift()
+ if(check.clarity<.65)return false
+ return pitches.some(({f})=>{
+  const support=history.map(list=>Math.max(0,...list.filter(x=>Math.abs(x.f-f)<f*.095).map(x=>x.share)))
+  return support.filter(Boolean).length*dt>=.12&&Math.max(...support)>.60&&support.filter(v=>v>.53).length>=2
+ })
+}
 function craneHear(gate,input,check,pcm,rate,room,dt){
+ // Do not carry vowel votes across a rejected strike or its ringing tail.
+ gate.ringing=check.impact ? .36 : Math.max(0,(gate.ringing||0)-dt)
+ if(check.impact){
+  gate.frames.length=0;gate.hold=0;gate.last='';gate.detail=null
+ }
  const samples=convert(pcm,rate)
  const buf=new Float32Array(gate.tail.length+samples.length)
  buf.set(gate.tail);buf.set(samples,gate.tail.length)
@@ -8270,7 +8393,7 @@ function craneHear(gate,input,check,pcm,rate,room,dt){
  gate.motor=gate.motorLeft>0&&check.db<gate.motorDb+8
  const fresh=check.db>(gate.prevDb??check.db)+16 && check.db>=gate.peak-5
  gate.prevDb=check.db
- if(fresh){gate.active=gate.last='';gate.hold=0;gate.frames.length=0;gate.detail=null}
+ if(fresh){gate.active=gate.last='';gate.hold=0;gate.frames.length=0;gate.tracks=[];gate.detail=null}
  const quiet=gate.motor||!(check.pitched??check.voice)||check.db<Math.max(check.threshold,floor)||check.period<.48
  // Do not start a fresh command from a fading vowel or its echo.
  gate.peak=Math.max(check.db,(gate.peak??-140)-dt*12)
@@ -8278,7 +8401,8 @@ function craneHear(gate,input,check,pcm,rate,room,dt){
  if(gate.silence>=.095){
   gate.peak-=dt*55;gate.frames.length=0;gate.active=gate.last='';gate.hold=0;gate.detail=null
  }
- if(quiet)return ''
+ if(quiet){gate.tracks=[];return ''}
+ const series=craneSeries(gate,input,check,dt)
  const offset=Math.max(0,buf.length-640)
  const [low,high]=vowelResonances(buf,offset)
  gate.frames.push({low,high,db:check.db,spec:frame(buf.subarray(buf.length-480),room.noise).spec})
@@ -8297,9 +8421,17 @@ function craneHear(gate,input,check,pcm,rate,room,dt){
  // especially before a descent (a trailing rounded sound is not a second command).
  const clearOpen=k==='あ'&&vote.f1>=780&&check.period>.9
  const required=k==='お' ? (vote.rounded ? .125 : .16) : clearOpen ? .085 : .105
- if(!check.voice||!input.solid||gate.hold<required)return ''
+ // Do not let an impact supply proximity for the following vowel.
+ // In a mixture, accept only a persistent pitch track corroborated by
+ // the ordinary vowel classifier and the learner's reference settings.
+ const tracked=k==='あ'&&series&&vote.f1>=550&&vote.f2>=1100
+ if(gate.ringing&&k==='お'&&check.clarity<.88){
+  gate.detail={reason:'打音の余韻を確認中'};return ''
+ }
+ if(gate.hold<required||(!tracked&&(!check.voice||!input.solid)))return ''
  if(!gate.active&&check.db<gate.peak-17)return '' 
  if(gate.active&&gate.active!==k)return ''
+ if(tracked&&!input.solid)input.trackedVowel=true
  gate.active=k
  return k
 }
@@ -10202,8 +10334,8 @@ async function chooseMicSettings(samples,active){
       if(key)matched=true
      }
      if(ck.voice)heard+=dt
-     if(input.solid&&(!wide||ck.db>=limit))passed+=input.credit
-     if(!positive&&(input.solid||heard>=.075)){good=false;break}
+     if((input.solid||input.trackedVowel)&&(!wide||ck.db>=limit))passed+=input.credit
+     if(!positive&&(input.solid||input.trackedVowel||heard>=.075)){good=false;break}
      if(!crane&&positive&&passed>=.14)break
     }
     if(positive&&(crane?!matched:passed<.14))good=false
@@ -10464,9 +10596,9 @@ let syncMicControls
     }
     const hiss=g===31&&hushBlock(run.probe,ck.samples,ctx.sampleRate,room,gate)
     const motor=run.probe.gate.motor
-    const accepted=g===31?hiss||run.probe.latched&&run.probe.breathBreak===0:!motor&&input.solid&&ck.db>=gate
+    const accepted=g===31?hiss||run.probe.latched&&run.probe.breathBreak===0:!motor&&(input.solid||input.trackedVowel)&&ck.db>=gate
     drawLevel('accepted',accepted?ck.db:null)
-    const state=motor?'モーター音を除外':ck.gainDb>=0?'ゲインを下げてください':accepted?'判定に通過':ck.background||ck.db<gate?'基準未満・環境音':g===31?'しーーっ を待機中':!ck.near?'近距離条件に未達':'保留・声の持続を確認中'
+    const state=ck.impact&&g!==31?'衝撃音として除外':motor?'モーター音を除外':ck.gainDb>=0?'ゲインを下げてください':accepted?'判定に通過':ck.background||ck.db<gate?'基準未満・環境音':g===31?'しーーっ を待機中':!ck.near?'近距離条件に未達':'保留・声の持続を確認中'
     status.textContent=state+(now<run.until?'　直前「'+run.command+'」':'')
    }
    source.connect(proc);proc.connect(ctx.destination)
