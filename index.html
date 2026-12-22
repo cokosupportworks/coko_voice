@@ -312,6 +312,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <div class="micTune" id="quickTune"></div>
 <div class="row"><small>先生用と共通・児童別に自動保存</small><button id="micReset">標準に戻す</button></div>
 </section>
+<p>入力ゲインの左端は消音です。入力音量だけは引き続き表示します。「波紋『中』の開始」を上げると小さな波紋になる範囲が広がります。小声の自動調整でも設定できます。</p>
 <p>点線は指定したゲート、赤線は実際の判定基準です。自動補正は周囲の音より10 dB高い位置まで基準を引き上げます（上限 −15 dB）。</p>
 <p>近距離優先は声の立ち上がりと振動の規則性で推定します。距離の実測はできません。試した音声は保存しません。</p>
 <p id="micExtra"></p>
@@ -377,7 +378,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r84</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r85</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -405,6 +406,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <button id="clawTest">マイクで聞き分けを試す</button><p id="clawRead" role="status">試し判定では操作も録音の保存もしません。</p>
 <p id="clawHistory"></p><p id="clawLog"></p><p>代理判定は「全体設定」から。a が「あ」、i が「い」、o が「ゴー」です。</p></section>
 <section id="mirrorSettings" hidden><h3>こえの みずかがみ</h3>
+<label><input type="checkbox" id="mirrorLite">軽量描画（水面がカクつくとき）</label><p>水面の解像度と夜光虫の数を抑えます。声の判定は変わりません。</p>
 <label class="row">空のうつりこみ<select id="mirrorSky"><option value="0">自動で変化（約3分で一周）</option><option value="1">昼の青空</option><option value="2">夕焼け</option><option value="3">月と星・夜光虫</option><option value="4">明け方</option></select></label>
 <label class="row">虫の声<select id="mirrorAmbient"><option value="0">なし</option><option value="30">小さめ</option><option value="55">標準</option><option value="90">大きめ</option></select></label>
 <label class="row">雨<select id="mirrorRain"><option value="0">降らない</option><option value="1">ときどき</option><option value="2">ずっと小雨</option><option value="3">ずっと大雨</option></select></label>
@@ -499,8 +501,8 @@ function convert(buf,rate){
  return out
 }
 function frame(x,noise,widePitch=false,pitchOnly=false,finePitch=false){
- let r=new Float64Array(512),im=r.slice(),energy=0,period=0
- for(let i=0;i<480;i++){energy+=x[i]*x[i];r[i]=(x[i]-.96*(x[i-1]||0))*(.5-.5*Math.cos(2*Math.PI*i/479))}
+ let energy=0,period=0
+ for(let i=0;i<480;i++)energy+=x[i]*x[i]
  for(let lag=24;lag<=220;lag+=finePitch?1:2){
  let v=0,w=0;for(let j=lag;j<480;j+=2){let a=x[j],b=x[j-lag];v+=2*a*b;w+=a*a+b*b}
  period=Math.max(period,v/(w+1e-12))}
@@ -515,6 +517,8 @@ function frame(x,noise,widePitch=false,pitchOnly=false,finePitch=false){
   }
  }
  if(pitchOnly)return {db:10*Math.log10(energy/480+1e-14),period}
+ let r=new Float64Array(512),im=r.slice()
+ for(let i=0;i<480;i++)r[i]=(x[i]-.96*(x[i-1]||0))*(.5-.5*Math.cos(2*Math.PI*i/479))
  for(let i=1,j=0;i<512;i++){let bit=256;while(j&bit){j^=bit;bit>>=1}j^=bit;if(i<j)[r[i],r[j]]=[r[j],r[i]]}
  for(let n=2;n<=512;n*=2)for(let k=0;k<n/2;k++){
  let c=Math.cos(-2*Math.PI*k/n),s=Math.sin(-2*Math.PI*k/n)
@@ -946,7 +950,7 @@ function pattern(w){let s='';for(let ch of w){if('ゃゅょ'.includes(ch))s=s.sl
 let pet,stageNo=0;let cfg,player='A',g=-1,turn=0,word='',picked='',deck=[],phase='ready',misses=0,mic=null,audioCtx=null,cancel=null,busy=false,choice='',pending=null,clip=null,prev='',collection=[],progress=0,move=0,beats=[],startTime=0,detail='',mode=0,part=0,area=0,sceneTimer,exampleSource,stored={},images={},filter=0
 const key=()=>'koe.club.1.'+player,rand=a=>a[Math.floor(Math.random()*a.length)],icon=w=>icons[w]||'⭐',paint=w=>hues[packs.色.indexOf(w)]||hues[turn%8],level=()=>cfg.overrides[word]||cfg.level
 function load(){
- cfg={frogWait:0.8,scales:{},hushMedals:0,mirrorSky:0,mirrorAmbient:55,mirrorRain:1,inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,showWords:false,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
+ cfg={mirrorLite:false,waveMedium:-26,frogWait:0.8,scales:{},hushMedals:0,mirrorSky:0,mirrorAmbient:55,mirrorRain:1,inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,showWords:false,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
  try{Object.assign(cfg,stored[player]||JSON.parse(localStorage.getItem(key())))}catch{}
  // Preserve the selected preset from versions through r67.
  if(!cfg.hushDurationV2){
@@ -4308,6 +4312,110 @@ function splashScene(c,h,t,p,thumb,rect,dot,line){
   }
  }
 }
+// The water layer stays on the GPU. Only the small normal map is uploaded
+// per frame. Rain streaks, impact rims and plankton share the transparent overlay.
+function waterRenderer(w,h){
+ const canvas=document.createElement('canvas')
+ canvas.width=w;canvas.height=h
+ const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false})
+ if(!gl)return null
+ const program=gl.createProgram()
+ function shader(type,code){
+  const s=gl.createShader(type)
+  gl.shaderSource(s,code);gl.compileShader(s)
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+  gl.attachShader(program,s);gl.deleteShader(s)
+ }
+ shader(gl.VERTEX_SHADER,`#version 300 es
+ void main(){
+   gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);
+ }`)
+ shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ precision highp sampler2D;
+ uniform sampler2D normMap,windMap,skyA,skyB;
+ uniform vec4 dims,sun,weather;
+ uniform vec3 light;
+ out vec4 frag;
+ float windAt(float x,float y){return texelFetch(windMap,ivec2(mod(vec2(x,y),224.)),0).x;}
+ void main(){
+  vec2 size=dims.xy;
+  float h=size.y,pad=dims.z,wind=dims.w;
+  vec2 p=vec2(gl_FragCoord.x,h-gl_FragCoord.y)-.5;
+  vec2 uv=p/size;
+  vec2 cell=uv*vec2(textureSize(normMap,0)-2);
+  ivec2 k=ivec2(cell);
+  vec2 f=fract(cell);
+  vec2 d=mix(mix(texelFetch(normMap,k,0).xy,texelFetch(normMap,k+ivec2(1,0),0).xy,f.x),
+             mix(texelFetch(normMap,k+ivec2(0,1),0).xy,texelFetch(normMap,k+ivec2(1),0).xy,f.x),f.y);
+  float s=p.x*.38+wind,q=p.x*.16-wind,j=p.y*.56+wind*.62,z=p.y*.21-wind*.45;
+  float n=mix(windAt(s,j),windAt(s,j+1.),fract(j))+windAt(q,z)*.79;
+  float windSide=windAt(s+90.,j)*.56+windAt(q+117.,z)*.65;
+  vec2 ray=p+pad+h*(1.76*d/(1.+8.*(abs(d.x)+abs(d.y)))+vec2(.046*windSide,.064*n));
+  vec2 pos=ray/(size+2.*pad);
+  vec3 sky=mix(texture(skyA,pos).rgb,texture(skyB,pos).rgb,weather.x);
+  float rain=weather.y,night=weather.z,day=weather.w;
+  vec2 r=(ray-sun.xy)/h;
+  float dist=dot(r,r);
+  vec2 offset=r+vec2(.108*windSide,.18*n);
+  float beam=max(0.,1.-dot(vec2(24.,11.),offset*offset));
+  float glint=beam*beam*max(0.,abs(n+d.y*1.9)*3.2-.73)*315.;
+  bool moon=sun.w>.5;
+  float disc=moon?clamp((.0025-dist)*4800.,0.,1.)*146.:clamp((.0016-dist)*4000.,0.,1.)*98.;
+  float radiance=sun.z*(glint+disc+(moon?94.:246.-day*87.)/(1.+dist*(moon?78.:52.+day*82.)));
+  float tint=(.09+uv.y*.13)*(1.-day*.84);
+  float l=(1.-tint)*(1.-rain*.19)*(1.+n*.11+clamp(d.x*1.2+d.y*1.85,-.46,.5));
+  float shelf=clamp(uv.y*1.34-.18,0.,1.);
+  float clarity=day*(.24+.49*clamp(.05+shelf*.69+uv.x*.22+n*.09,0.,1.));
+  vec3 shallow=vec3(10.+123.*shelf,225.+27.*shelf,237.-33.*shelf);
+  frag=vec4((mix(255.*sky,shallow,clarity)*l+radiance*light+tint*vec3(5.,39.-night*21.,64.-night*25.))/255.,1.);
+ }`)
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program)
+ const loc=name=>gl.getUniformLocation(program,name)
+ const dims=loc('dims'),sun=loc('sun'),weather=loc('weather'),light=loc('light')
+ for(const [i,name] of ['normMap','windMap','skyA','skyB'].entries())gl.uniform1i(loc(name),i)
+ function tex(unit,filter){
+  const t=gl.createTexture()
+  gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)
+  for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,filter)
+  for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE)
+  return t
+ }
+ let normals
+ const textures=new Map()
+ function bindSky(unit,map){
+  if(!textures.has(map)){
+   textures.set(map,tex(unit,gl.LINEAR))
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,map)
+  }else{
+   gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,textures.get(map))
+  }
+ }
+ function draw(sx,sy,stride,breeze,pad,wind,lx,ly,intensity,moon,fade,rain,night,day,warm,a,b){
+  if(!normals){
+   normals=new Float32Array(sx.length*2)
+   tex(1,gl.NEAREST)
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,256,256,0,gl.RED,gl.FLOAT,breeze)
+   tex(0,gl.NEAREST)
+   gl.texStorage2D(gl.TEXTURE_2D,1,gl.RG32F,stride,sx.length/stride)
+  }
+  for(let i=0;i<sx.length;i++){normals[2*i]=sx[i];normals[2*i+1]=sy[i]}
+  gl.activeTexture(gl.TEXTURE0)
+  gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,stride,sx.length/stride,gl.RG,gl.FLOAT,normals)
+  bindSky(2,a);bindSky(3,b)
+  gl.uniform4f(dims,w,h,pad,wind%22400)
+  gl.uniform4f(sun,lx,ly,intensity,Number(moon))
+  gl.uniform4f(weather,fade,rain,night,day)
+  gl.uniform3f(light,moon?.77:1,moon?.94:.88-warm*.18,moon?1:.69-warm*.38)
+  gl.drawArrays(gl.TRIANGLES,0,3)
+ }
+ canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;border-radius:16px;pointer-events:none'
+ canvas.setAttribute('aria-hidden','true')
+ $('scene').before(canvas)
+ return {draw,lost:()=>gl.isContextLost(),close(){canvas.remove();gl.getExtension('WEBGL_lose_context')?.loseContext()}}
+}
 // Water mirror. Coordinates on the wave grid represent a horizontal lake.
 function mirrorInit(r){
  $('pace').textContent=''
@@ -4383,6 +4491,18 @@ function mirrorWeather(r,input,dt){
  }
 }
 function mirrorPower(level){return clamp((level-cfg.guard+3)/34)}
+// Noise gating determines whether there is a voice. Only adjusted dB
+// determines the size of an accepted ripple, independent of room silence.
+function waveLimits(){
+ const medium=cfg.waveMedium??-26
+ return [medium,medium+11,medium+17]
+}
+function wavePower(db){
+ const [mid,large,max]=waveLimits()
+ if(db<mid)return .065+.268*clamp((db-mid+26)/26)
+ if(db<large)return (1+(db-mid)/(large-mid))/3
+ return (2+clamp((db-large)/(max-large)))/3
+}
 function mirrorStep(r,input,dt){
  if(r.demo){
   const a=r.time%4.8
@@ -4398,8 +4518,9 @@ function mirrorStep(r,input,dt){
   r.duration=r.nextDrop=0
  }
  r.duration+=dt
- const power=mirrorPower(input.level)
+ const power=input.check?wavePower(input.check.threshold+input.level-cfg.guard):mirrorPower(input.level)
  if(r.time>=r.nextDrop){
+  input.ripple=power
   r.lake?.drop(r.source.x,r.source.y,power,Math.min(1,r.duration/1.6))
   r.nextDrop=r.time+.47-power*.19
  }
@@ -4545,7 +4666,7 @@ function planktonField(c,nx,ny){
     collision+=energy*light;energy+=light
    }
    p.glow=Math.max(p.glow*decay,energy+collision*6)
-   if(p.glow<.05)continue
+   if(p.glow<.05||intensity*p.glow<.025)continue
    const pulse=.8+.2*Math.sin(p.phase+clock*5)
    const power=p.glow*pulse
    const size=p.size*(.76+Math.min(2.3,power)*.77)
@@ -4556,9 +4677,9 @@ function planktonField(c,nx,ny){
  }
  return {excite,advance,illuminate}
 }
-function lakeSurface(w,h){
- const c=lakeCanvas(w,h),pad=Math.ceil(h*.22),mw=w+2*pad,mh=h+2*pad
- const skies=[],mix=lakeCanvas(mw,mh),image=c.createImageData(w,h),pixels=image.data
+function lakeSurface(w,h,gpu=null){
+ const c=gpu?Object.assign(document.createElement('canvas'),{width:w,height:h}).getContext('2d'):lakeCanvas(w,h),pad=Math.ceil(h*.22),mw=w+2*pad,mh=h+2*pad
+ const skies=[],mix=gpu?null:lakeCanvas(mw,mh),image=gpu?null:c.createImageData(w,h),pixels=image?.data
  const nx=Math.ceil(w/3),ny=Math.ceil(h/2.85),stride=nx+2
  let field=new Float32Array((ny+2)*stride),past=field.slice()
  const plankton=planktonField(c,nx,ny),lightAt=reflectionPath(w,h)
@@ -4676,7 +4797,7 @@ function lakeSurface(w,h){
  const offsets=new Uint8Array(w),ripples=new Uint8Array(w)
  let night=0,last=-1,clock=0,sky,previous='',acc=0
  function draw(now,mode,rain=0){
-  if(now-last<1/32&&last>=0&&mode===previous)return
+  if(now-last<1/32&&last>=0&&mode===previous)return false
   const dt=last<0?0:Math.min(.1,now-last)
   last=now;previous=mode;clock+=dt
   acc+=dt*60
@@ -4687,7 +4808,7 @@ function lakeSurface(w,h){
   // Use a smaller reflection texture so a new sky does not stall the wave grid.
   const skyAt=i=>skies[i]??=lakeSky(Math.ceil(mw*.75),Math.ceil(mh*.75),i)
   const b=Math.round(blend*60)/60,tag=k+':'+b
-  if(tag!==sky?.tag){
+  if(!gpu&&tag!==sky?.tag){
    mix.globalAlpha=1;mix.drawImage(skyAt(k),0,0,mw,mh)
    if(b){mix.globalAlpha=b*b*(3-2*b);mix.drawImage(skyAt((k+1)%4),0,0,mw,mh)}
    sky=mix.getImageData(0,0,mw,mh);sky.tag=tag
@@ -4699,13 +4820,17 @@ function lakeSurface(w,h){
   }
   rainfall(dt,rain)
   rainNormals(dt)
-  const a=sky.data,time=clock*(cfg.motion?1:.22),wind=time*8
+  const a=sky?.data,time=clock*(cfg.motion?1:.22),wind=time*8
   night=k===2?1-b:k===1?b:0
   const lightSource=lightAt(clock,mode)
   const lx=pad+w*lightSource.x,ly=pad+h*lightSource.y,moon=lightSource.moon
   const intensity=lightSource.strength*(1-rain*.78)
   const warm=k===1?1-b:k===0?b:0
   const fade=b*b*(3-2*b),day=k===0?1-fade:k===3?fade:0
+  if(gpu){
+   gpu.draw(sx,sy,stride,breeze,pad,wind,lx,ly,intensity,moon,fade,rain,night,day,warm,skyAt(k),b?skyAt((k+1)%4):skyAt(k))
+   c.clearRect(0,0,w,h)
+  }else{
   const windX=wind%224
   for(let i=0;i<w;i++){
    offsets[i]=(i*.38+windX)%224
@@ -4745,9 +4870,11 @@ function lakeSurface(w,h){
    }
   }
   c.putImageData(image,0,0)
+  }
   rainHighlights()
   streaks(rain)
   plankton?.illuminate(night,clock,dt)
+  return true
  }
  return {draw,drop,shower,advance,get night(){return night},canvas:c.canvas}
 }
@@ -4765,6 +4892,19 @@ function lakeWorkerMain(){
  }
 }
 function liveLake(w,h){
+ if(cfg.mirrorLite)return softwareLake(w,h)
+ let gpu=null
+ try{
+  gpu=waterRenderer(w,h)
+  if(gpu){
+   const surface=lakeSurface(w,h,gpu)
+   return {height:h,canvas:surface.canvas,get night(){return surface.night},gpu:true,close:gpu.close,lost:gpu.lost,draw:surface.draw,drop:surface.drop}
+  }
+ }catch(e){gpu?.close();console.warn('水面の軽量描画に切り替えます',e)}
+ return softwareLake(w,h)
+}
+function softwareLake(width,height){
+ const w=480,h=Math.round(height*w/width)
  let worker,url,frame,pending=false,last=-1,night=0,local=null,closed=false,drops=[]
  function close(){
   closed=true;worker?.terminate();frame?.close();frame=null
@@ -4787,12 +4927,12 @@ function liveLake(w,h){
    frame?.close();frame=data.frame;night=data.night;pending=false
   }
  }catch{fallback()}
- return {height:h,close,get canvas(){return local?.canvas||frame},get night(){return local?.night??night},
+ return {height,close,get canvas(){return local?.canvas||frame},get night(){return local?.night??night},
   drop(...args){drops.push(args)},
   draw(time,sky,rain){
    if(local){
     for(const args of drops)local.drop(...args)
-    drops.length=0;local.draw(time,sky,rain);return
+    drops.length=0;return local.draw(time,sky,rain)
    }
    if(pending||time-last<.03125)return
    last=time;pending=true
@@ -4813,11 +4953,19 @@ function mirrorArt(c,thumb){
   }
   c.drawImage(mirrorCard,0,0,w,h);return
  }
- const r=gameRun,width=900,height=Math.round(width*h/w)
+ const r=gameRun,width=h>w*.75?648:810,height=Math.round(width*h/w)
  if(r.lake?.height!==height){r.lake?.close?.();r.lake=liveLake(width,height)}
- r.lake.draw(performance.now()/1000,cfg.mirrorSky,r.rain)
- if(r.lake.canvas)c.drawImage(r.lake.canvas,0,0,w,h)
- else if(mirrorCard)c.drawImage(mirrorCard,0,0,w,h)
+ if(r.lake.lost?.()){r.lake.close();r.lake=softwareLake(width,height)}
+ if(r.lastLakeFrame&&($('micPanel').open||$('panel').open||document.hidden))return
+ const fresh=r.lake.draw(performance.now()/1000,cfg.mirrorSky,r.rain)
+ const frame=r.lake.canvas||mirrorCard
+ if(!frame||(!fresh&&r.lastLakeFrame===frame&&!r.lake.gpu))return
+ if(r.lake.gpu){
+  if(!fresh)return
+  c.clearRect(0,0,w,h)
+ }
+ c.drawImage(frame,0,0,w,h)
+ r.lastLakeFrame=frame
 }
 const clamp=n=>Math.min(1,Math.max(0,n)),pi=Math.PI
 function art(canvas,id,t=0,p=0,thumb=false){
@@ -5220,6 +5368,8 @@ $('replay').onclick=()=>{
  timer=setTimeout(()=>{phase=after;$('replay').hidden=false;$('talk').hidden=false},lengthOfWin()+180)
 }
 // Use the same short analysis windows for games, reference recording and reception.
+// Reserve one slider detent below -60 dB for true digital silence.
+const mutedInput=settings=>settings.inputGain===-61
 const roomProfiles = new WeakMap()
 function roomProfile(stream){
  if(!roomProfiles.has(stream)){
@@ -5242,7 +5392,7 @@ function tuneRoom(room){
  if(room.appliedGain===gain&&room.appliedCut===cut)return
  room.rawFloor??=room.floor
  room.rawNoise??=room.noise
- room.floor=room.rawFloor+gain
+ room.floor=mutedInput(room.settings??cfg)?-140:room.rawFloor+gain
  room.noise=room.rawNoise.map(p=>p*10**(gain/10)*cut)
  room.appliedGain=gain;room.appliedCut=cut
 }
@@ -5305,7 +5455,14 @@ function checkRoom(room,x,rate,widePitch=false){
  }
  tuneRoom(room)
  const gain=(room.settings??cfg).inputGain??0,cut=((room.settings??cfg).noiseCut??50)/100
- const gainDb=rawDb+gain,threshold=roomThreshold(room)
+ const threshold=roomThreshold(room)
+ if(mutedInput(room.settings??cfg)){
+  room.direct=null
+  return {muted:true,rawDb,gainDb:-Infinity,db:-Infinity,threshold,spec,period:0,
+   samples:new Float32Array(x.length),power:feature.power.map(()=>0),
+   pitched:false,voice:false,near:false,background:true}
+ }
+ const gainDb=rawDb+gain
  // Estimate noise overlap across the 24 calibrated bands. Use a broadband
  // attenuator so that the formant ratios of a vowel stay intact.
  let overlap=0,total=0
@@ -7481,6 +7638,10 @@ function exampleVowels(){
 // level actually used by continuous controls, in the same dB coordinates.
 const scalePanel=$('voiceScale')
 let scaleKey='',scaleState='待機中',scaleRecord=null,scaleRun=null,scaleLow,scaleSpan
+function clearVoiceReading(){
+ scaleRecord=scaleRun=null
+ resetVoiceScale(g)
+}
 function setVoiceScale(id,value){
  cfg.scales[id]=value;persist()
  if(id===g)resetVoiceScale(g)
@@ -7515,7 +7676,15 @@ function drawVoiceScale(t){
  const guard=cfg.guard
  let title,marks
  switch(g){
-  case 32:title='波紋';marks=[[0,'小'],[34/3-3,'中'],[68/3-3,'大'],[31,'最大']];break
+  case 32:{
+   title='波紋'
+   const [mid,large,max]=waveLimits()
+   marks=[[0,t<mid?'小':t<large?'中':t<max?'大':'最大']]
+   for(const [limit,label] of [[mid,'中'],[large,'大'],[max,'最大']]){
+    if(limit>t)marks.push([limit-t,label])
+   }
+   break
+  }
   case 16:title='加速';marks=cfg.raceMode?[[0,'弱め'],[cfg.raceCenter-6-guard,'適量'],[cfg.raceCenter+6-guard,'強め']]:[[0,'発進'],[cfg.raceRange*.55,'加速'],[cfg.raceRange,'最高']];break
   case 22:title='呼び声';marks=[[0,'1人'],[cfg.rescueRange*((cfg.rescueNeed-1.5)/199)**.625,cfg.rescueNeed+'人'],[cfg.rescueRange,'200人']];break
   case 28:title='上映';marks=[[0,'停止'],[40-guard,'最大負荷']];break
@@ -7528,7 +7697,7 @@ function drawVoiceScale(t){
  }
  $('scaleTitle').textContent=title
  scaleLow=Math.max(-120,t-15)
- scaleSpan=Math.max(45,marks.at(-1)[0]+7)+t-scaleLow
+ scaleSpan=g===32? -scaleLow:Math.max(45,marks.at(-1)[0]+7)+t-scaleLow
  if(scaleRecord)showScaleRecord()
  const ticks=$('scaleMarks');ticks.replaceChildren()
  for(const [diff,label] of marks){
@@ -7541,12 +7710,15 @@ function drawVoiceScale(t){
 function readVoiceScale(x,r){
  if(scalePanel.hidden)return
  scaleState='待機中'
+ if(x.check.muted){scaleIdle('消音中');return}
  const {db,threshold:t}=x.check
  drawVoiceScale(t)
  const lv=x.level,detected=x.solid
- let hit=detected,desc=db<=t?'基準未満':x.check.background?'環境音':x.check.pitched&&!x.check.near?'遠音保留':'保留',hold=false
+ let hit=detected,desc=db<=t?'基準未満':x.check.background?'環境音':x.check.pitched&&!x.check.near?'近距離条件未達':'声を確認中',hold=false
  switch(g){
-  case 32:if(hit)desc=['小','中','大'][Math.min(2,Math.floor(mirrorPower(lv)*3))]+'の波紋';break
+  case 32:
+   if(hit)desc=['小','中','大'][Math.min(2,Math.floor((x.ripple??wavePower(t+lv-cfg.guard))*3))]+'の波紋'
+   break
   case 16:if(hit)desc=r.hot?'過熱':r.warning?'減速':r.band==='high'?'強すぎ':r.band==='good'?'加速':cfg.raceMode?'弱め':'発進';break
   case 18:hit=x.jumped;if(x.start){desc=hit?'ジャンプ':'待ち時間中';hold=true}break
   case 21:if(r.held||r.rest)desc=r.rest?'ひと休み':Math.round(r.held*100)/100+' / '+(.32+r.rank*.1).toFixed(2)+'秒';break
@@ -7595,6 +7767,7 @@ function rememberScale(x,r,desc,hit,event){
  if(x.start||x.hush)v.started=true
  // Latch discrete actions. For volume-driven games retain the decision
  // at the strongest accepted level, not the fading tail of the vowel.
+ if(g===32&&hit&&x.ripple==null&&v.passed)return showScaleRecord()
  if(event||(!v.action&&(hit||!v.passed)&&(!hit||x.level>=v.best||[21,22,23].includes(g)))){
   v.result=desc
   v.passed=hit
@@ -7602,6 +7775,7 @@ function rememberScale(x,r,desc,hit,event){
   if(hit)v.best=x.level
  }
  if(!v.started&&!hit&&!event&&v.duration<.075)return
+ if(!v.passed&&!event&&v.result==='声を確認中')v.result='声の条件未達'
  scaleRecord=v
  showScaleRecord()
 }
@@ -10037,7 +10211,10 @@ async function chooseMicSettings(samples,active){
    }
    if(!good)break
   }
-  if(good)return {setting,base}
+  if(good){
+   if(!crane)setting.waveMedium=clampSetting(level+6,-50,-18)
+   return {setting,base}
+  }
  }
  return null
 }
@@ -10046,7 +10223,8 @@ let syncMicControls
 ;(()=>{
  const panel=$('micPanel'),status=$('micStatus'),measure=$('micMeasure')
  const options=[
-  ['inputGain','入力ゲイン',-30,30,0],
+  ['inputGain','入力ゲイン',-61,30,0],
+  ['waveMedium','波紋「中」の開始',-50,-18,-26],
   ['noiseGate','ノイズゲート',-90,-15,-72],
   ['noiseCut','環境音除去',0,100,50],
   ['nearPriority','近距離優先',0,100,50],
@@ -10081,12 +10259,16 @@ let syncMicControls
    const v=cfg[key]
    if(toggle)el.checked=v
    else if(+el.value!==v)el.value=v
-   el.nextElementSibling.textContent=toggle?(v?'ON':'OFF'):min<0?(v>0?'+':'')+v+' dB':v
+   el.nextElementSibling.textContent=key==='inputGain'&&mutedInput(cfg)?'消音':toggle?(v?'ON':'OFF'):min<0?(v>0?'+':'')+v+' dB':v
   })
   el.oninput=()=>{
    dropUndo()
    cfg[key]=toggle?el.checked:+el.value
-   if(session?.room&&key==='nearPriority')session.room.direct=null
+   if(session?.room){
+    session.room.direct=null
+    resetProbe(session)
+   }
+   clearVoiceReading()
    syncMicControls()
   }
   el.onchange=()=>persist()
@@ -10094,6 +10276,7 @@ let syncMicControls
  syncMicControls=()=>{for(const sync of links)sync();if(panel.open)drawGate(session?.room)}
  $('micReset').onclick=()=>{
   dropUndo()
+  clearVoiceReading()
   for(const [key,,,,value] of options)cfg[key]=value
   if(session?.room){session.room.direct=null;resetProbe(session)}
   syncMicControls();persist()
@@ -10158,6 +10341,7 @@ let syncMicControls
   $('fitNote').textContent='まもなく測ります…'
  }
  function installRoom(run,room){
+  clearVoiceReading()
   room.direct=null
   run.room=room
   roomProfiles.set(run.stream,room)
@@ -10262,6 +10446,11 @@ let syncMicControls
     const now=ctx.currentTime
     const raw=ck?.rawDb??10*Math.log10(x.reduce((a,b)=>a+b*b,0)/x.length+1e-14)
     drawLevel('mic',raw)
+    if(mutedInput(cfg)){
+     drawLevel('gain',null);$('gainDb').textContent='消音'
+     drawLevel('accepted',null);$('micFloor').textContent='入力ゲイン最小・判定音量は無音'
+     status.textContent='消音中（入力音量のみ測定）';return
+    }
     drawLevel('gain',raw+cfg.inputGain)
     const gate=drawGate(room)
     if(!ck){status.textContent=roomMessage(room);return}
@@ -10277,7 +10466,7 @@ let syncMicControls
     const motor=run.probe.gate.motor
     const accepted=g===31?hiss||run.probe.latched&&run.probe.breathBreak===0:!motor&&input.solid&&ck.db>=gate
     drawLevel('accepted',accepted?ck.db:null)
-    const state=motor?'モーター音を除外':ck.gainDb>=0?'ゲインを下げてください':accepted?'判定に通過':ck.background||ck.db<gate?'基準未満・環境音':g===31?'しーーっ を待機中':!ck.near?'保留・近距離優先':'保留・声の持続を確認中'
+    const state=motor?'モーター音を除外':ck.gainDb>=0?'ゲインを下げてください':accepted?'判定に通過':ck.background||ck.db<gate?'基準未満・環境音':g===31?'しーーっ を待機中':!ck.near?'近距離条件に未達':'保留・声の持続を確認中'
     status.textContent=state+(now<run.until?'　直前「'+run.command+'」':'')
    }
    source.connect(proc);proc.connect(ctx.destination)
@@ -10302,7 +10491,7 @@ let syncMicControls
   monitor()
  }
 })()
-const fields=['frogWait','showWords','mirrorSky','mirrorAmbient','mirrorRain','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
+const fields=['mirrorLite','frogWait','showWords','mirrorSky','mirrorAmbient','mirrorRain','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
 for(let p of 'ABCDEF')$('profile').add(new Option('児童 '+p,p))
 for(let k of ['ゲームに合わせる',...Object.keys(sets),'自分の写真'])$('category').add(new Option(k,k))
 function training(){
