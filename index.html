@@ -238,6 +238,15 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
  #scaleMarks span{font-size:10px}
  #scaleMarks span:before{display:none}
 }
+
+#game:has(#kgUI:not([hidden])) #pace{display:none}#kgUI{position:absolute;inset:0;pointer-events:none;display:flex;align-items:end;justify-content:center;gap:1%;padding:1.3%;container-type:inline-size}
+#kgUI button{pointer-events:auto;font-size:clamp(12px,2.2cqw,26px);background:#fff6db;color:#42233b;border:2px solid #592839;border-radius:14px;padding:.45em .85em;box-shadow:0 4px #481c35}
+#kgUI button.on{background:#ffda46}
+#kgUI.menu{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr auto;gap:2%;padding:16% 3% 2%}
+#kgUI.menu button{height:100%;width:100%;padding:1%;overflow:hidden;font-size:clamp(10px,1.96cqw,24px)}
+#kgUI.menu canvas{width:100%;height:70%;display:block;object-fit:contain}
+#kgUI.menu button:last-child{grid-column:1/-1;padding:.38em}
+@media(orientation:portrait){#kgUI.menu{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr) auto;padding-top:19%}#kgUI.menu button{font-size:3.1cqw}#kgUI.menu button:last-child{grid-column:2/4;grid-row:4}#kgUI button{font-size:3cqw}}
 </style>
 <header><button id="brand" aria-label="ココトレ・ボイス　ホームへ" title="ホームへ"><svg xmlns="http://www.w3.org/2000/svg" width="603" height="100" viewBox="0 0 603 100" role="img" aria-label="ココトレ・ボイス"><title>ココトレ・ボイス</title><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M44 12 C22 12 8 27 8 48 C8 62 15 73 27 80 L26 92 L45 81" stroke="#008980" stroke-width="11"/>
@@ -266,7 +275,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 </svg><span></span></button><button id="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><ruby>先生用<rt>せんせいよう</rt></ruby></button><div id="proxyPad" hidden role="group" aria-label="先生の代理判定"></div></div></header><div id="alert" role="alert"></div>
 <main><div id="home"><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">こえで うごかす</button><button hidden>ことば</button></div></div><div id="cards"></div></div>
 <div id="game" hidden><div class="row"><button id="back">‹ もどる</button><h2 id="title"></h2><button id="skipStory" hidden>おはなしを とばす ⏭</button><button id="clawChange" hidden>だいを かえる</button><button id="garageOpen">ガレージ</button><button id="mode"></button></div>
-<div id="playArea"><div id="stage"><canvas id="scene" width="1640" height="680"></canvas><div id="pace"></div><div id="clawLobby" hidden role="group" aria-label="クレーンの台を選ぶ"></div></div><aside id="voiceScale" hidden aria-label="声の判定メーター">
+<div id="playArea"><div id="stage"><canvas id="scene" width="1640" height="680"></canvas><div id="pace"></div><div id="kgUI" hidden></div><div id="clawLobby" hidden role="group" aria-label="クレーンの台を選ぶ"></div></div><aside id="voiceScale" hidden aria-label="声の判定メーター">
 <strong id="scaleTitle"></strong><output id="scaleDb"></output>
 <div id="scaleTrack"><div id="scaleFill"></div><div id="peakTick" hidden></div><div id="scaleMarks"></div></div>
 <div id="scalePeak">最大 — dB</div><strong id="scaleResult"></strong></aside></div><div id="choices"></div>
@@ -378,7 +387,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r89</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r91</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -405,7 +414,16 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>本人の声を実際の距離で1音ずつ録音し、再生してから「見本に追加」を押します。「お」は「おー」で登録してください。3音の見本がそろうと個別の照合を始めます。近すぎる音は保留にします。</p>
 <button id="clawTest">マイクで聞き分けを試す</button><p id="clawRead" role="status">試し判定では操作も録音の保存もしません。</p>
 <p id="clawHistory"></p><p id="clawLog"></p><p>代理判定は「全体設定」から。a が「あ」、i が「い」、o が「ゴー」です。</p></section>
-<section id="mirrorSettings" hidden><h3>こえの みずかがみ</h3>
+<section id="kgSettings" hidden><h3>いいかげんにしなさい！</h3>
+<label class="row">くりかえす場面<select id="kgStage"><option value="-1">本人が選ぶ／全10場面</option></select></label>
+<label class="row">必要な声量<select id="kgGoal"><option value="-1">基本のお題</option><option value="0">小</option><option value="1">中</option><option value="2">大</option><option value="3">毎回変える</option></select></label>
+<p>場面を指定すると自動で繰り返します。声量に合わせて道具や状況が変わります。</p>
+<label class="row">ヒント<select id="kgHint"><option value="1">1　絵・状況・声量</option><option value="2">2　絵と状況</option><option value="3">3　絵だけ</option></select></label>
+<label class="row">遊び方<select id="kgMode"><option value="0">おもしろ（演出を全部見る）</option><option value="1">練習（失敗を短く）</option><option value="2">自由（正誤なし）</option></select></label>
+<label class="row">中の下限<input type="range" min="-60" max="-10" id="kgMid"><output id="kgM"></output></label>
+<label class="row">大の下限<input type="range" min="-56" max="-6" id="kgBig"><output id="kgB"></output></label>
+<p>声と認めた部分の最大音量（ゲイン調整後）を使います。小声が検出されない場合はマイク設定も確認してください。全体設定の代理判定で小・中・大を選べます。</p></section>
+<section id="mirrorSettings"  hidden><h3>こえの みずかがみ</h3>
 <label><input type="checkbox" id="mirrorLite">軽量描画（水面がカクつくとき）</label><p>水面の解像度と夜光虫の数を抑えます。声の判定は変わりません。</p>
 <label class="row">空のうつりこみ<select id="mirrorSky"><option value="0">自動で変化（約3分で一周）</option><option value="1">昼の青空</option><option value="2">夕焼け</option><option value="3">月と星・夜光虫</option><option value="4">明け方</option></select></label>
 <label class="row">虫の声<select id="mirrorAmbient"><option value="0">なし</option><option value="30">小さめ</option><option value="55">標準</option><option value="90">大きめ</option></select></label>
@@ -918,6 +936,7 @@ games.push(['こえの ひこうせん','ちいさな こえと ふつうの こ
 games.push(['あいのクレーンゲーム','あ・い・ゴー！ で ゲット'])
 games.push(['しーーっ！！','いぬを おこさず ボールを とろう'])
 games.push(['こえの みずかがみ','こえで ひかる わっかを つくろう'])
+games.push(['いいかげんにしなさい！','てんちょうと こえの ちからくらべ'])
 // Retain game IDs for existing saved settings and records.
 const removedGames=new Set([5,8,10,13,15,17,19,20,24,25,26,29])
 const wordGame=()=>g>=0&&g<15
@@ -950,7 +969,7 @@ function pattern(w){let s='';for(let ch of w){if('ゃゅょ'.includes(ch))s=s.sl
 let pet,stageNo=0;let cfg,player='A',g=-1,turn=0,word='',picked='',deck=[],phase='ready',misses=0,mic=null,audioCtx=null,cancel=null,busy=false,choice='',pending=null,clip=null,prev='',collection=[],progress=0,move=0,beats=[],startTime=0,detail='',mode=0,part=0,area=0,sceneTimer,exampleSource,stored={},images={},filter=0
 const key=()=>'koe.club.1.'+player,rand=a=>a[Math.floor(Math.random()*a.length)],icon=w=>icons[w]||'⭐',paint=w=>hues[packs.色.indexOf(w)]||hues[turn%8],level=()=>cfg.overrides[word]||cfg.level
 function load(){
- cfg={mirrorLite:false,waveMedium:-26,frogWait:0.8,scales:{},hushMedals:0,mirrorSky:0,mirrorAmbient:55,mirrorRain:1,inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,showWords:false,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
+ cfg={kgStage:-1,kgGoal:-1,kgHint:1,kgMode:0,kgMid:-30,kgBig:-18,mirrorLite:false,waveMedium:-26,frogWait:0.8,scales:{},hushMedals:0,mirrorSky:0,mirrorAmbient:55,mirrorRain:1,inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,showWords:false,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
  try{Object.assign(cfg,stored[player]||JSON.parse(localStorage.getItem(key())))}catch{}
  // Preserve the selected preset from versions through r67.
  if(!cfg.hushDurationV2){
@@ -4977,6 +4996,7 @@ function mirrorArt(c,thumb){
 const clamp=n=>Math.min(1,Math.max(0,n)),pi=Math.PI
 function art(canvas,id,t=0,p=0,thumb=false){
  const c=canvas.getContext('2d');c.restore();c.save()
+ if(id===33)return kagen.draw(c,thumb,t)
  if(id===32){c.resetTransform();return mirrorArt(c,thumb)}
  const w=thumb?packs[games[id][2]]?.[0]||'あ':picked,main=images[w]||icon(w),color=thumb?'#f65549':paint(w),n=thumb?2:stageNo,total=thumb?5:courseLength(id),q=thumb?.62:progress,items=thumb?[]:collection
  c.setTransform(canvas.width/820,0,0,canvas.height/340,0,0)
@@ -5099,7 +5119,7 @@ function enter(i){
  $('game').classList.toggle('crane',i===30)
  $('game').classList.toggle('arcade',i>=15)
  $('game').classList.toggle('racing',i===16)
- $('game').classList.toggle('garden',i===21||i===22||i===23||i===28||i===30||i===31||i===32)
+ $('game').classList.toggle('garden',i===21||i===22||i===23||i===28||i===30||i===31||i===32||i===33)
  $('game').classList.toggle('cinema',i===28)
  if(g!==i)clearAttemptComparison()
  spiritRow=[];spiritHits=[];$('scene').style.cursor=i===4?'pointer':''
@@ -5299,7 +5319,7 @@ function win(kind='voice'){
  else{phase='wait';$('talk').hidden=false;$('talk').textContent='つぎへ →'}
  },lengthOfWin()+200)
 }
-$('demo').onclick=()=>g===32?startProxyRun(true):g===31?hushDemo():g===30?craneDemo():g===23?chaseDemo():g===16?raceDemo():g===27?kitchenDemo():win('demo')
+$('demo').onclick=()=>g===33||g===32?startProxyRun(true):g===31?hushDemo():g===30?craneDemo():g===23?chaseDemo():g===16?raceDemo():g===27?kitchenDemo():win('demo')
 $('skip').onclick=()=>changePrompt(()=>win('skip'))
 $('pass').onclick=()=>{$('panel').close();win('teacher')}
 $('talk').onclick=()=>{if(retryVoiceTimer){cancelVoiceRetry();$('msg').textContent='中止しました';return}if(busy){cancel?.();return}if(g===31&&phase==='done'){retryHush();return}if(g===23&&phase==='done'&&(gameRun.state==='out'||gameRun.demo)){round();return}if(phase==='done')enter(g);else if(phase==='wait')showNext();else if(phase==='ready'){if(manualMode()){if(voiceGame()&&g!==30)startProxyRun();return}if(inRailWebSpeech())listenRailWebSpeech();else listen('play')}}
@@ -6745,11 +6765,13 @@ function darumaScene(c,h,t,thumb,rect,dot,line){
 // Voice controls use only local acoustic features. No samples are retained.
 let gameRun,autoVoice=false,retryVoiceTimer
 function courseLength(index=g){
+ if(index===33)return 10
  if(index===28||index===22)return 1
  // Existing profiles keep their previous defaults until each game is edited.
  return cfg.gameLengths[index]??(index===20?5:index>=15?cfg.course:cfg.rounds)
 }
 function stopArcade(){
+ $('kgUI').hidden=true
  resetVoiceScale()
  gameRun?.lake?.close?.()
  if(g===30&&gameRun?.action==='drop'&&!busy)for(const id of ['settings','mode','demo','clawChange'])$(id).disabled=false
@@ -6765,7 +6787,7 @@ function stopArcade(){
  $('scene').height=680
 }
 function resizeArcade(){
- const cv=$('scene'),h=matchMedia('(orientation:portrait)').matches?1464:g===21||g===22||g===23||g===28||g===30||g===31||g===32?922:680
+ const cv=$('scene'),h=matchMedia('(orientation:portrait)').matches?1464:g===21||g===22||g===23||g===28||g===30||g===31||g>=32?922:680
  if(cv.height!==h)cv.height=h
 }
 function prepareArcade(){
@@ -6776,6 +6798,7 @@ function prepareArcade(){
   part:0,rest:0,beat:-1,marks:[],roundTime:0,stress:0,talkTime:0,played:0,exit:0,
   target:g===26?2+Math.floor(Math.random()*(2+rank)):count,
   speed:.83-.09*rank,volume:0,band:turn%2,star:0,jump:0}
+ if(g===33)return kagen.init(gameRun)
  if(g===32){mirrorInit(gameRun);return}
  if(g===31){hushInit(gameRun);return}
  if(g===30){craneInit(gameRun);return}
@@ -6835,7 +6858,7 @@ function voiceControl(check,room,dt,r,crane=false){
  return {pending,dt,credit:start?r.streak:dt,on:r.voice,start,level:r.volume,solid,controlDb}
 }
 const strengthFloor=-44
-function usesVoiceStrength(id){return id===16||id===21||id===22||id===28}
+function usesVoiceStrength(id){return id===16||id===21||id===22||id===28||id===33}
 function arcadeStep(r,input,dt){
  const {on,start,solid,level,credit=dt}=input
  r.time+=dt;r.roundTime+=dt;r.flash=Math.max(0,r.flash-dt)
@@ -6843,6 +6866,7 @@ function arcadeStep(r,input,dt){
  let cue=arcadeInstruction(),msg='',complete=false
  const hit=()=>{r.hits++;r.flash=.28;r.held=0;r.rest=1;bell(392+r.hits*65,0,.08)}
  if(r.gap>.19)r.rest=0
+ if(g===33)return kagen.step(gameRun,input,dt)
  if(g===32)return mirrorStep(r,input,dt)
  if(g===31)return hushStep(r,input,dt)
  if(g===30)return craneStep(r,input,dt)
@@ -7443,6 +7467,7 @@ function fail(info,text){
 // Keep the audio clock running for animation and playback reference while muted.
 function needsGameMic(id,r){
  switch(id){
+  case 33:return r.kstate==='wait'
   case 16:return r.countdown<=0&&!r.crossed
   case 19:{const beat=r.roundTime/r.speed,n=4+r.rank;return beat>=n&&beat<2*n}
   case 22:return ['listening','armed','calling'].includes(r.partName)
@@ -7470,7 +7495,7 @@ async function listen(type,retryHushRun=false){
   if(g===30){
    if(cabinet<0||gameRun?.action!=='aim'||manualMode())return
    Object.assign(gameRun,{gate:newClawGate(),trace:null,streak:0,strong:0,off:0,voice:false,gap:1,previousKey:'',lockVoice:false})
-  }else if(g!==32&&!(g===31&&retryHushRun))prepareArcade()
+  }else if(g!==33&&g!==32&&!(g===31&&retryHushRun))prepareArcade()
   autoVoice=false;progress=0
 
  }
@@ -7682,6 +7707,7 @@ guide[18]='みどりの「あっ！」が でたら、あっ と いおう。「
 guide[19]='おてほんを きこう。きみの ばんに なったら ひかる まるに あわせて「た」と いおう。'
 guide[16]='ガレージで くるまと コースを えらぼう。まんなかの 01 が きみだよ。GO！で「あー」。ちょうどいい こえを つづけると ニトロで ダッシュ！ ふみきりや こうじでは こえを とめよう。うすい くるまは まえの じぶんだよ。'
 guide.push('きいろい ところに ひこうせんを あわせよう。ちいさい こえと ふつうの こえを つかうよ。','りんごを かぞえて、おなじ かずだけ「あっ」。おわったら しずかに まとう。','あおは シェフの おてほん。「３・２・１・はい！」の つぎの はくで、オレンジに なったら きみの ばん！ おさらに あわせて「た」と いおう。− は おやすみ。「はやい」は すこし あと、「おそい」は すこし まえに いってみよう。','しずかに えいがを みよう。こえが でると とまるよ。しずかに なると また はじまるよ。こえが つづくと ロビーで ひとやすみ。','ほしが きいろの わっかに はいったら「あっ」と いって ジャンプ！')
+guide[33]='ばめんを えらんで「はじめる」。てんちょうに「あっ」と ひとこえ！ こえが おおきいほど つよく うごくよ。すきな ばめんは「くりかえす」で なんどでも あそべるよ。'
 guide[32]='みじかく「あっ」と いうと、みずに わっかが ひろがるよ。「あー」と のばすと わっかが かさなるよ。よるは わっかが ひかるよ。やすむと しずかな みずに もどるよ。おわるときは「やめる」を おしてね。'
 guide[31]='きみは あかい ふくの ポール。おしゃべりが きこえたら もんに つくまえに「しーーっ」と いきを ながく だそう。３かい とおると いぬが おきるよ。ジョンが ボールを とるまで まもろう！'
 guide[30]='だいを えらんで「あー」で よこ、「いー」で たて。はしまで いくと もどるよ。みじかく いうと １マス、のばすと つづけて うごくよ。いったん こえを とめて、きいろい わくで「ゴー！」か「おー！」。とれなかったら はじめの ばしょに もどるよ。'
@@ -7739,6 +7765,7 @@ function drawVoiceScale(t){
  const guard=cfg.guard
  let title,marks
  switch(g){
+  case 33:title='力加減';marks=[[0,'小中大'[kagen.band(t)]],[cfg.kgMid-t,'中'],[cfg.kgBig-t,'大']].filter(([v],i)=>!i||v>0);break
   case 32:{
    title='波紋'
    const [mid,large,max]=waveLimits()
@@ -7767,7 +7794,7 @@ function drawVoiceScale(t){
   marks=marks.filter(([offset],i)=>!i||offset>0)
  }
  scaleLow=Math.max(-120,(fixed?Math.min(t,strengthFloor):t)-15)
- scaleSpan=fixed||g===32? -scaleLow:Math.max(45,marks.at(-1)[0]+7)+t-scaleLow
+ scaleSpan=fixed||g>=32? -scaleLow:Math.max(45,marks.at(-1)[0]+7)+t-scaleLow
  if(scaleRecord)showScaleRecord()
  const ticks=$('scaleMarks');ticks.replaceChildren()
  for(const [diff,label] of marks){
@@ -7778,6 +7805,11 @@ function drawVoiceScale(t){
  }
 }
 function readVoiceScale(x,r){
+ // Keep the same verified peak used for the take, including its onset.
+ if(g===33&&isFinite(r.kpeak)){
+  scaleRecord={game:g,player,peak:r.kpeak,passed:true,result:'小中大'[kagen.band(r.kpeak)]+'の力'}
+  if(!scalePanel.hidden)showScaleRecord()
+ }
  if(scalePanel.hidden)return
  scaleState='待機中'
  if(x.check.muted){scaleIdle('消音中');return}
@@ -7786,6 +7818,7 @@ function readVoiceScale(x,r){
  const lv=x.level,detected=x.solid
  let hit=detected,desc=x.check.impact&&g!==31?'衝撃音を除外':db<=t?'基準未満':x.check.background?'環境音':x.check.pitched&&!x.check.near?'近距離条件未達':'声を確認中',hold=false
  switch(g){
+  case 33:if(hit)desc='小中大'[kagen.band(r.kpeak)]+'の力';break
   case 32:
    if(hit)desc=['小','中','大'][Math.min(2,Math.floor((x.ripple??wavePower(x.waveDb??db))*3))]+'の波紋'
    break
@@ -7805,13 +7838,14 @@ function readVoiceScale(x,r){
  const number=db<=-120?'— dB':Math.round(db)+' dB'
  if($('scaleDb').textContent!==number)$('scaleDb').textContent=number
  scalePanel.dataset.active=!!hit
+ if(g===33&&(isFinite(r.kpeak)||scaleRecord?.passed))return
  rememberScale(x,r,desc,!!hit,hold)
 }
 function showScaleRecord(){
  const {peak,result,passed}=scaleRecord
  $('peakTick').hidden=false
  $('peakTick').style.bottom=Math.min(99,scalePosition(peak))+'%'
- const text='最大 '+([16,22,28,32].includes(g)?Math.floor(peak*10)/10:Math.round(peak))+' dB'
+ const text='最大 '+([16,22,28,32,33].includes(g)?Math.floor(peak*10)/10:Math.round(peak))+' dB'
  if($('scalePeak').textContent!==text)$('scalePeak').textContent=text
  if($('scaleResult').textContent!==result)$('scaleResult').textContent=result
  scalePanel.dataset.passed=passed
@@ -9353,7 +9387,7 @@ function proxyLabels(){
  if(g===30)return ['a','i','o']
  if(g===20||g===24)return [...'aiueo']
  if(g<15)return ['○','×']
- if([16,22,25,28,32].includes(g))return ['小','中','大']
+ if([16,22,25,28,32,33].includes(g))return ['小','中','大']
  return ['声']
 }
 function clearProxyHold(){
@@ -9472,7 +9506,7 @@ function proxyFrame(now){
 function startProxyRun(demo=false){
  if(busy||phase!=='ready'||!demo&&!manualMode())return
  audio();stopExample();autoVoice=false
- if(demo)prepareArcade()
+ if(demo&&g!==33)prepareArcade()
  const r=gameRun
  if(g===28)setupProjection(audioCtx)
  if(g===22)startRescueStory(r)
@@ -10623,7 +10657,609 @@ let syncMicControls
   monitor()
  }
 })()
-const fields=['mirrorLite','frogWait','showWords','mirrorSky','mirrorAmbient','mirrorRain','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
+// One verified utterance per take. Animation, results and scene selection never consume microphone input.
+const kagen=(()=>{
+const scenes=[
+ ['ドアを しめる',0,'あかちゃんが ねてる','きょうしつの ドア','むかいかぜの げんかん','すやすや…','バタン！','ドアが とんだ！','まだ あいてる！'],
+ ['おこのみやき',1,'ひとくち サイズ','ふつう サイズ','ジャンボ サイズ','ぺしゃっ','くるりん！','てんじょうに…','もう ひといき！'],
+ ['だいこんぬき',2,'ちび だいこん','ふつうの だいこん','おばけ だいこん','ピクッ','ずるっ','まてまて〜！','とびすぎ〜！'],
+ ['かたたたき',0,'そーっと おねがい','いつもの つよさで','ガチガチの かた','ごくらく〜','ぶふぉっ！','もう けっこうじゃ','くすぐったい！'],
+ ['マヨネーズ',1,'あたらしい ボトル','のこり はんぶん','あと ちょっぴり','ぷすっ','ちょうど いい！','マヨまみれ！','まだ でない…'],
+ ['ひきどを あける',2,'かるい ふすま','きの ひきど','サビて かたい！','ガタガタ','すきま だけ…','あいたー！','あけすぎ！'],
+ ['たこやき',0,'とろとろ','カリッと やけた','カチカチに こげた','いただきます！','ぐしゃっ','そこまで！？','つるんっ'],
+ ['ちゅうしゃけん',1,'もう ぬけそう','はんぶん でてる','つまってる！','プップー！','しゅっぱつ！','きかい ごと！？','ぬけない！'],
+ ['おふろの いす',0,'ちいさな いす','ふつうの いす','かたい バネいす','ほっ…','つるん！','おじゃまします…','こしが うく！'],
+ ['トイレの つまり',2,'かみ ひとつ','かみ が いっぱい','なにか いるぞ…','きゅっ','あふれる〜！','タコだったの！？','みずびたし！']
+]
+const ui=$('kgUI'),sizes=['小','中','大'],band=db=>db>=cfg.kgBig?2:db>=cfg.kgMid?1:0
+scenes.forEach(([name],i)=>$('kgStage').append(new Option((i+1)+'　'+name,i)))
+function update(k){
+ if(k==='kgBig')cfg.kgMid=Math.min(cfg.kgMid,cfg.kgBig-4)
+ else cfg.kgBig=Math.max(cfg.kgBig,cfg.kgMid+4)
+ for(const [key,id] of [['kgMid','kgM'],['kgBig','kgB']]){
+  $(key).value=cfg[key];$(id).textContent=cfg[key]+' dB'
+ }
+}
+function button(label,fn,on=false){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.classList.toggle('on',on);ui.append(b);return b
+}
+function init(r){
+ r.stage=Math.max(0,cfg.kgStage);r.repeat=cfg.kgStage>=0;r.kstate='menu';r.points=0;r.cleared=new Set()
+ ui.hidden=false;ui.replaceChildren();ui.className='menu'
+ $('word').textContent='いいかげんにしなさい！'
+ if(r.repeat){ui.className='';r.kstate='preview';goal(r);$('msg').textContent='この ばめんを くりかえす';return}
+ const select=i=>{
+  r.stage=Math.max(0,i);r.repeat=i>=0;r.single=r.repeat
+  Array.from(ui.children,(b,j)=>{const on=j===(i<0?10:i);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})
+  $('msg').textContent=i<0?'ぜんぶ あそぶ ・ 10ばめん':scenes[i][0]+' を くりかえす'
+ }
+ scenes.forEach(([name,h],i)=>{
+  const b=button(name,()=>select(i)),cv=document.createElement('canvas')
+  cv.width=320;cv.height=144;b.prepend(cv)
+  const c=cv.getContext('2d');c.scale(1/3,1/3);c.translate(0,-50)
+  paint(c,{stage:i,goal:h},0,0)
+ })
+ button('ぜんぶ あそぶ　／　10 ばめん',()=>select(-1))
+ select(-1)
+}
+function goal(r){
+ r.goal=cfg.kgGoal<0?scenes[r.stage][1]:cfg.kgGoal===3?(r.lastGoal==null?Math.floor(Math.random()*3):(r.lastGoal+1+Math.floor(Math.random()*2))%3):cfg.kgGoal
+}
+function controls(r){
+ ui.replaceChildren();ui.className=''
+ if(cfg.kgStage<0&&!r.demo){
+  button(r.repeat?'✓ くりかえし中':'↻ くりかえす',()=>{r.repeat=!r.repeat;controls(r)},r.repeat)
+  if(r.kstate==='result'){
+   button('もういちど',()=>begin(r,true))
+   if(r.single||r.repeat)button('ばめんを えらぶ',()=>cancel?.())
+   else button(r.stage===9?'けっかを みる':'つぎへ ▶',()=>next(r),true)
+  }
+ }
+}
+function begin(r,same=false){
+ if(!same)goal(r)
+ Object.assign(r,{kstate:'intro',age:0,kpeak:-Infinity,releaseTime:0,actual:null,voice:false,gap:1,streak:0,strong:0,off:0,volume:0})
+ $('word').textContent=scenes[r.stage][0];$('msg').textContent='よく みてね'
+ controls(r)
+}
+function next(r){
+ r.lastGoal=r.goal
+ if(r.repeat)return begin(r,cfg.kgGoal!==3)
+ if(r.stage<9){r.stage++;begin(r);return}
+ r.kstate='finish';ui.replaceChildren()
+ if(!r.repeat&&cfg.kgStage<0)bell(880,0,.2)
+ button('もう１しゅう',()=>{r.stage=r.points=0;r.cleared=new Set();begin(r)},true)
+ $('msg').textContent='おしまい！　やめる で ばめんえらびへ'
+}
+// Timed foley, routed through the same output bus as the other games.
+function sound(r,late){
+ if(!cfg.volume)return
+ const ctx=audio(),now=ctx.currentTime
+ function slide(f,to,d,delay=0,type='triangle'){
+  const oscillator=ctx.createOscillator(),gain=ctx.createGain(),t=now+delay
+  oscillator.type=type
+  oscillator.frequency.setValueAtTime(f,t);oscillator.frequency.exponentialRampToValueAtTime(to,t+d)
+  gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(cfg.volume*.0018,t+.014);gain.gain.exponentialRampToValueAtTime(.0001,t+d)
+  oscillator.connect(gain);gain.connect(gameOutput(ctx));oscillator.start(t);oscillator.stop(t+d)
+ }
+ const big=r.actual===2
+ if(late){
+  if(r.ok&&cfg.kgMode!==2){[523,659,784,1047].forEach((f,i)=>bell(f,i*.095,.14));return}
+  if(!r.ok&&cfg.kgMode!==2)slide(325,97,.47)
+  return
+ }
+ switch(r.stage){
+  case 0:slide(big?280:140,50,.26);if(!r.ok&&!r.goal)for(let j=0;j<2;j++)slide(713,390,.34,.21+.36*j);break
+  case 1:slide(227,big?1350:577,.45);slide(250,58,.2,.52);break
+  case 2:slide(90,540,.25);slide(620,150,.3,.2);break
+  case 3:for(let k=0;k<3;k++)slide(211,big?48:122,.18,k*.16);break
+  case 4:case 9:for(let k=0;k<4+r.actual*2;k++)slide(159+k*32,640+k*47,.13,k*.08,'sine');break
+  case 5:for(let k=0;k<6;k++)slide(115+k*21,96,.12,k*.065);break
+  case 6:slide(450,88,.18);slide(970,314,.11,.24);break
+  case 7:if(r.actual<r.goal){for(let k=0;k<2;k++){slide(392,368,.28,k*.32);slide(490,477,.28,k*.32)}}else slide(big?316:663,big?50:818,.28);break
+  case 8:slide(553,big?60:230,.42);if(!r.ok)slide(178,49,.38,.43);break
+ }
+}
+function step(r,x,dt){
+ if(r.kstate==='menu'||r.kstate==='preview'){begin(r,r.kstate==='preview');return false}
+ const last=r.age;r.age+=dt
+ if(r.kstate==='intro'&&r.age>.85){
+  r.kstate='wait';r.age=0
+  $('msg').textContent=r.demo?'おためし':manualMode()?'先生の判定を まっています':'「あっ」と ひとこえ！'
+ }else if(r.kstate==='wait'){
+  if(r.demo&&r.age>.85)r.actual=r.goal
+  else if(!r.demo&&x.start&&proxyRunner)r.actual=[12,26,44].indexOf(x.level)
+  else if(x.solid&&x.controlDb!=null){r.kpeak=Math.max(x.controlDb,r.kpeak);r.releaseTime=0}
+  else if(isFinite(r.kpeak)&&(r.releaseTime+=dt)>.19)r.actual=band(r.kpeak)
+  if(r.actual!=null){
+   r.kstate='act';r.age=0;r.ok=r.goal===r.actual
+   $('msg').textContent='こえ　'+sizes[r.actual]+(isFinite(r.kpeak)?'　'+(Math.floor(r.kpeak*10)/10)+' dB':'')
+   bell(290+r.actual*90,0,.09)
+   if(!r.demo){
+    if(proxyRunner)countProxy();else stat().attempt++
+    if(r.ok&&cfg.kgMode!==2)stat().win++
+    prev=scenes[r.stage][0]+' ／ '+$('msg').textContent+(cfg.kgMode===2?' ／ 自由':' ／ ねらい '+sizes[r.goal]+(r.ok?' ○':' 再挑戦'))
+    persist()
+   }
+  }
+ }else if(r.kstate==='act'){
+  const brief=!r.ok&&cfg.kgMode===1
+  if(last<.48&&r.age>=.48)sound(r,false)
+  if(last<2.39&&r.age>=2.39)sound(r,true)
+  if(r.age>(brief?1.05:3.3)){
+   if(r.demo)return true
+   r.kstate='result';r.age=0
+   if(r.ok){r.cleared.add(r.stage);r.points=r.cleared.size}
+   controls(r)
+  }
+ }else if(r.kstate==='result'&&r.repeat&&r.age>1.6)next(r)
+ return false
+}
+// Illustration coordinates 960 × 540, hands and props share stage coordinates.
+function brush(c){
+ const ink='#40243a',skin='#ffbf87',gold='#ffcc3e',red='#e24239',wood='#995342',milk='#fff8dc',blue='#2164ae'
+ c.lineJoin=c.lineCap='round'
+ function finish(f,s,w){if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+ function box(x,y,w,h,f,s=ink,r=6,l=4){c.beginPath();c.roundRect(x,y,w,h,r);finish(f,s,l)}
+ function oval(x,y,a,b,f,s=ink,w=4,angle=0){c.beginPath();c.ellipse(x,y,a,b,angle,0,2*pi);finish(f,s,w)}
+ function path(points,f,s=ink,w=4){c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);if(f)c.closePath();finish(f,s,w)}
+ const line=(p,s=ink,w=4)=>path(p,null,s,w)
+ function group(x,y,a,s,fn){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);fn();c.restore()}
+ function label(t,x,y,n,f=milk,s=ink,w=6,max=920){
+  c.font='1000 '+n+'px "Hiragino Maru Gothic ProN",sans-serif';c.textAlign='center';c.textBaseline='middle'
+  if(s){c.lineWidth=w;c.strokeStyle=s;c.strokeText(t,x,y,max)}
+  c.fillStyle=f;c.fillText(t,x,y,max)
+ }
+ function star(x,y,r,f=gold,n=5){
+  let p=[];for(let i=0;i<2*n;i++){const a=pi*i/n-pi/2,d=i%2?r*.48:r;p.push(x+d*Math.cos(a),y+d*Math.sin(a))}
+  path(p,f,ink,2)
+ }
+ function suit(fn){
+  fn();c.save();c.clip()
+  for(let i=-1200;i<1300;i+=54){
+   line([i,-400,i-220,600],'#ec187f',16)
+   line([i+16,-400,i-204,600],gold,9)
+  }
+  c.restore();fn(true)
+ }
+ function head(x,y,a,s,face,old=false){
+  group(x,y,a,s,()=>{
+   for(let d of [-1,1]){
+    oval(59*d,-7,14,31,'#e2d9ca');oval(62*d,13,11,16,skin)
+   }
+   oval(0,0,61,67,skin);oval(-18,-48,21,6,'#ffe1b3',null,0,-.2)
+   for(let j=0;j<2;j++)line([-21,-31+j*6,0,-28+j*6,20,-31+j*6],'#b96a4f',1.6)
+   const shocked=face===2,happy=face===1
+   for(let d of [-1,1]){
+    const u=d*25
+    oval(u,17,16,7,'#f68b6b',null)
+    if(happy)line([u-10,2,u,-5,u+10,2],ink,5)
+    else{
+     oval(u,0,shocked?16:12,shocked?19:9,'white',ink,3);oval(u+(shocked?0:5),0,shocked?3:5,shocked?4:7,ink,null)
+    }
+    oval(u,-(shocked?24:14),20,6,'white',ink,2.5,d*(shocked?.42:happy?0:-.36))
+   }
+   oval(0,39,happy?23:13,shocked?21:happy?13:6,ink,null)
+   oval(0,shocked?51:43,10,shocked?6:3,'#fa6868',null)
+   for(let d of [-1,1]){
+    c.save();c.scale(d,1);c.beginPath();c.moveTo(0,15);c.bezierCurveTo(21,9,25,34,54,14);c.bezierCurveTo(45,42,15,39,0,28);finish('#fff9eb',ink,3);c.restore()
+   }
+   oval(0,13,13,9,'#ed916a',ink,2)
+   if(shocked)path([-61,-49,-73,-20,-64,-13,-55,-20],'#68e8ff',ink,2)
+   if(old)oval(0,-57,36,13,'#fff',ink,3)
+  })
+ }
+ // Pose in jacket coordinates. A target can steer an arm but cannot stretch it.
+ function boss(x,y,a,s,face,hand1,hand2,knee=0,stride=0){
+  const co=Math.cos(a),si=Math.sin(a)
+  function arm(d,h){
+   const u=d*49,v=-35
+   const tx=h?((h[0]-x)*co+(h[1]-y)*si)/s:d*75
+   const ty=h?((h[1]-y)*co-(h[0]-x)*si)/s:73
+   const dx=tx-u,dy=ty-v,dist=Math.hypot(dx,dy)
+   const reach=Math.max(21,Math.min(119.8,dist)),angle=Math.atan2(dy,dx)
+   const bend=Math.acos(reach/120)
+   // A reaching arm bends down. The free arm hangs outside the jacket.
+   const upper=angle+(h?(d<0&&tx<u?-1:1):-d)*bend
+   const ex=u+60*Math.cos(upper),ey=v+60*Math.sin(upper)
+   const hx=u+reach*Math.cos(angle),hy=v+reach*Math.sin(angle)
+   const lower=Math.atan2(hy-ey,hx-ex)
+   const p=[u,v,ex,ey,hx-12*Math.cos(lower),hy-12*Math.sin(lower)]
+   line(p,ink,37);line(p,blue,30)
+   function sleeve(X,Y,theta,n){
+    group(X,Y,theta,1,()=>{
+     for(let i=0;i<n;i++){
+      const off=9+i*23
+      line([off-4,13,off+4,-13],'#ef2182',9)
+      line([off+4,13,off+12,-13],gold,5)
+     }
+     if(n===2)box(41,-14,10,28,milk,ink,3,2)
+    })
+   }
+   sleeve(u,v,upper,3);sleeve(ex,ey,lower,2)
+   group(hx,hy,lower,1,()=>{
+    oval(0,0,16,15,skin,ink,3)
+    oval(-4,-10,10,6,skin,ink,2,-.2)
+    for(const t of [1,7])line([8,t,14,t-1],'#bc6548',1.6)
+   })
+  }
+  group(x,y,a,s,()=>{
+   for(let d of [-1,1]){
+    const leg=[d*23,42,d*36+knee+d*stride*14,86-knee*.52,d*40+knee+d*stride*23,141-knee*.85-Math.max(0,stride*d)*13]
+    line(leg,ink,39);line(leg,blue,31);line(leg,'#e91c85',13);line(leg.map((v,i)=>i%2?v:v+10),gold,5)
+    oval(leg[4]+7,leg[5],27,11,'#f37b21')
+   }
+   // Far sleeve goes behind the torso, the near sleeve crosses in front.
+   arm(1,hand2)
+   suit(out=>path([-49,-49,-23,-57,23,-57,49,-49,44,10,52,59,18,66,0,52,-18,66,-52,59,-44,10],out?null:blue))
+   path([-34,-48,34,-48,19,50,0,60,-22,50],'#842c92')
+   for(const d of [-1,1])path([d*35,-49,d*44,-20,d*30,-16,d*38,-8,d*15,27,d*23,-49],'#4369bb',ink,2)
+   path([-17,-47,17,-47,6,-29,15,5,0,24,-13,5,-6,-29],'#c5f332')
+   for(let i=0;i<2;i++)oval(0,33+13*i,3,3,gold,null)
+   arm(-1,hand1)
+   head(0,-109,.07,1,face)
+  })
+ }
+ function kid(x,y,s,face,hair=0){
+  group(x,y,0,s,()=>{
+   box(-45,7,90,93,hair?'#ec7866':'#4fafab',ink,30)
+   oval(0,-24,54,59,hair===2?'#dfddd0':'#583543')
+   oval(0,-14,46,44,skin)
+   if(!hair)oval(0,-60,10,9,wood)
+   for(let d of [-1,1]){
+    if(face===1)line([d*19-9,-10,d*19+9,-10])
+    else oval(d*19,-11,face?7:4,face?10:5,ink,null)
+    oval(d*28,2,9,4,'#ed8469',null)
+   }
+   oval(0,10,face===2?16:5,face===2?14:4,ink,null)
+  })
+ }
+ return {ink,skin,gold,red,wood,milk,blue,box,oval,path,line,group,label,star,head,boss,kid}
+}
+function paint(c,r,t,clock){
+ const {ink,skin,gold,red,wood,milk,blue,box,oval,path,line,group,label,star,head,boss,kid}=brush(c)
+ const i=r.stage,h=r.goal,v=r.actual,ok=v===h,low=v!=null&&v<h,high=v>h
+ const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const at=(x,d=.35)=>ease((t-x)/d)
+ const p=at(.08,.48),q=at(.56,.62),z=at(1.2,.6),end=at(1.9,.6),arc=Math.sin(pi*q)
+ const force=(v??0)+1,j=Math.sin(t*56)*Math.sin(pi*p)*force*4
+ const idle=Math.sin(clock*3)*3*(1-p),face=p<.6?0:ok?1:2
+ const bg=['#fbd6a6','#fcaa65','#7ce2f0','#ace0ce','#fbe2ac','#ffe4b2','#463268','#86dff6','#94e0de','#c2e9ff'][i]
+ const wall=c.createLinearGradient(0,0,0,430);wall.addColorStop(0,bg);wall.addColorStop(1,milk)
+ box(-10,-10,980,560,wall,null)
+ for(let k=0;k<14;k++)box(k*74,0,5,360,'#ffffff2a',null)
+ const floor=i===2?'#b97247':i===7?'#67728a':i>=8?'#5ebcbc':'#cf9266'
+ box(-10,333,980,220,floor,null)
+ for(let k=-7;k<8;k++)line([480+k*85,333,480+k*148,550],'#42283b35',3)
+ for(let y of [350,396,467])line([0,y,960,y],'#42283b30',3)
+ function windowPane(x,y,w=202){
+  box(x,y,w,183,'#89d8ed',wood,4,12)
+  for(let k=0;k<4;k++)oval(x+30+k*45,y+135,33,40,k%2?'#4ba477':'#92c355',null)
+  line([x+w/2,y,x+w/2,y+183],wood,9);line([x,y+77,x+w,y+77],wood,8)
+  box(x-12,y+175,w+24,16,milk,wood)
+ }
+ function spray(x,y,a,color,count=18,range=200){
+  if(a<=0||a>=1)return
+  for(let k=0;k<count;k++){
+   const d=k*2.4,rad=range*(.58+.42*Math.sin(k*78)**2)*a
+   oval(x+rad*Math.cos(d),y+rad*Math.sin(d)-125*Math.sin(pi*a)+80*a*a,5+5*(1-a),5+10*(1-a),color,ink,1,d)
+  }
+ }
+ function counter(){
+  box(44,393,880,152,wood);box(25,369,910,37,'#ffce82')
+  for(let k=0;k<8;k++)box(72+k*106,424,82,90,'#733849',null)
+ }
+ function dish(x,y){
+  oval(x,y,158,33,'#90bce0');oval(x,y-10,163,31,'white');oval(x,y-10,134,22,'#b7e2e8',blue,3)
+ }
+ function impact(x,y,a){
+  if(a<=0||a>=1)return
+  group(x,y,.3,Math.sin(pi*a),()=>star(0,0,88,gold,12))
+ }
+ const jump=(x,y,rad,a)=>{for(let k=0;k<5;k++)star(x+rad*Math.cos(a+k*1.26),y+rad*.55*Math.sin(a+k*1.26),11)}
+ if(![2,6,7,8,9].includes(i))windowPane(43+j,102)
+ oval(364,424,186,16,'#45263d34',null)
+ switch(i){
+ case 0:{
+  const fly=high&&v===2?q:0,sh=high?Math.sin(t*48)*12*arc:0
+  box(472,80,240,330,wood);box(488,95,208,315,h===2?'#90c9e1':'#704951')
+  if(h===1){box(507,125,170,100,'#226858');label('1 + 2',592,175,30)}
+  if(h===2)for(let k=0;k<7;k++){let x=695-(clock*180+k*79)%212;line([x,122+k*32,x+52,114+k*32],milk,4)}
+  const close=p*(low?.32:1)-q*(low?.23:0)
+  group(588+sh+fly*290,252-180*Math.sin(pi*fly),fly*4,1,()=>{
+   const w=45+160*close
+   box(-103,-155,w,310,h===1?'#549e8c':'#cd7746')
+   for(let k=0;k<2;k++)box(-93,-141+k*144,w-20,123,'#ffce82',wood)
+   oval(w-120,15,10,10,gold)
+  })
+  if(!h){
+   kid(793+sh,286,.91,high&&p>.8?2:1)
+   box(685,314,225,87,'#f997a0',ink,25)
+   for(let k=0;k<6;k++)box(702+k*36,325,12,65,milk,null)
+   if(high){spray(790,301,q,'#71ddff');if(z>0)kid(901,527-z*253,1.2,0,1);if(z>.7)label('……',873,134,38)}
+   else label('Z z z',834,170+idle,32)
+  }
+  const walk=close*(1-fly)
+  boss(385+walk*154,283+idle,.06+p*.09-q*.14,.92,face,null,[513+walk*157,267+fly*36],0,Math.sin(walk*3*pi))
+  if(high)impact(630,230,q)
+  break
+ }
+ case 1:{
+  const x=550+55*q,y=346-p*60-159*arc+q*59,stuck=high?at(.48,.53)-at(2,.34):0
+  kid(826,275,1.18,high&&q>.3?2:0,1)
+  const lift=p-q
+  boss(348,294+idle,.09-.08*lift,.98,high&&end>.2?2:face,[399,318-52*lift],[470,303-70*lift])
+  counter();box(176,345,621,51,'#414655',ink,13)
+  for(let k=0;k<2;k++)group(399+71*k,318-15*k-lift*(52+18*k),.28-.9*p+.5*q,1,()=>{
+   box(0,-8,91,16,wood);box(85,-20,79,44,'#cde3e5')
+  })
+  const px=high?x-238*at(1.85,.47):x,py=high?y*(1-stuck)+100*stuck-202*at(2,.34):y
+  group(px,py,low?.55*q:pi*q,1,()=>{
+   c.scale(.65+.35*h,.9)
+   for(let k=0;k<(low?2:1);k++)group(low?40-k*63:0,-k*28,low?k*1.7*q:0,1,()=>{
+    oval(0,0,low?65:122,27,'#d2792e');oval(0,-7,low?63:120,21,'#843b24')
+    for(let l=-4;l<=4;l++){const u=l*(low?11:22);line([u-6,-18,u+5,3],milk,6);oval(u,-8+8*Math.sin(l),5,3,'#7fb646',null)}
+   })
+  })
+  if(high){box(365,75,410,12,wood);impact(px,99,at(1,.25));spray(px,157,end,'#ac5327');if(t>2.4)jump(333,169,102,clock)}
+  break
+ }
+ case 2:{
+  oval(80,350,310,168,'#70bb64',null);oval(800,341,391,192,'#90cb65',null)
+  for(let k=0;k<4;k++)line([0,360+k*50,960,360+k*50],'#894531',11)
+  const run=ok&&h===2?end:0,slip=low&&v===1
+  const x=549+j+run*285+high*z*450,y=358-(slip?107*(p-q):low?9*p:185*q+arc*118)-run*Math.abs(Math.sin(t*22))*21
+  const spin=ok&&h===2?q:0
+  const pull=slip?p-q:low?0:p
+  const release=at(.49,.18)*(low?0:1)
+  const bx=430+j*(1-q)-q*(low?0:173),by=311+idle-34*pull-64*arc*(ok?1:0)
+  const tilt=.19-.19*pull-spin*2*pi
+  function grasp(d){
+   const u=d*102,w=34
+   const freeX=bx+.94*(u*Math.cos(tilt)-w*Math.sin(tilt)),freeY=by+.94*(u*Math.sin(tilt)+w*Math.cos(tilt))
+   return [(d===1?551:484)+j,315-60*pull].map((n,k)=>n*(1-release)+(k?freeY:freeX)*release)
+  }
+  boss(bx,by,tilt,.94,spin>.3?2:face,grasp(-1),grasp(1),31*(1-pull))
+  if(release<1)line([x,y,515+j,318-60*pull], '#49a658',12*(1-release)+.01)
+  c.save();c.beginPath();c.rect(0,0,960,low||!v&&!ok?370:480);c.clip()
+  group(x,y,high?z*6:0,.7+h*.24,()=>{
+   for(let d of [-1,1]){
+    oval(24*d,-49,19,53,'#49a658',ink,4,d*.67)
+    if(ok&&h===2&&z>.3)line([0,144,d*29,169+d*Math.sin(t*22)*24,d*47,180+d*Math.sin(t*22)*24],ink,9)
+   }
+   oval(0,67,44,86,milk)
+   line([0,152,-9,168])
+   if(q>.5)for(let d of [-1,1])oval(17*d,49,5,9,ink,null)
+  })
+  c.restore();oval(554,382,128,29,'#a55839',null);oval(554,377,99,16,'#783822',null)
+  spray(557,350,q,wood)
+  break
+ }
+ case 3:{
+  windowPane(669,101)
+  const sink=high&&v===2?q:0,tea=high&&v===1
+  oval(637,426,155,28,sink?'#381e2a':'#7459ae')
+  boss(416,281+idle,.04+.09*p,.95,face,null,[548,190+56*p+14*Math.sin(t*15)*arc])
+  group(637+high*j,300+sink*172+at(.45,.3)*13,tea?q*.2:0,1,()=>{
+   box(-108,70,216,52,'#9174c4',ink,26);box(-90,-54,180,129,'#47778f',ink,40)
+   path([-50,-50,0,26,50,-50],milk);head(0,-103,0,1,p>.7?ok?1:2:0,true)
+   box(61,-44,47,57,'#aff0db');oval(86,-43,23,6,'#638448')
+   for(let d of [-1,1])for(let k=0;k<h;k++)star(d*(69+k*13),-53,11)
+  })
+  if(sink)box(478,430,323,154,floor,null)
+  if(tea){spray(668,222,q,'#88c653',38,320);if(z>.1)oval(427,196,31*z,21*z,'#95bf55',null)}
+  if(sink)spray(641,414,q,wood)
+  if(ok&&q>.5)label('♪　♫',799,139+idle,44,gold)
+  break
+ }
+ case 4:{
+  kid(721,285,1,high&&q>.2?2:0,1);kid(860,312,.8,high&&q>.2?2:0)
+  boss(343+j*.3,282+idle,.08,1,face,null,[456+12*p,197])
+  counter();dish(562,375)
+  for(let k=0;k<8;k++)oval(470+k*25,350-Math.sin(k*.45)*26,35,23,k%2?'#ffe09a':'#f8c863',wood,2)
+  group(505,201,.28,1,()=>{
+   c.scale(1-.25*p,1);box(-53,-92,106,167,'#fff7d9',ink,43)
+   box(-42,-75+h*41,84,129-h*41,'#ffd96b',null,20)
+   box(-53,-16,106,43,red);label('マヨ',0,5,22);box(-20,70,40,30,red)
+  })
+  if(ok||high){
+   if(q>0&&z<1)line([479,295,517+51*Math.sin(t*16),296+43*q],milk,high?35:11)
+   for(let k=0;k<11*q;k++)line([459+k*18,333+17*Math.cos(k*.69),477+k*18,355+13*Math.cos(k*.69)],milk,10)
+   if(high){
+    spray(530,321,z,milk,63,480)
+    for(let [x,y] of [[351,179],[720,258],[856,287]])if(z)for(let k=-2;k<=2;k++)oval(x+k*17,y-21,16*z,(24+12*Math.sin(k))*z,milk,null)
+   }
+  }else if(low)spray(482,293,q,'#fff',5,56)
+  break
+ }
+ case 5:{
+  box(423,85,418,344,wood);box(448,104,373,311,'#472945')
+  kid(498,260,1.4,p>.7?2:0,2)
+  for(let k=-3;k<=3;k++)line([498+k*15,182,498+k*21,156-q*64],'#eee6de',13)
+  const slide=low?(v?64:8):high?395:230,x=435+slide*p+j
+  box(x,95,396,328,h===0?milk:h===1?'#c68854':'#64737a')
+  for(let k=0;k<7;k++)box(x+18+k*54,111,39,294,h===2?'#879094':'#ffdb9a',wood)
+  if(h===2)for(let k=0;k<14;k++)oval(x+32+k*24,129+k*89%229,11,16,'#ae6646',null)
+  box(x+18,205,25,83,ink)
+  boss(x-96,290+idle,.08*p,.93,face,null,[x+29,243],0,Math.sin(p*4*pi))
+  if(ok||high)spray(703,170,q,milk)
+  break
+ }
+ case 6:{
+  for(let k=0;k<10;k++){
+   box(26+k*94,83,69,101,k%2?red:milk,ink,29);label('たこやき'[k%4],60+k*94,130,36)
+  }
+  const pierce=high&&v===2?q:0
+  const eat=z*ok,stickX=505-57*eat,stickY=210+56*p+29*pierce-7*eat
+  boss(367+18*pierce,304+idle+12*pierce,.1+.12*pierce,.98,face,null,[stickX,stickY])
+  counter()
+  if(pierce){
+   box(508,387,307,146,'#3c2533')
+   for(let d of [-1,1])oval(662+d*65,466,29,53,wood)
+   oval(662,470,68,60,'#bc7742')
+   for(let d of [-1,1]){oval(662+d*24,452,15,20,'white');oval(655+d*24,445,6,10,ink,null)}
+   oval(662,479,15,11,ink)
+  }
+  box(456,317,350,51,'#ffd693')
+  const color=['#fdab45','#c86423','#673732'][h]
+  for(let k=0;k<3;k++){
+   const take=k===0?ok?z:low?-arc*.32:0:0
+   const x=549+k*95-take*173,y=318-take*82-79*Math.sin(pi*take)
+   if(k===0&&ok&&z>.97){if(t>2)label('♪',381,137+idle,44,gold);continue}
+   group(x,y,0,1,()=>{
+    if(!k&&high)c.scale(1+.3*q,1-.72*q)
+    oval(0,0,45,42,color);oval(0,-16,42,19,'#8d3025')
+    line([-31,-9,-24,-27,-13,-7,0,-25,12,-6,26,-24,32,-8],milk,5)
+   })
+  }
+  line([stickX,stickY,551-173*eat,260+47*p+164*pierce-72*eat-79*Math.sin(pi*eat)],wood,7)
+  if(high)spray(559,306,q,gold)
+  break
+ }
+ case 7:{
+  for(let k=0;k<11;k++)box(94*k,132+k%4*36,91,209,'#7394ae','#557494')
+  for(let k=0;k<5;k++)line([0,368+k*36,960,368+k*36],'#ffffff50',4)
+  const drive=ok?end*990:0,yank=high?q:0
+  group(0,0,0,1,()=>{
+   c.translate(drive,0)
+   box(114,186,359,211,'#adeaf1',ink,52)
+   boss(381+19*p-64*q,293+idle,.13-.21*yank,.86,face,null,[505+23*p-106*q,285-20*q])
+   box(75,297,483,115,red,ink,34);box(458,322,89,38,gold)
+   for(let k of [165,454]){oval(k,408,44,44,ink);oval(k,408,26,26,'#ddd')}
+  })
+  group(830,330,pi+pi*.49*z*ok,1,()=>{
+   box(0,-18,310,36,milk)
+   for(let k=0;k<6;k++)box(12+49*k,-15,25,30,red,null)
+  })
+  box(794,310,64,134,gold)
+  group(620-143*yank+j,312-104*arc*high,-.26*yank,1,()=>{
+   box(-72,-135,144,247,'#36557b');box(-57,-116,114,79,blue);label('Ｐ',0,-76,58)
+   box(-74,-30,148,116,gold);box(-54,-13,106,21,ink)
+   box(-132+h*17-(ok?q*94:0)+drive,-30-(ok?q*33:0),118-h*17,36,milk)
+  })
+  if(low)for(let k=0;k<3;k++){const x=-430+q*615-k*63
+   box(x-107,246+k*53,97,79,'#cff5ff');box(x-122,282+k*53,145,61,k===1?gold:blue)
+   oval(x-10,344+k*53,16,16,ink);label('プー',x,135+k*31+idle,27)}
+  break
+ }
+ case 8:{
+  for(let k=0;k<13;k++)for(let l=0;l<5;l++)box(k*75,l*72,75,71,'#93deda','#d8fff7',3,2)
+  const fall=high&&v===2?z:0,slip=high&&v===1?q:0
+  c.save();c.translate(0,-405*fall)
+  box(490,285,427,158,milk,ink,44);oval(702,291,211,27,'#4dcce8')
+  group(364,381+fall*44,slip*2,1-.62*fall,()=>{
+   if(slip)return
+   box(-74,-48,148,97,'#ec8334');box(-85,-59,170,33,gold)
+   for(let k=0;k<h;k++)line([-44+k*75,-19,-15+k*75,-5,-44+k*75,9,-15+k*75,25],milk,6)
+  })
+  box(-15,500,990,446,'#ffc582')
+  box(170,686,255,151,ink);box(180,697,235,127,blue)
+  label('おてんき',294,721,27);oval(297,776,29,29,gold)
+  if(fall){oval(468,514,144,23,ink);line([345,512,315,533,336,552,288,594],wood,7)}
+  if(slip)group(440-slip*210,381-arc*110,slip*8,1,()=>box(-67,-48,134,89,'#ec8334'))
+  kid(122,810,1.2,2,1);kid(846,804,1.2,2)
+  boss(368+slip*312+fall*170,229+idle+40*p+fall*488-88*arc*high-low*q*54,slip*1.4+.08,.86,face,null,null,p*64)
+  if(fall)for(let d of [-1,1])group(454+d*104,487+fall*292,d*1.4*fall,.72,()=>box(-55,-24,110,48,'#ec8334'))
+  if(slip){spray(640,304,z,'#8defff',36,290);box(507,315,391,114,milk,null,24)}
+  if(fall){spray(416,515,z,wood);spray(450,816,end,wood);label('えっ？',806,636,40)}
+  c.restore()
+  break
+ }
+ case 9:{
+  for(let k=0;k<10;k++)for(let l=0;l<4;l++)box(k*99,l*86,98,85,'#c4dced','#f3fff9',0,2)
+  box(705,123,144,201,milk);box(731,144,71,18,blue)
+  box(568,304,156,129,milk);oval(635,300,181,108,milk);oval(635,266,187,55,'white')
+  const spill=high||low&&v===1,water=265-(spill?55*q:0)
+  oval(635,water,152*(1-.65*z*ok),37,'#5fccde')
+  for(let k=0;k<1+h*4;k++)oval(528+k*72%220,water+12*Math.sin(k),17,10,milk)
+  const theft=ok&&h===2?z:0
+  const grip=586+j,handle=278+28*p-26*q*ok
+  const handleAngle=-1.31+theft*2.61
+  const hold=(n,d)=>[grip-.966*n+(d*63-87)*theft,handle-.258*n+65*theft]
+  group(grip+theft*112,handle-53*theft,handleAngle,1,()=>{
+   box(-11,-155,22,160,'#cb8847')
+  })
+  boss(394+j,269+idle+32*p-28*q*ok,.06+.05*p-.11*q,.96,ok&&h===2&&z>.5?2:face,hold(141,-1),hold(72,1))
+  group(grip+theft*112,handle-53*theft,theft*1.3,1,()=>{
+   oval(0,0,51,38,red);box(-61,0,122,23,red)
+  })
+  if(spill){spray(613,245,z,'#7cdafa',48,310);oval(617,433,305*z,22,'#63d8fa',null)}
+  if(h===2){
+   let tip=[695+79*theft,233-160*theft]
+   const tentacle=[603,264,646,211,704,223,...tip]
+   line(tentacle,ink,38);line(tentacle,'#ec5760',30)
+   for(let k=0;k<5;k++)oval(694+theft*k*16,218-theft*k*28,9,7,'#ffb693',ink,2)
+   if(theft){
+    oval(547,291-94*end,64*end,78*end,red)
+    for(let d of [-1,1])oval(547+22*d,286-94*end,5*end,10*end,ink,null)
+    oval(546,315-94*end,18*end,17*end,'#fb9b81')
+   }
+  }
+  break
+ }
+ }
+ if(t>0){
+  if(ok&&cfg.kgMode!==2&&t>1.3)for(let k=0;k<38;k++){
+   const u=(t-1.3)*.58
+   group((k*133+31*Math.sin(k+u*9))%960,480*u-k%6*45,u*14+k,1,()=>box(-5,-10,10,21,[gold,red,blue,milk][k%4],null,1))
+  }
+  const scene=scenes[i]
+  const text=high&&i===1&&t>2.28?'おこのみぼうし！':ok?(['','',h===2?'':'ぬけた！','','','','','','',h===2?'':'ながれた！'][i]||scene[5+scene[1]]):
+   (low&&v<scene[1]||high&&v>scene[1]?scene[5+v]:scene[8])
+  if(t>.68)group(i===3?310:480,422+8*Math.sin(t*7),-.043,1+.2*Math.sin(pi*at(.68,.36)),()=>label(text,0,0,43,ok?gold:milk,ink,9))
+ }
+}
+function draw(c,thumb,clock){
+ const {width:w,height:h}=c.canvas,r=gameRun
+ const {ink,gold,milk,red,box,label,boss,star,group}=brush(c)
+ const cover=thumb||r.kstate==='menu'||r.kstate==='finish'
+ c.setTransform(w/960,0,0,h/540,0,0)
+ box(-2,-2,964,544,ink,null)
+ for(let k=0;k<17;k++)group(480,270,k*pi/8.5,1,()=>{c.beginPath();c.moveTo(0,0);c.lineTo(940,-87);c.lineTo(940,87);c.fillStyle=cover?'#772641':'#522e43';c.fill()})
+ if(thumb){
+  c.scale(1,1.35);boss(450,371,-.1,1.97,2,[172,155],[717,168])
+  for(const d of [-1,1]){star(450+330*d,228,73);label(d<0?'！':'？',461+283*d,72,116,gold)}
+  return
+ }
+ const portrait=h>w*.7
+ if(r.kstate==='menu'){
+  if(portrait)c.setTransform(w/960,0,0,w/960,0,0)
+  if(castImages[4])c.drawImage(castImages[4],45,6,167,276)
+  label('いいかげんにしなさい！',535,57,55,gold,ink,10)
+  label('スーパーまきとく　・　てんちょうの いちにち',530,108,24)
+  return
+ }
+ const free=cfg.kgMode===2
+ if(r.kstate==='finish'){
+  if(portrait)c.setTransform(w/960,0,0,w/960,0,(h-w*540/960)/2)
+  boss(237,323+Math.sin(clock*6)*10,-.1,1.21,1,[80,153],[395,132])
+  label('おつかれさま！',644,177,62,gold)
+  label(free?'ぜんぶ あそんだよ！':r.points+' / 10 せいこう',646,271,50)
+  for(let k=0;k<10;k++)star(478+k%5*82,343+Math.floor(k/5)*68,32,k<r.points||free?gold:'#885972')
+  return
+ }
+ if(portrait)c.setTransform(w/960,0,0,w/960,0,(h-w*540/960)/2)
+ const act=['act','result'].includes(r.kstate),result=r.kstate==='result'
+ const t=act?(cfg.motion?Math.min(3.3,r.age*(cfg.kgMode===1&&!r.ok?3.15:1)):2.7):0
+ c.save();c.beginPath();c.rect(0,0,960,540);c.clip()
+ paint(c,r,result?3.3:t,clock)
+ c.restore()
+ const title=scenes[r.stage],hint=cfg.kgHint,visible=hint===1&&!free
+ const y=portrait?-52:12
+ box(16,y,928,62,ink,null,22)
+ label((r.stage+1)+'　'+title[0],154,y+31,28,milk,null,0,255)
+ const status=result?(free?'こえ　'+sizes[r.actual]:r.ok?'◎　ぴったり！':sizes[r.actual]+' → '+sizes[r.goal]+' に しよう'):act?'こえ　'+sizes[r.actual]:r.kstate==='wait'?r.demo?'おためし':isFinite(r.kpeak)?'きいてるよ':'どうぞ！':'よく みてね'
+ label(!act&&hint===3?'？':title[2+r.goal],461,y+31,27,gold,null,0,295)
+ if(!act&&visible){
+  label('ねらい '+sizes[r.goal],685,y+24,23,'#9cf7ee',null)
+  for(let k=0;k<3;k++)box(639+k*32,y+43-k*3,26,7+k*3,k<=r.goal?gold:'#785870',null,3)
+ }
+ box(visible&&!act?762:630,y+6,visible&&!act?174:306,50,result&&!free&&!r.ok?red:'#067977',null,17)
+ label(status,visible&&!act?849:783,y+31,26,milk,null,0,visible&&!act?163:282)
+}
+return {init,step,draw,update,band,paint}
+})()
+const fields=['kgStage','kgGoal','kgHint','kgMode','kgMid','kgBig','mirrorLite','frogWait','showWords','mirrorSky','mirrorAmbient','mirrorRain','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
 for(let p of 'ABCDEF')$('profile').add(new Option('児童 '+p,p))
 for(let k of ['ゲームに合わせる',...Object.keys(sets),'自分の写真'])$('category').add(new Option(k,k))
 function training(){
@@ -10667,14 +11303,14 @@ function showGameSettings(){
  const i=gameIndex()
  $('scaleOption').hidden=i<15
  $('scaleEnabled').checked=!!cfg.scales[i]
- for(const [id,index] of Object.entries({frogSettings:18,mirrorSettings:32,hushSettings:31,clawSettings:30,chaseSettings:23,rescueSettings:22,raceSettings:16,beatSettings:27,airSettings:25,movieSettings:28,rainbowSettings:20}))$(id).hidden=i!==index
+ for(const [id,index] of Object.entries({kgSettings:33,frogSettings:18,mirrorSettings:32,hushSettings:31,clawSettings:30,chaseSettings:23,rescueSettings:22,raceSettings:16,beatSettings:27,airSettings:25,movieSettings:28,rainbowSettings:20}))$(id).hidden=i!==index
  $('wordSettings').hidden=i<0||i>=15
- $('courseSettings').hidden=i<0||i===28||i===22||i===32
+ $('courseSettings').hidden=i<0||i===28||i===22||i>=32
  $('course').parentElement.hidden=i<15
  $('rounds').parentElement.hidden=i>=15
  if(i>=0&&i!==28)$(i<15?'rounds':'course').value=courseLength(i)
  $('holdNote').hidden=$('hold').parentElement.hidden=![15,17,25].includes(i)
- $('pass').hidden=g<0||g===30||g===31||g===32
+ $('pass').hidden=g<0||g===30||g===31||g>=32
  showRaceOptions()
  renderRailSpeechComparison()
 
@@ -10779,6 +11415,7 @@ $('reviewSave').onclick=()=>{
 
 function sync(){
  refreshGameMenu()
+ kagen.update()
  for(let k of fields){let b=$(k);if(b.type==='checkbox')b.checked=cfg[k];else b.value=cfg[k]}
  $('sv').textContent=cfg.score;syncMicControls();$('person').textContent=player
  $('last').textContent=prev||'まだ判定していません。'
@@ -10787,7 +11424,7 @@ function sync(){
  $('history').innerHTML=Object.entries(cfg.stats).map(([i,v])=>'<p>'+games[i][0]+'　判定 '+v.attempt+'（うち代理 '+(v.manual||0)+'） ／ クリア '+v.win+' ／ スキップ '+v.skip+'</p>').join('')+'<p>クレーンでは景品を取った回の下降回数を判定として集計します。途中で代理操作を使った場合はその回を代理に含めます。おためしは集計しません。クリアには先生が進めた問題を含みます。複数の言葉を言う課題は最後まで進むと1問です。</p>'
  tasks()
 }
-for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;$('sv').textContent=cfg.score;syncMicControls();if(k==='showWords'){refreshGameMenu();showGameSettings();updateWordPool()}if(k==='category')tasks();if(k==='proxy'){proxyAutomatic=false;if(cfg.proxy)release()}if(k==='raceMode')showRaceOptions();applyControls();persist()}
+for(let k of fields)$(k).oninput=()=>{let b=$(k);cfg[k]=b.type==='checkbox'?b.checked:k==='category'?b.value:+b.value;if(k.startsWith('kg'))kagen.update(k);$('sv').textContent=cfg.score;syncMicControls();if(k==='showWords'){refreshGameMenu();showGameSettings();updateWordPool()}if(k==='category')tasks();if(k==='proxy'){proxyAutomatic=false;if(cfg.proxy)release()}if(k==='raceMode')showRaceOptions();applyControls();persist()}
 $('profile').onchange=()=>{proxyAutomatic=false;$('clawLog').textContent='';$('clawRead').textContent=$('clawHistory').textContent='';clearAttemptComparison();clearFilm();player=$('profile').value;load();sync()}
 $('override').onchange=()=>{cfg.overrides[choice]=+$('override').value;persist()}
 $('sample').onchange=training
@@ -10859,7 +11496,7 @@ for(const name of ['Help','Demo']){
  }
 }
 function settingsHash(){
- return JSON.stringify([player,courseLength(),g<15&&[category(),pool()]])
+ return JSON.stringify([player,courseLength(),g===33&&fields.filter(k=>k.startsWith("kg")).map(k=>cfg[k]),g<15&&[category(),pool()]])
 }
 $('scaleEnabled').onchange=()=>setVoiceScale(gameIndex(),$('scaleEnabled').checked)
 $('settings').onclick=$('mode').onclick=e=>{
