@@ -247,6 +247,8 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 #kgUI.menu canvas{width:100%;height:70%;display:block;object-fit:contain}
 #kgUI.menu button:last-child{grid-column:1/-1;padding:.38em}
 @media(orientation:portrait){#kgUI.menu{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr) auto;padding-top:19%}#kgUI.menu button{font-size:3.1cqw}#kgUI.menu button:last-child{grid-column:2/4;grid-row:4}#kgUI button{font-size:3cqw}}
+#homeFooter{margin-top:26px;padding:16px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #203b5326;color:#526779;text-align:center;font-size:clamp(13px,1.5vw,16px);font-weight:500;line-height:1.9}
+#homeFooter span{display:inline-block}
 </style>
 <header><button id="brand" aria-label="ココトレ・ボイス　ホームへ" title="ホームへ"><svg xmlns="http://www.w3.org/2000/svg" width="603" height="100" viewBox="0 0 603 100" role="img" aria-label="ココトレ・ボイス"><title>ココトレ・ボイス</title><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M44 12 C22 12 8 27 8 48 C8 62 15 73 27 80 L26 92 L45 81" stroke="#008980" stroke-width="11"/>
@@ -273,7 +275,8 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
  <g class="microphone"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></g>
  <rect class="stopIcon" x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>
 </svg><span></span></button><button id="settings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><ruby>先生用<rt>せんせいよう</rt></ruby></button><div id="proxyPad" hidden role="group" aria-label="先生の代理判定"></div></div></header><div id="alert" role="alert"></div>
-<main><div id="home"><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">こえで うごかす</button><button hidden>ことば</button></div></div><div id="cards"></div></div>
+<main><div id="home"><div class="row"><h1>どれにする？</h1><div class="group" id="filters"><button class="on">こえで うごかす</button><button hidden>ことば</button></div></div><div id="cards"></div>
+<footer id="homeFooter"><span id="appVersion">Version 1.0.1</span>　<span>©️ 2027 ココサポートワークス</span></footer></div>
 <div id="game" hidden><div class="row"><button id="back">‹ もどる</button><h2 id="title"></h2><button id="skipStory" hidden>おはなしを とばす ⏭</button><button id="clawChange" hidden>だいを かえる</button><button id="garageOpen">ガレージ</button><button id="mode"></button></div>
 <div id="playArea"><div id="stage"><canvas id="scene" width="1640" height="680"></canvas><div id="pace"></div><div id="kgUI" hidden></div><div id="clawLobby" hidden role="group" aria-label="クレーンの台を選ぶ"></div></div><aside id="voiceScale" hidden aria-label="声の判定メーター">
 <strong id="scaleTitle"></strong><output id="scaleDb"></output>
@@ -396,7 +399,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r93</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p id="aboutVersion"></p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -11667,5 +11670,6 @@ $('panel').onclose=()=>{
  if(action&&g>=0&&!$(action).hidden)$(action).click()
 }
 $('clear').onclick=()=>{if(confirm('児童 '+player+' の記録・写真・音声・設定をすべて削除しますか？')){clearAttemptComparison();clearFilm();delete stored[player];try{localStorage.removeItem(key())}catch{}load();settingsStart='';sync()}}
+$('aboutVersion').textContent=$('appVersion').textContent
 load();refreshGameMenu();applyControls();home()
 </script></html>
