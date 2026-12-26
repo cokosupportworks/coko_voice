@@ -318,10 +318,19 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 </section>
 <details id="craneTrace" hidden><summary>クレーンの判定履歴・直近6件</summary><div id="traceRows" style="white-space:pre-line;font-size:14px"></div><p>上が最新です。ゲーム、試し判定、マイク調整中に拾った音を表示します。周囲の声を含むことがあります。</p></details>
 <section id="fitManual">
+<div id="kgQuick" hidden>
+<div class="row"><strong>いいかげんにしなさい！</strong><button id="kgQuickReset">声量の境界を標準に</button></div>
+<p id="kgTrial" style="font-size:18px;color:#126960;font-weight:bold" role="status"></p>
+<div class="micTune">
+<label>中の開始<input type="range" min="-85" max="-6" id="quickKgMid"><output></output></label>
+<label>大の開始<input type="range" min="-81" max="-2" id="quickKgBig"><output></output></label>
+</div>
+<p>小声が「中」になるときは「中の開始」を右へ。「大」に届かないときは「大の開始」を左へ。直前の声で判定を試せます。</p>
+</div>
 <div class="micTune" id="quickTune"></div>
 <div class="row"><small>先生用と共通・児童別に自動保存</small><button id="micReset">標準に戻す</button></div>
 </section>
-<p>入力ゲインの左端は消音です。入力音量だけは引き続き表示します。「波紋『中』の開始」を上げると小さな波紋になる範囲が広がります。小声の自動調整でも設定できます。</p>
+<p id="gainHelp">入力ゲインの左端は消音です。入力音量だけは引き続き表示します。「波紋『中』の開始」を上げると小さな波紋になる範囲が広がります。小声の自動調整でも設定できます。</p>
 <p>点線は指定したゲート、赤線は実際の判定基準です。自動補正は周囲の音より10 dB高い位置まで基準を引き上げます（上限 −15 dB）。</p>
 <p>近距離優先は声の立ち上がりと振動の規則性で推定します。距離の実測はできません。試した音声は保存しません。</p>
 <p id="micExtra"></p>
@@ -387,7 +396,7 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>ゲームの再生音とマイクの音を照合し、お手本や効果音の回り込みを抑えます。開始時の2秒は静かに。物音で動くときは環境音除去を強めてください。近くの人の声も拾います。コース中は時間制限なし。「自動で次へ」でマイク操作も続けます。にじ・モンスターは従来の受付時間で1問ずつ遊びます。</p>
 <p>レベル2は先頭の母音を判定します。レベル3は「見本に追加」で登録した声が一致基準を満たすと合格します。基準に届かない場合や見本がない場合は母音で判定します。レベル3の「やさしい」は余分な音を飛ばし、近い母音を1音まで許容します。声で操作するゲームでは長さ・音量・回数など個別の条件を使います。無理のない声で遊んでください。</p>
 <details id="training"><summary>個別のレベル・見本登録</summary><div class="row"><select id="sample"></select><select id="override"><option value="0">基本と同じ</option><option value="1">レベル1</option><option value="2">レベル2</option><option value="3">レベル3</option><option value="4">レベル4</option></select></div><p id="refinfo"></p><div class="group"><button id="record">録音する</button><button id="previewRef">録音を再生</button><button id="save">見本に追加</button><button id="remove">直前を削除</button></div><div class="group" id="refPlays"></div><p id="status"></p><p>新しい見本は音声と音響特徴を端末に各3件まで保存します。以前の見本は音響特徴のみです。レベル4の点数は類似度です。子音の正誤は保証しません。</p><h3>お手本の音声</h3><p>ここは聞かせるための録音です。同じ声を判定にも使う場合は、保存後に見本に追加できます。この操作では再生用の音声も保存します。</p><div class="group"><button id="model">お手本を録音</button><button id="previewModel">録音を再生</button><button id="keep">保存</button><button id="playModel">保存したお手本を再生</button><button id="stopPlayback">再生停止</button><button id="useModel">保存したお手本を判定用の見本に追加</button><button id="erase">お手本を消す</button></div><p id="modelmsg"></p></details></section>
-<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r91</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
+<section><details><summary>ココトレ・ボイスについて</summary><p>試用版 2026.12.17-r93</p><p>ココサポートワークスが開発する、自立活動の指導に使える教材アプリ集「ココトレ」の一つです。ボイスでは、声を出すこと（発声）、音を形づくること（発音）、言葉を話すこと（発語）を練習できます。</p><p>「ココサポート」は、自立活動専任教師と担任が一緒に子どもの困りごとに向き合う取り組みです。「ココ」には、この連携と、困難さの原因がある「此処」に焦点を当てて指導し、改善を目指すという二つの意味があります。「トレ」はトレーニングの略です。</p></details></section><section><p>記録と教材はこのブラウザに保存します。Web Speech APIの利用時は、音声がブラウザーの認識サービスに送信される場合があります。共有端末の利用後は必要に応じて削除してください。</p><button id="clear">この個人設定と記録を削除</button></section>
 </div>
 <div id="gamePane" role="tabpanel" aria-labelledby="gameTab" hidden>
 <label class="gameChoice">ゲーム<select id="gameChoice"></select></label>
@@ -420,8 +429,18 @@ header .tools #proxyPad button.down,header .tools #proxyPad button:active{backgr
 <p>場面を指定すると自動で繰り返します。声量に合わせて道具や状況が変わります。</p>
 <label class="row">ヒント<select id="kgHint"><option value="1">1　絵・状況・声量</option><option value="2">2　絵と状況</option><option value="3">3　絵だけ</option></select></label>
 <label class="row">遊び方<select id="kgMode"><option value="0">おもしろ（演出を全部見る）</option><option value="1">練習（失敗を短く）</option><option value="2">自由（正誤なし）</option></select></label>
-<label class="row">中の下限<input type="range" min="-60" max="-10" id="kgMid"><output id="kgM"></output></label>
-<label class="row">大の下限<input type="range" min="-56" max="-6" id="kgBig"><output id="kgB"></output></label>
+<div style="background:#edf6f3;padding:14px;border-radius:16px;margin:14px 0">
+<strong>本人の声で 小・中・大 を合わせる</strong>
+<p>いつもの位置で、合図ごとに「あっ」とひと声ずつ。大きい声も無理のない範囲で。音声は保存しません。</p>
+<button id="kgTest">３つの声をはかる</button>
+<p id="kgSamples" style="font-variant-numeric:tabular-nums"></p>
+<div id="kgStatus" role="status" style="font-weight:bold;color:#095d5a"></div>
+<button id="kgApply" hidden>この境界を使う</button>
+</div>
+<label><input type="checkbox" id="kgGuide">画面に声の大きさと次のヒントを表示</label>
+<div class="row"><small>小声が「中」になるときは「中の下限」を右へ</small><button id="kgReset">声量の境界を標準に</button></div>
+<label class="row">中の下限<input type="range" min="-85" max="-6" id="kgMid"><output id="kgM"></output></label>
+<label class="row">大の下限<input type="range" min="-81" max="-2" id="kgBig"><output id="kgB"></output></label>
 <p>声と認めた部分の最大音量（ゲイン調整後）を使います。小声が検出されない場合はマイク設定も確認してください。全体設定の代理判定で小・中・大を選べます。</p></section>
 <section id="mirrorSettings"  hidden><h3>こえの みずかがみ</h3>
 <label><input type="checkbox" id="mirrorLite">軽量描画（水面がカクつくとき）</label><p>水面の解像度と夜光虫の数を抑えます。声の判定は変わりません。</p>
@@ -968,9 +987,13 @@ function vowelTargets(label,target=pattern(label)){
 function pattern(w){let s='';for(let ch of w){if('ゃゅょ'.includes(ch))s=s.slice(0,-1);if(ch==='ー')s+=s.at(-1)||'';else s+=vowels[kana.findIndex(a=>a.includes(ch))]||''}return s}
 let pet,stageNo=0;let cfg,player='A',g=-1,turn=0,word='',picked='',deck=[],phase='ready',misses=0,mic=null,audioCtx=null,cancel=null,busy=false,choice='',pending=null,clip=null,prev='',collection=[],progress=0,move=0,beats=[],startTime=0,detail='',mode=0,part=0,area=0,sceneTimer,exampleSource,stored={},images={},filter=0
 const key=()=>'koe.club.1.'+player,rand=a=>a[Math.floor(Math.random()*a.length)],icon=w=>icons[w]||'⭐',paint=w=>hues[packs.色.indexOf(w)]||hues[turn%8],level=()=>cfg.overrides[word]||cfg.level
+const kgDefaults={kgMid:-23,kgBig:-10}
 function load(){
- cfg={kgStage:-1,kgGoal:-1,kgHint:1,kgMode:0,kgMid:-30,kgBig:-18,mirrorLite:false,waveMedium:-26,frogWait:0.8,scales:{},hushMedals:0,mirrorSky:0,mirrorAmbient:55,mirrorRain:1,inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,showWords:false,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
+ cfg={kgGuide:true,kgStage:-1,kgGoal:-1,kgHint:1,kgMode:0,...kgDefaults,mirrorLite:false,waveMedium:-26,frogWait:0.8,scales:{},hushMedals:0,mirrorSky:0,mirrorAmbient:55,mirrorRain:1,inputGain:0,autoGate:true,clawFloor:-120,hushLength:0.17,hushWait:4,showWords:false,proxy:false,clawSpeed:.59,chantSpeed:1,stopGrace:.16,rescueNeed:50,rescueRange:30,raceMode:0,raceCenter:27,raceStops:true,raceGhost:true,raceCar:0,racePaint:0,raceRoute:0,raceFinishes:0,raceCups:[0,0,0],raceRecords:{},raceRange:26,kitchenTempo:0,movieVolume:55,course:5,gameLengths:{},guard:10,quietLimit:6,filmLength:45,midVoice:24,railSpeech:'local',level:3,overrides:{},gentle:1,score:80,split:false,seconds:5,refs:{},rounds:5,category:'ゲームに合わせる',excluded:{},show:true,auto:true,trial:true,hold:.8,volume:35,motion:1,example:true,models:{},photos:{},album:[],stats:{}}
  try{Object.assign(cfg,stored[player]||JSON.parse(localStorage.getItem(key())))}catch{}
+ // Only migrate the old factory pair. Other learner-specific values stay in place.
+ if(!cfg.kgRange93&&cfg.kgMid===-30&&cfg.kgBig===-18)Object.assign(cfg,kgDefaults)
+ cfg.kgRange93=true
  // Preserve the selected preset from versions through r67.
  if(!cfg.hushDurationV2){
   cfg.hushLength=({0.11:.24,0.17:.3,0.3:.45})[cfg.hushLength]??.3
@@ -6821,7 +6844,7 @@ function arcadeInstruction(){
  const r=gameRun
  return ({15:'あー と のばそう',16:'こえで アクセル',17:'あー で そだてよう',18:'あっ で ジャンプ',19:'た・た・た',21:'あー で みずやり',22:'みんなー！',23:'みどりで あー',25:r.band?'ふつうの こえ':'ちいさな こえ',26:'りんごは いくつ？',27:'まずは きこう',28:'しーっ',29:'わっかで あっ！'})[g]
 }
-function voiceControl(check,room,dt,r,crane=false){
+function voiceControl(check,room,dt,r,crane=false,game=g){
  const {db,power,period}=check
  const level=db-voiceBaseline(room)
  // Require separated spectral peaks, excluding isolated beeps, rumble and clicks.
@@ -6844,13 +6867,13 @@ function voiceControl(check,room,dt,r,crane=false){
  const previous=r.voice
  if(r.off>.085)r.voice=false
  // Short, clearly pitched syllables are common when keeping time.
- const shortBeat=g===27&&r.streak>=.078&&r.strong>=2&&period>.68&&level>=cfg.guard+5&&db>=r.attack-10
+ const shortBeat=game===27&&r.streak>=.078&&r.strong>=2&&period>.68&&level>=cfg.guard+5&&db>=r.attack-10
  if(candidate&&(r.streak>=.11||shortBeat)&&r.strong>=2&&(r.streak>.21||db>=r.attack-19))r.voice=true
  r.gap=r.voice?0:r.gap+dt
  // Gate and strength have separate jobs. Recover the onset once, then
  // follow the current window so easing off the accelerator works immediately.
  const solid=r.voice&&candidate,start=r.voice&&!previous
- const byStrength=usesVoiceStrength(g)
+ const byStrength=usesVoiceStrength(game)
  const controlDb=byStrength&&solid?(start?Math.max(db,r.attack):db):null
  if(byStrength){
   r.volume=solid?cfg.guard+Math.max(0,controlDb-strengthFloor):0
@@ -7484,9 +7507,9 @@ function voiceGame(){return g>=15&&g!==20&&g!==24}
 async function listen(type,retryHushRun=false){
  if(type==='play'&&manualMode())return
  if(busy){cancel?.();return}
- const testing=type==='clawTest',probe=testing?{streak:0,off:0,gap:1,voice:false,volume:0,gate:newClawGate(),held:10}:null
+ const measuring=type==='kgTest',testing=type==='clawTest'||measuring,probe=testing?{streak:0,off:0,gap:1,voice:false,volume:0,gate:newClawGate(),held:10}:null
  let play=type==='play'||testing,sample=type==='ref',active=play&&!testing&&voiceGame(),target=pattern(word),lv=g===20||g===24?3:level()
- let btn=$(testing?'clawTest':play?'talk':sample?'record':'model'),info=$(testing?'clawRead':play?'msg':sample?'status':'modelmsg'),original=btn.textContent
+ let btn=$(measuring?'kgTest':testing?'clawTest':play?'talk':sample?'record':'model'),info=$(measuring?'kgStatus':testing?'clawRead':play?'msg':sample?'status':'modelmsg'),original=btn.textContent
  if(sample&&cfg.refs[choice]?.length>=3){info.textContent='3件登録済みです。直前を削除して入れ替えられます。';return}
  if(play&&!testing&&!active&&lv===4&&!cfg.refs[word]?.length){fail(info,'先生用で「'+word+'」の見本を登録してください');return}
  if(!window.isSecureContext){info.textContent='マイクを使うには https:// で始まる公開ページを開いてください。';return}
@@ -7503,7 +7526,7 @@ async function listen(type,retryHushRun=false){
  if(proxyListening)autoVoice=false
  stopExample();busy=true;refPreview=pending=clip=null;lock(true);btn.disabled=false;btn.textContent='やめる';info.textContent='マイクを じゅんび中…'
  if(active){$('mode').disabled=false;scaleIdle('準備中')}
- const cinema=active&&g===28,widePitch=testing||active&&g===30||sample&&vowels.includes(choice)
+ const cinema=active&&g===28,widePitch=testing&&!measuring||active&&g===30||sample&&vowels.includes(choice)
  let merger,removeEcho,mix
  let stopped=false,stream,proc,source,timeout,finish,abort
  let stop=new Promise(r=>abort=r);cancel=()=>{stopped=true;abort();finish?.()}
@@ -7579,6 +7602,11 @@ async function listen(type,retryHushRun=false){
  time+=dt;clock+=dt
  inputPeak=Math.max(inputPeak,check.db)
 
+ if(measuring){
+  const frame=voiceControl(check,room,dt,probe,false,33)
+  if(kagen.measure(probe,frame,dt))resolve()
+  return
+ }
  const input=play?voiceControl(check,room,dt,testing?probe:active?gameRun:gate,testing||active&&g===30):null
  if(active&&g===31)input.hush=hushBlock(gameRun,x,rate,room,check.threshold)
  if(testing||active&&g===30){
@@ -7683,6 +7711,7 @@ async function listen(type,retryHushRun=false){
   if(active&&!(g===30&&gameRun.action==='aim'))prepareArcade()
   info.textContent=testing?'試し判定を終了しました':manualMode()?'先生の判定に切り替えました':'中止しました'
   if(!testing)proxyPrompt()
+  if(measuring)info.textContent='測定を中止しました。設定は変わっていません。'
  }
  if(passed){
   if(!active)autoVoice=true
@@ -10397,8 +10426,27 @@ let syncMicControls
   ['autoGate','自動感度補正',0,1,true]
  ]
  let session
+ function showKg(){
+  if(g!==33)return
+  for(const [key,id] of [['kgMid','quickKgMid'],['kgBig','quickKgBig']]){
+   $(id).value=cfg[key]
+   $(id).nextElementSibling.textContent=cfg[key]+' dB'
+  }
+  const db=session?.kgDb
+  const text=Number.isFinite(db)?'直前の声　'+db.toFixed(1)+' dB　→　'+'小中大'[kagen.band(db)]:'「あっ」とひと声で判定を確認'
+  if($('kgTrial').textContent!==text)$('kgTrial').textContent=text
+ }
+ for(const [key,id] of [['kgMid','quickKgMid'],['kgBig','quickKgBig']]){
+  $(id).oninput=()=>{
+   cfg[key]=+$(id).value
+   kagen.clearTest();kagen.update(key);showKg();clearVoiceReading()
+  }
+  $(id).onchange=persist
+ }
+ $('kgQuickReset').onclick=()=>{kagen.resetRange();showKg()}
  function resetProbe(run){
-  run.probe={streak:0,off:0,gap:1,volume:0,voice:false,gate:newClawGate(),breath:0,breathBreak:0,shaped:0,vowelTime:0}
+  run.kgDb=null;showKg()
+  run.probe={kpeak:-Infinity,releaseTime:0,streak:0,off:0,gap:1,volume:0,voice:false,gate:newClawGate(),breath:0,breathBreak:0,shaped:0,vowelTime:0}
   run.command='';run.until=0
   drawLevel('accepted',null)
  }
@@ -10622,6 +10670,14 @@ let syncMicControls
     if(!ck){status.textContent=roomMessage(room);return}
     const dt=x.length/ctx.sampleRate
     const input=voiceControl(ck,room,dt,run.probe,crane)
+    if(g===33){
+     const probe=run.probe
+     const done=kagen.take(probe,input,dt)
+     if(isFinite(probe.kpeak)){
+      run.kgDb=probe.kpeak;showKg()
+      if(done){probe.kpeak=-Infinity;probe.releaseTime=0}
+     }
+    }
     if(crane){
      const k=craneHear(run.probe.gate,input,ck,ck.samples,ctx.sampleRate,room,dt)
      craneTrace(run.probe,ck,input,k,dt,'調整')
@@ -10648,6 +10704,10 @@ let syncMicControls
  $('teacherMeter').onclick=$('micSetup').onclick=()=>{
   if(busy||panel.open)return
   stopExample()
+  $('kgQuick').hidden=g!==33
+  $('quickWaveMedium').parentElement.hidden=g===33
+  $('gainHelp').hidden=g===33
+  $('micReset').textContent=g===33?'マイクのみ標準に':'標準に戻す'
   syncMicControls()
   $('micTitle').textContent='マイク設定　児童 '+player
   $('micExtra').textContent=g===31?'しーーっ！！では息の音を専用の基準で判定します。':g===30&&cfg.clawFloor>-120?'クレーンには別に '+cfg.clawFloor+' dB の下限があります。小声の場合はゲーム別設定で「追加制限なし」を選べます。':''
@@ -10679,6 +10739,65 @@ function update(k){
  for(const [key,id] of [['kgMid','kgM'],['kgBig','kgB']]){
   $(key).value=cfg[key];$(id).textContent=cfg[key]+' dB'
  }
+}
+let proposal=null
+function resetRange(){
+ clearTest()
+ Object.assign(cfg,kgDefaults)
+ update();clearVoiceReading();persist()
+}
+$('kgReset').onclick=resetRange
+function clearTest(){
+ proposal=null;$('kgApply').hidden=true
+ $('kgSamples').textContent=$('kgStatus').textContent=''
+}
+$('kgTest').onclick=()=>{if(busy){cancel?.();return}clearTest();listen('kgTest')}
+$('kgApply').onclick=()=>{
+ if(!proposal)return
+ ;[cfg.kgMid,cfg.kgBig]=proposal
+ update();persist();$('kgApply').hidden=true
+ $('kgStatus').textContent='この児童の「いいかげんにしなさい！」に反映しました。'
+}
+const words=['ちいさく','ふつうに','おおきく']
+function measure(r,x,dt){
+ const status=$('kgStatus')
+ if(!r.samples)Object.assign(r,{samples:[],pause:.45,elapsed:0,kpeak:-Infinity,releaseTime:0})
+ if(r.pause>0){
+  r.pause-=dt
+  status.textContent='つぎは '+words[r.samples.length]+'　…'
+  Object.assign(r,{streak:0,voice:false,off:0,strong:0,gap:1})
+  return false
+ }
+ r.elapsed+=dt
+ const i=r.samples.length
+ if(r.elapsed>12){
+  status.textContent=sizes[i]+'の声を確認できませんでした。声を短く区切り、マイク設定も確認してください。'
+  return true
+ }
+ if(!take(r,x,dt)){
+  const cue=(i+1)+' / 3　'+words[i]+' 「あっ」　'+(isFinite(r.kpeak)?'きいています':'どうぞ！')
+  if(status.textContent!==cue)status.textContent=cue
+  return false
+ }
+ r.samples.push(r.kpeak)
+ $('kgSamples').textContent=r.samples.map((db,k)=>sizes[k]+' '+db.toFixed(1)+' dB').join('　／　')
+ if(i<2){
+  Object.assign(r,{pause:1.1,elapsed:0,kpeak:-Infinity,releaseTime:0})
+  return false
+ }
+ const [a,b,c]=r.samples,m=Math.round((a+b)/2),l=Math.round((b+c)/2)
+ if(b-a<4||c-b<4||m< -85||l> -2){
+  status.textContent=(b-a<4?'小と中':c-b<4?'中と大':'入力範囲')+'を区別しにくい測定結果です。設定は変えず、端末との距離をそろえて測り直してください。'
+ }else{
+  proposal=[m,l]
+  status.textContent='おすすめ　中は '+m+' dB から、大は '+l+' dB から'
+  $('kgApply').hidden=false
+ }
+ return true
+}
+function take(r,x,dt){
+ if(x.solid&&x.controlDb!=null){r.kpeak=Math.max(x.controlDb,r.kpeak);r.releaseTime=0;return false}
+ return isFinite(r.kpeak)&&(r.releaseTime+=dt)>.19
 }
 function button(label,fn,on=false){
  const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.classList.toggle('on',on);ui.append(b);return b
@@ -10769,10 +10888,10 @@ function step(r,x,dt){
  }else if(r.kstate==='wait'){
   if(r.demo&&r.age>.85)r.actual=r.goal
   else if(!r.demo&&x.start&&proxyRunner)r.actual=[12,26,44].indexOf(x.level)
-  else if(x.solid&&x.controlDb!=null){r.kpeak=Math.max(x.controlDb,r.kpeak);r.releaseTime=0}
-  else if(isFinite(r.kpeak)&&(r.releaseTime+=dt)>.19)r.actual=band(r.kpeak)
+  else if(take(r,x,dt))r.actual=band(r.kpeak)
   if(r.actual!=null){
    r.kstate='act';r.age=0;r.ok=r.goal===r.actual
+   r.previous={db:r.kpeak,stage:r.stage,goal:r.goal,actual:r.actual}
    $('msg').textContent='こえ　'+sizes[r.actual]+(isFinite(r.kpeak)?'　'+(Math.floor(r.kpeak*10)/10)+' dB':'')
    bell(290+r.actual*90,0,.09)
    if(!r.demo){
@@ -11211,7 +11330,7 @@ function paint(c,r,t,clock){
 }
 function draw(c,thumb,clock){
  const {width:w,height:h}=c.canvas,r=gameRun
- const {ink,gold,milk,red,box,label,boss,star,group}=brush(c)
+ const {ink,gold,milk,red,box,label,boss,star,group,path}=brush(c)
  const cover=thumb||r.kstate==='menu'||r.kstate==='finish'
  c.setTransform(w/960,0,0,h/540,0,0)
  box(-2,-2,964,544,ink,null)
@@ -11256,10 +11375,38 @@ function draw(c,thumb,clock){
  }
  box(visible&&!act?762:630,y+6,visible&&!act?174:306,50,result&&!free&&!r.ok?red:'#067977',null,17)
  label(status,visible&&!act?849:783,y+31,26,milk,null,0,visible&&!act?163:282)
+ if(cfg.kgGuide&&!r.demo&&(r.kstate==='wait'||result)){
+  const old=r.previous,repeat=!act&&!isFinite(r.kpeak)&&old?.stage===r.stage&&old.goal===r.goal
+  const db=repeat?old.db:r.kpeak
+  const value=repeat?old.actual:act?r.actual:isFinite(db)?band(db):null
+  const showGoal=!free&&(act||visible)
+  const row=portrait?564:result?14:410
+  c.save()
+  if(result&&!portrait){c.translate(-118,0);c.scale(.92,1)}
+  const guide=showGoal&&value!=null&&value!==r.goal&&(act||repeat)
+  const gap=Math.abs(value-r.goal)
+  const text=guide?(gap===1?'もうすこし ':'もっと ')+(value<r.goal?'おおきく':'ちいさく'):
+   repeat?'まえの こえ':value==null?'こえの おおきさ':showGoal&&value===r.goal?'ぴったり！':'いまの こえ'
+  box(156,row,648,58,ink,null,22)
+  label(text,295,row+30,22,milk,null,0,255)
+  const left=439,width=115
+  for(let n=0;n<3;n++){
+   const target=showGoal&&r.goal===n
+   box(left+width*n,row+8,width-5,42,['#257671','#2261a1','#ab4636'][n],target?gold:null,11,4)
+   label(sizes[n],left+width*n+53,row+30,22,milk,null)
+  }
+  if(value!=null){
+   const span=cfg.kgBig-cfg.kgMid
+   const pos=isFinite(db)?Math.max(.06,Math.min(2.94,1+(db-cfg.kgMid)/span)):value+.5
+   const x=left+width*pos-2
+   path([x-11,row-4,x+11,row-4,x,row+14],milk,ink,3)
+  }
+  c.restore()
+ }
 }
-return {init,step,draw,update,band,paint}
+return {init,step,draw,update,band,paint,measure,clearTest,resetRange,take}
 })()
-const fields=['kgStage','kgGoal','kgHint','kgMode','kgMid','kgBig','mirrorLite','frogWait','showWords','mirrorSky','mirrorAmbient','mirrorRain','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
+const fields=['kgGuide','kgStage','kgGoal','kgHint','kgMode','kgMid','kgBig','mirrorLite','frogWait','showWords','mirrorSky','mirrorAmbient','mirrorRain','clawFloor','hushLength','hushWait','proxy','clawSpeed','chantSpeed','stopGrace','rescueRange','rescueNeed','raceMode','raceCenter','raceStops','raceGhost','raceRange','kitchenTempo','movieVolume','quietLimit','filmLength','midVoice','hideTalk','hideHelp','hideDemo','level','gentle','split','score','seconds','hold','show','trial','auto','example','volume','motion','category']
 for(let p of 'ABCDEF')$('profile').add(new Option('児童 '+p,p))
 for(let k of ['ゲームに合わせる',...Object.keys(sets),'自分の写真'])$('category').add(new Option(k,k))
 function training(){
@@ -11414,6 +11561,7 @@ $('reviewSave').onclick=()=>{
 }
 
 function sync(){
+ kagen.clearTest()
  refreshGameMenu()
  kagen.update()
  for(let k of fields){let b=$(k);if(b.type==='checkbox')b.checked=cfg[k];else b.value=cfg[k]}
